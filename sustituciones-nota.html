@@ -148,7 +148,7 @@
 </form>
 
 
-<div data-tabla
+<div id="nota-contenido"><div data-tabla
      data-vista="nota_sustituciones"
      data-fuente="/api/tabla/nota_sustituciones"
      data-alto="calc(100vh - 23rem)"
@@ -754,7 +754,7 @@
   La nota de la tienda es <b>0,0157</b> de 0,15
   (10,5 %).
   
-</p>
+</p></div>
 
 
 
@@ -779,5 +779,27 @@
   </main>
 
   
+<script data-static-filter>
+(function () {
+  var form = document.querySelector('form');
+  var box = document.getElementById('nota-contenido');
+  if (!form || !box) return;
+  var datos = null;
+  function cargar() {
+    if (datos) return Promise.resolve(datos);
+    return fetch('./data/nota.json').then(function (r) { return r.json(); }).then(function (d) { datos = d; return d; });
+  }
+  function aplicar() {
+    cargar().then(function (all) {
+      var tu = form.querySelector('[name="tipo_usuario"]')?.value || '';
+      var ex = form.querySelector('input[type="checkbox"][name="excel"]')?.checked ? '1' : '0';
+      var html = all[tu + ':' + ex];
+      if (html) box.innerHTML = html;
+    });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); aplicar(); });
+  form.querySelectorAll('select, input[type="checkbox"]').forEach(function (el) { el.addEventListener('change', aplicar); });
+})();
+</script>
 </body>
 </html>

@@ -8706,5 +8706,56 @@
   </main>
 
   
+<script data-static-filter>
+(function () {
+  var form = document.querySelector('form');
+  var tbody = document.querySelector('.tabla-marco tbody');
+  var cuenta = document.querySelector('.tabla-cuenta');
+  var pie = document.querySelector('.tabla-pie');
+  if (!form || !tbody) return;
+  var datos = null;
+  function cargar() {
+    if (datos) return Promise.resolve(datos);
+    return fetch('./data/sustituciones.json').then(function (r) { return r.json(); }).then(function (d) { datos = d; return d; });
+  }
+  function texto(el) { return (el ? el.textContent : '').trim(); }
+  function num(s) { return parseFloat((s || '0').replace(/,/g, '')) || 0; }
+  function aplicar() {
+    cargar().then(function (all) {
+      var tuEl = form.querySelector('[name="tipo_usuario"]');
+      var tu = tuEl ? tuEl.value : '';
+      var slice = all[tu] || all[''];
+      if (!slice) return;
+      var tmp = document.createElement('tbody');
+      tmp.innerHTML = slice.tbody;
+      var labSel = form.querySelector('[name="laboratorio"]');
+      var labTxt = (labSel && labSel.value && labSel.selectedIndex >= 0) ? labSel.options[labSel.selectedIndex].text.trim().toLowerCase() : '';
+      var prodQ = (form.querySelector('[name="producto"]')?.value || '').trim().toLowerCase();
+      var sinVtaEl = form.querySelector('input[type="checkbox"][name="incluir_sin_venta"]');
+      var incSin = sinVtaEl ? sinVtaEl.checked : false;
+      var trs = Array.prototype.slice.call(tmp.querySelectorAll('tr'));
+      var kept = [];
+      trs.forEach(function (tr) {
+        var tds = tr.querySelectorAll('td');
+        if (tds.length < 7) return;
+        var prod = texto(tds[0]).toLowerCase();
+        var lab = texto(tds[1]).toLowerCase();
+        var desg = num(texto(tds[4]));
+        if (!incSin && desg === 0) return;
+        if (labTxt && labTxt !== 'todos' && lab !== labTxt) return;
+        if (prodQ && prod.indexOf(prodQ) === -1) return;
+        kept.push(tr.outerHTML);
+      });
+      tbody.innerHTML = kept.length ? kept.join('') : '<tr><td colspan="7" class="tabla-vacia">Sin filas para ese filtro.</td></tr>';
+      if (cuenta) cuenta.textContent = kept.length + ' filas';
+      if (pie && slice.pie) pie.innerHTML = slice.pie;
+    });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); aplicar(); });
+  form.querySelectorAll('select, input[type="checkbox"]').forEach(function (el) { el.addEventListener('change', aplicar); });
+  var pIn = form.querySelector('[name="producto"]');
+  if (pIn) pIn.addEventListener('input', aplicar);
+})();
+</script>
 </body>
 </html>

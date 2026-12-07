@@ -7343,5 +7343,43 @@
   </main>
 
   
+<script data-static-filter>
+(function () {
+  var form = document.querySelector('form.filtros-grid');
+  var tbody = document.querySelector('.tabla-marco tbody');
+  var cuenta = document.querySelector('.tabla-cuenta');
+  if (!form || !tbody) return;
+  var datos = null;
+  function cargar() {
+    if (datos) return Promise.resolve(datos);
+    return fetch('./data/clientes-sin-retorno.json').then(function (r) { return r.json(); }).then(function (d) { datos = d; return d; });
+  }
+  function aplicar() {
+    cargar().then(function (rows) {
+      var q = (form.querySelector('[name="q"]').value || '').trim().toLowerCase();
+      var cat = form.querySelector('[name="categoria"]').value || '';
+      var ret = form.querySelector('[name="retorno"]').value || '';
+      var ges = form.querySelector('[name="gestion"]').value || '';
+      var can = form.querySelector('[name="canal"]').value || '';
+      var out = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (q && r.q.indexOf(q) === -1) continue;
+        if (cat && r.cat !== cat) continue;
+        if (ret && r.ret !== ret) continue;
+        if (ges && r.ges !== ges) continue;
+        if (can && r.can !== can) continue;
+        out.push(r.tr);
+      }
+      tbody.innerHTML = out.length ? out.join('') : '<tr><td colspan="16" class="tabla-vacia">Sin registros para ese filtro.</td></tr>';
+      if (cuenta) cuenta.textContent = out.length.toLocaleString() + ' filas';
+    });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); aplicar(); });
+  form.querySelectorAll('select').forEach(function (el) { el.addEventListener('change', aplicar); });
+  var qIn = form.querySelector('[name="q"]');
+  if (qIn) qIn.addEventListener('input', aplicar);
+})();
+</script>
 </body>
 </html>
