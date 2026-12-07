@@ -159,18 +159,16 @@
              if (!this.cache[key]) {
                this.cargando = true;
                try {
-                 const r = await fetch('/reunion/domicilio/detalle?zona=' + zid + '&mes=' + mes);
-                 const data = await r.json();
-                 this.cache[key] = data.filas || [];
+                 if (!this._detAll) { const r = await fetch('./data/domicilio-detalle.json'); this._detAll = await r.json(); }
+                  this.cache[key] = this._detAll[key] || [];
                } finally { this.cargando = false; }
              }
            },
            async abrirModal(zid, znom, mes, mesNom) {
              const key = zid + ':' + mes;
              if (!this.cache[key]) {
-               const r = await fetch('/reunion/domicilio/detalle?zona=' + zid + '&mes=' + mes);
-               const data = await r.json();
-               this.cache[key] = data.filas || [];
+               if (!this._detAll) { const r = await fetch('./data/domicilio-detalle.json'); this._detAll = await r.json(); }
+                  this.cache[key] = this._detAll[key] || [];
              }
              this.modalTitulo = znom + ' · ' + mesNom;
              this.modalRows = this.cache[key];
