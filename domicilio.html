@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html lang="es" data-theme="fapro">
 <head>
   <meta charset="utf-8">
@@ -7,8 +6,6 @@
   <title>Domicilio y geocercas · Reunión · FA Procesos</title>
   <meta name="color-scheme" content="light dark" id="meta-color-scheme">
   <script>
-    // Aplica la elección guardada antes del primer pintado (sin destello).
-    // Sin elección se sigue la preferencia del sistema.
     (function () {
       try {
         var t = localStorage.getItem("fapro-theme");
@@ -18,60 +15,96 @@
           "data-theme", oscuro ? "fapro-dark" : "fapro");
         document.getElementById("meta-color-scheme").content =
           oscuro ? "dark" : "light";
-      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+      } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./static/app.css?v=1796608958">
-  <script src="./static/htmx.min.js?v=1796608958" defer></script>
-  <script src="./static/alpine.min.js?v=1796608958" defer></script>
-  <script src="./static/nav.js?v=1796608958" defer></script>
-  
-  <script src="./static/buscar_select.js?v=1796608958" defer></script>
-  <script src="./static/ordenar.js?v=1796608958" defer></script>
-  <script src="./static/autocompletar.js?v=1796608958" defer></script>
-<style id="ghpages-pills">
-.reunion-pills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.reunion-pill {
-  display: inline-flex; align-items: center; padding: 0.32rem 0.78rem;
-  border-radius: 9999px; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
-  text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
-  border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
-  color: inherit; opacity: 0.78;
-}
-.reunion-pill:hover { opacity: 1; background: color-mix(in oklch, currentColor 7%, transparent); }
-.reunion-pill.is-active {
-  opacity: 1; font-weight: 600;
-  background: var(--color-primary, #d97757);
-  border-color: var(--color-primary, #d97757);
-  color: #ffffff;
-}
-</style>
+  <link rel="stylesheet" href="./static/app.css?v=1796675051">
+  <script src="./static/htmx.min.js?v=1796675051" defer></script>
+  <script src="./static/alpine.min.js?v=1796675051" defer></script>
+  <script src="./static/tabla.js?v=1796675051" defer></script>
+  <script src="./static/buscar_select.js?v=1796675051" defer></script>
+  <script src="./static/ordenar.js?v=1796675051" defer></script>
+  <script src="./static/autocompletar.js?v=1796675051" defer></script>
+  <style>
+    .reunion-pills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .reunion-pill {
+      display: inline-flex; align-items: center; padding: 0.32rem 0.78rem;
+      border-radius: 9999px; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
+      text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
+      border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
+      color: inherit; opacity: 0.78;
+    }
+    .reunion-pill:hover { opacity: 1; background: color-mix(in oklch, currentColor 7%, transparent); }
+    .reunion-pill.is-active {
+      opacity: 1; font-weight: 600;
+      background: var(--color-primary, #d97757);
+      border-color: var(--color-primary, #d97757);
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
   <header class="appbar sticky top-0 z-30">
-    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+    <div class="app-width flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 lg:px-6">
       
-
-      
-<nav class="reunion-pills" aria-label="Principal">
-<a href="./ventas.html" class="reunion-pill">Ventas</a>
-<a href="./clientes-sin-retorno.html" class="reunion-pill">Sin retorno</a>
-<a href="./domicilio.html" class="reunion-pill is-active" aria-current="page">Domicilio</a>
-<a href="./margen.html" class="reunion-pill">Margen</a>
-<a href="./gastos.html" class="reunion-pill">Gastos</a>
-<a href="./inventario.html" class="reunion-pill">Inventario</a>
-<a href="./adiuvo.html" class="reunion-pill">Adiuvo</a>
-<a href="./productos.html" class="reunion-pill">Productos</a>
-<a href="./sustituciones.html" class="reunion-pill">Sustituciones</a>
-<a href="./sustituciones-nota.html" class="reunion-pill">Nota</a>
-<a href="./monitoreo.html" class="reunion-pill">Monitoreo</a>
-</nav>
-
-      
-      
-      
-
-      
+      <nav class="reunion-pills" aria-label="Reunión">
+        
+        
+        <a href="./ventas.html"
+           class="reunion-pill "
+           >Ventas</a>
+        
+        
+        <a href="./clientes-sin-retorno.html"
+           class="reunion-pill "
+           >Sin retorno</a>
+        
+        
+        <a href="./domicilio.html"
+           class="reunion-pill is-active"
+           aria-current="page">Domicilio</a>
+        
+        
+        <a href="./margen.html"
+           class="reunion-pill "
+           >Margen</a>
+        
+        
+        <a href="./gastos.html"
+           class="reunion-pill "
+           >Gastos</a>
+        
+        
+        <a href="./inventario.html"
+           class="reunion-pill "
+           >Inventario</a>
+        
+        
+        <a href="./adiuvo.html"
+           class="reunion-pill "
+           >Adiuvo</a>
+        
+        
+        <a href="./productos.html"
+           class="reunion-pill "
+           >Productos</a>
+        
+        
+        <a href="./sustituciones.html"
+           class="reunion-pill "
+           >Sustituciones</a>
+        
+        
+        <a href="./sustituciones-nota.html"
+           class="reunion-pill "
+           >Nota</a>
+        
+        
+        <a href="./monitoreo.html"
+           class="reunion-pill "
+           >Monitoreo</a>
+        
+      </nav>
 
       <button type="button"
               class="btn btn-ghost btn-sm btn-square appbar-icon"
@@ -87,11 +120,9 @@
         </svg>
       </button>
     </div>
-    
-    
   </header>
 
-  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+  <main class="app-width px-4 py-6 lg:px-6">
     
 <div class="page-head">
   <div>
@@ -292,7 +323,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -496,10 +527,10 @@
           <td class="text-right text-success" x-show="cols.delta">+30,247</td>
           <td class="text-right" x-show="cols.inv" title="">40,757</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">254</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">227,762</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">202,945</td>
           <td class="text-right" x-show="cols.d18">272,779</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-70,730</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (24,817), FA63 (22,684), FA01 (21,444)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA63 (22,684), FA01 (21,444)</td>
         </tr>
         <template x-if="abierto === '0:9'">
           <template x-for="c in (cache['0:9'] || []).slice(0, 10)" :key="c.cli">
@@ -556,10 +587,10 @@
           <td class="text-right text-error" x-show="cols.delta">-443,341</td>
           <td class="text-right" x-show="cols.inv" title="">38,742</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">434</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">779,247</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">539,141</td>
           <td class="text-right" x-show="cols.d18">203,586</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-139,922</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (240,106), FA63 (56,102), FA21 (52,102)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA63 (56,102), FA21 (52,102)</td>
         </tr>
         <template x-if="abierto === '0:10'">
           <template x-for="c in (cache['0:10'] || []).slice(0, 10)" :key="c.cli">
@@ -616,10 +647,10 @@
           <td class="text-right text-error" x-show="cols.delta">-85,123</td>
           <td class="text-right" x-show="cols.inv" title="">53,276</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">429</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">752,130</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">558,551</td>
           <td class="text-right" x-show="cols.d18">201,189</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-142,320</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (193,579), FA63 (60,871), FA18 (48,474)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA63 (60,871), FA18 (48,474)</td>
         </tr>
         <template x-if="abierto === '0:11'">
           <template x-for="c in (cache['0:11'] || []).slice(0, 10)" :key="c.cli">
@@ -676,7 +707,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -1060,7 +1091,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -1324,10 +1355,10 @@
           <td class="text-right text-error" x-show="cols.delta">-66,914</td>
           <td class="text-right" x-show="cols.inv" title="FA22 (L 1,596), FA07 (L 540)">2,136</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">28</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">52,870</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">33,088</td>
           <td class="text-right" x-show="cols.d18">30,290</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-22,887</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (19,782), FA29 (4,331), FA37 (4,193)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA29 (4,331), FA37 (4,193)</td>
         </tr>
         <template x-if="abierto === '87:10'">
           <template x-for="c in (cache['87:10'] || []).slice(0, 10)" :key="c.cli">
@@ -1384,10 +1415,10 @@
           <td class="text-right text-error" x-show="cols.delta">-9,952</td>
           <td class="text-right" x-show="cols.inv" title="FA01 (L 14,954), FA99 (L 785)">15,739</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">33</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">56,129</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">36,366</td>
           <td class="text-right" x-show="cols.d18">14,058</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-39,119</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (19,763), FA01 (5,318), FA32 (4,923)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA01 (5,318), FA32 (4,923)</td>
         </tr>
         <template x-if="abierto === '87:11'">
           <template x-for="c in (cache['87:11'] || []).slice(0, 10)" :key="c.cli">
@@ -1444,7 +1475,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -1588,10 +1619,10 @@
           <td class="text-right text-error" x-show="cols.delta">-42,694</td>
           <td class="text-right" x-show="cols.inv" title="FA93 (L 5,504), FA57 (L 995), FA01 (L 682), FA22 (L 568)">8,080</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">17</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">11,979</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">10,413</td>
           <td class="text-right" x-show="cols.d18">46,726</td>
           <td class="text-right font-semibold text-success" x-show="cols.dd18">+4,230</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA02 (4,931), FA99 (1,566), FA01 (1,279)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA02 (4,931), FA01 (1,279)</td>
         </tr>
         <template x-if="abierto === '78:8'">
           <template x-for="c in (cache['78:8'] || []).slice(0, 10)" :key="c.cli">
@@ -1708,10 +1739,10 @@
           <td class="text-right text-success" x-show="cols.delta">+22,227</td>
           <td class="text-right" x-show="cols.inv" title="FA01 (L 4,647), FA10 (L 1,376), FA93 (L 762)">6,785</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">25</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">52,629</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">44,838</td>
           <td class="text-right" x-show="cols.d18">29,076</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-13,420</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA02 (15,423), FA21 (9,560), FA99 (7,791)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA02 (15,423), FA21 (9,560)</td>
         </tr>
         <template x-if="abierto === '78:10'">
           <template x-for="c in (cache['78:10'] || []).slice(0, 10)" :key="c.cli">
@@ -1828,7 +1859,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -2212,7 +2243,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -2596,7 +2627,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -2620,10 +2651,10 @@
           <td class="text-right text-base-content/50" x-show="cols.delta">—</td>
           <td class="text-right" x-show="cols.inv" title="FA07 (L 2,176), FA01 (L 1,022), FA93 (L 396)">3,595</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">14</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">32,286</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">29,066</td>
           <td class="text-right" x-show="cols.d18">37,367</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-2,129</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA93 (26,640), FA99 (3,220), FA21 (951)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA93 (26,640), FA21 (951)</td>
         </tr>
         <template x-if="abierto === '98:6'">
           <template x-for="c in (cache['98:6'] || []).slice(0, 10)" :key="c.cli">
@@ -2740,10 +2771,10 @@
           <td class="text-right text-error" x-show="cols.delta">-276</td>
           <td class="text-right" x-show="cols.inv" title="FA01 (L 4,348)">4,348</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">7</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">4,327</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">2,005</td>
           <td class="text-right" x-show="cols.d18">32,064</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-7,432</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (2,322), FA91 (1,074), FA93 (622)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA91 (1,074), FA93 (622)</td>
         </tr>
         <template x-if="abierto === '98:8'">
           <template x-for="c in (cache['98:8'] || []).slice(0, 10)" :key="c.cli">
@@ -2800,10 +2831,10 @@
           <td class="text-right text-error" x-show="cols.delta">-137,569</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 92,788), FA93 (L 6,006), FA01 (L 3,105), FA10 (L 478)">102,378</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">18</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">23,539</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">4,906</td>
           <td class="text-right" x-show="cols.d18">16,547</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-22,949</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (18,633), FA63 (2,320), FA02 (1,205)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA63 (2,320), FA02 (1,205)</td>
         </tr>
         <template x-if="abierto === '98:9'">
           <template x-for="c in (cache['98:9'] || []).slice(0, 10)" :key="c.cli">
@@ -2860,10 +2891,10 @@
           <td class="text-right text-error" x-show="cols.delta">-151,142</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 293,277), FA01 (L 14,659), FA22 (L 3,338), FA07 (L 2,304)">315,052</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">49</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">189,806</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">33,570</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-39,496</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (156,236), FA01 (15,648), FA63 (3,637)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA01 (15,648), FA63 (3,637)</td>
         </tr>
         <template x-if="abierto === '98:10'">
           <template x-for="c in (cache['98:10'] || []).slice(0, 10)" :key="c.cli">
@@ -2920,10 +2951,10 @@
           <td class="text-right text-success" x-show="cols.delta">+0</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 296,641), FA01 (L 4,078), FA07 (L 2,032), FA22 (L 1,721)">305,179</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">48</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">165,411</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">42,096</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-39,496</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (123,315), FA01 (9,584), FA18 (7,520)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA01 (9,584), FA18 (7,520)</td>
         </tr>
         <template x-if="abierto === '98:11'">
           <template x-for="c in (cache['98:11'] || []).slice(0, 10)" :key="c.cli">
@@ -2980,7 +3011,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -3244,10 +3275,10 @@
           <td class="text-right text-error" x-show="cols.delta">-10,631</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 19,377)">19,377</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">3</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">23,030</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">6,281</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-210</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (16,749), FA75 (4,635), FA07 (700)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA75 (4,635), FA07 (700)</td>
         </tr>
         <template x-if="abierto === '102:10'">
           <template x-for="c in (cache['102:10'] || []).slice(0, 10)" :key="c.cli">
@@ -3304,10 +3335,10 @@
           <td class="text-right text-success" x-show="cols.delta">+0</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 14,369)">14,369</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">3</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">24,074</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">16,144</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-warning" x-show="cols.dd18">-210</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA18 (13,130), FA99 (7,930), FA63 (1,821)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA18 (13,130), FA63 (1,821)</td>
         </tr>
         <template x-if="abierto === '102:11'">
           <template x-for="c in (cache['102:11'] || []).slice(0, 10)" :key="c.cli">
@@ -3364,7 +3395,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -3508,10 +3539,10 @@
           <td class="text-right text-error" x-show="cols.delta">-22,863</td>
           <td class="text-right" x-show="cols.inv" title="">0</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">1</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">3,954</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">3,852</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-success" x-show="cols.dd18">+0</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA07 (3,851), FA99 (102)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA07 (3,851)</td>
         </tr>
         <template x-if="abierto === '100:8'">
           <template x-for="c in (cache['100:8'] || []).slice(0, 10)" :key="c.cli">
@@ -3568,10 +3599,10 @@
           <td class="text-right text-success" x-show="cols.delta">+2,837</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 6,040), FA22 (L 1,639)">7,678</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">3</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">5,140</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">4,339</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-success" x-show="cols.dd18">+0</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA01 (4,096), FA99 (801), FA91 (243)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA01 (4,096), FA91 (243)</td>
         </tr>
         <template x-if="abierto === '100:9'">
           <template x-for="c in (cache['100:9'] || []).slice(0, 10)" :key="c.cli">
@@ -3628,10 +3659,10 @@
           <td class="text-right text-error" x-show="cols.delta">-10,585</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 31,484)">31,484</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">4</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">8,028</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">247</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-success" x-show="cols.dd18">+0</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (7,781), FA77 (247)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA77 (247)</td>
         </tr>
         <template x-if="abierto === '100:10'">
           <template x-for="c in (cache['100:10'] || []).slice(0, 10)" :key="c.cli">
@@ -3688,10 +3719,10 @@
           <td class="text-right text-success" x-show="cols.delta">+0</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 28,857)">28,857</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">6</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">17,016</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">599</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-success" x-show="cols.dd18">+0</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (16,417), FA18 (599)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA18 (599)</td>
         </tr>
         <template x-if="abierto === '100:11'">
           <template x-for="c in (cache['100:11'] || []).slice(0, 10)" :key="c.cli">
@@ -3748,7 +3779,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -4012,10 +4043,10 @@
           <td class="text-right text-error" x-show="cols.delta">-3,081</td>
           <td class="text-right" x-show="cols.inv" title="FA99 (L 9,282)">9,282</td>
           <td class="text-right font-semibold text-warning" x-show="cols.cli_o">3</td>
-          <td class="text-right font-semibold text-error" x-show="cols.tot_o">10,637</td>
+          <td class="text-right font-semibold text-error" x-show="cols.tot_o">3,517</td>
           <td class="text-right" x-show="cols.d18">0</td>
           <td class="text-right font-semibold text-success" x-show="cols.dd18">+0</td>
-          <td class="text-xs text-base-content/70" x-show="cols.top">FA99 (7,120), FA21 (3,517)</td>
+          <td class="text-xs text-base-content/70" x-show="cols.top">FA21 (3,517)</td>
         </tr>
         <template x-if="abierto === '99:10'">
           <template x-for="c in (cache['99:10'] || []).slice(0, 10)" :key="c.cli">
@@ -4132,7 +4163,7 @@
           <th class="text-right" x-show="cols.delta">Δ mes ant.</th>
           <th class="text-right" x-show="cols.inv">Invasión otras</th>
           <th class="text-right text-warning" x-show="cols.cli_o">Cli. en otras</th>
-          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total (sin importar tipo de entrega) en otras sucursales">Total en otras</th>
+          <th class="text-right text-error" x-show="cols.tot_o" title="Compra neta total en otras sucursales (excluyendo FA99 / geocercas cedidas)">Total en otras</th>
           <th class="text-right" x-show="cols.d18" title="Venta neta a domicilio después de las 18:00h en ese mes">Dom. ≥18h</th>
           <th class="text-right text-warning" x-show="cols.dd18" title="Diferencia de Dom. ≥18h frente al promedio de Jun–Jul">Δ ≥18h vs Jun–Jul</th>
           <th x-show="cols.top">A dónde se fueron (top)</th>
@@ -4571,9 +4602,9 @@
     <div>
       <h3 class="text-sm font-semibold">Plan de acción — Clientes a llamar (Fieles en otras sucursales y Horario ≥18:00h)</h3>
       <p class="text-xs text-base-content/60">
-        94 clientes priorizados de noviembre:
-        <b>20</b> prioridad alta (ambos) ·
-        <b>59</b> en otras sucursales ·
+        106 clientes priorizados de noviembre:
+        <b>24</b> prioridad alta (ambos) ·
+        <b>67</b> en otras sucursales ·
         <b>15</b> horario ≥18:00h (coordinar envío antes de las 18:00h).
       </p>
     </div>
@@ -4624,6 +4655,51 @@
         </tr>
       </thead>
       <tbody>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'Prioridad alta') && (!qAccion || '267499 sindy pamela vasquez davila 96743075 fa01 (8,961), fa50 (453)'.includes(qAccion.toLowerCase()))">
+          <td>267499</td>
+          <td class="font-medium">Sindy Pamela Vasquez Davila</td>
+          <td>96743075</td>
+          <td>
+            <span class="badge badge-xs badge-error">
+              Prioridad alta
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">9,413</td>
+          <td class="text-xs text-base-content/75">FA01 (8,961), FA50 (453)</td>
+          <td class="text-right font-semibold text-warning">-2,276</td>
+          <td class="text-xs">Llamar: compró en otra suc. y pedía ≥18h (ofrecer envío antes de 6pm)</td>
+        </tr>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '9181 valentin suarez osejo  fa18 (13,130), fa63 (1,821)'.includes(qAccion.toLowerCase()))">
+          <td>9181</td>
+          <td class="font-medium">Valentin Suarez Osejo</td>
+          <td>—</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">14,951</td>
+          <td class="text-xs text-base-content/75">FA18 (13,130), FA63 (1,821)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '264240 jean paul coello ramirez 96152608 fa21 (790), fa22 (529)'.includes(qAccion.toLowerCase()))">
+          <td>264240</td>
+          <td class="font-medium">Jean Paul Coello Ramirez</td>
+          <td>96152608</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">2,188</td>
+          <td class="text-xs text-base-content/75">FA21 (790), FA22 (529)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
         
         <tr x-show="(seg === 'Todos' || seg === 'Prioridad alta') && (!qAccion || '492092 sinthia carolina rivas nuñez 96540517 fa73 (13,869)'.includes(qAccion.toLowerCase()))">
           <td>492092</td>
@@ -4760,6 +4836,21 @@
           <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
         </tr>
         
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '99400958 nolvia dalila garcia garcia  fa91 (347)'.includes(qAccion.toLowerCase()))">
+          <td>99400958</td>
+          <td class="font-medium">Nolvia Dalila Garcia Garcia</td>
+          <td>—</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">347</td>
+          <td class="text-xs text-base-content/75">FA91 (347)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
         <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '1962866547 gregoria alicia rodas perdomo  fa102 (8,971)'.includes(qAccion.toLowerCase()))">
           <td>1962866547</td>
           <td class="font-medium">Gregoria Alicia Rodas Perdomo</td>
@@ -4787,6 +4878,21 @@
           <td class="text-right font-semibold text-error">4,665</td>
           <td class="text-xs text-base-content/75">FA10 (4,665)</td>
           <td class="text-right font-semibold text-warning">-1,101</td>
+          <td class="text-xs">Llamar: compró en otra suc. y pedía ≥18h (ofrecer envío antes de 6pm)</td>
+        </tr>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'Prioridad alta') && (!qAccion || '2684 juan carlos valenzuela aleman  fa91 (802)'.includes(qAccion.toLowerCase()))">
+          <td>2684</td>
+          <td class="font-medium">Juan Carlos Valenzuela Aleman</td>
+          <td>—</td>
+          <td>
+            <span class="badge badge-xs badge-error">
+              Prioridad alta
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">803</td>
+          <td class="text-xs text-base-content/75">FA91 (802)</td>
+          <td class="text-right font-semibold text-warning">-466</td>
           <td class="text-xs">Llamar: compró en otra suc. y pedía ≥18h (ofrecer envío antes de 6pm)</td>
         </tr>
         
@@ -4910,6 +5016,21 @@
           <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
         </tr>
         
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '99649728 martha lidia lainez lainez  fa91 (3,493)'.includes(qAccion.toLowerCase()))">
+          <td>99649728</td>
+          <td class="font-medium">Martha Lidia Lainez Lainez</td>
+          <td>—</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">3,493</td>
+          <td class="text-xs text-base-content/75">FA91 (3,493)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
         <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '295420 karen lucia moncada ortiz  fa06 (3,692), fa68 (3,252)'.includes(qAccion.toLowerCase()))">
           <td>295420</td>
           <td class="font-medium">Karen Lucia Moncada Ortiz</td>
@@ -5015,6 +5136,21 @@
           <td class="text-xs">Llamar: explicar que se puede enviar pedido antes de las 18:00h</td>
         </tr>
         
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '283239 sindy paola reyes munguia 32158386 fa07 (2,032), fa90 (812)'.includes(qAccion.toLowerCase()))">
+          <td>283239</td>
+          <td class="font-medium">Sindy Paola Reyes Munguia</td>
+          <td>32158386</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">2,845</td>
+          <td class="text-xs text-base-content/75">FA07 (2,032), FA90 (812)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
         <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '2113515 willy francisco aguilar rivas 22236010 fa92 (5,996)'.includes(qAccion.toLowerCase()))">
           <td>2113515</td>
           <td class="font-medium">Willy Francisco Aguilar Rivas</td>
@@ -5026,6 +5162,21 @@
           </td>
           <td class="text-right font-semibold text-error">5,996</td>
           <td class="text-xs text-base-content/75">FA92 (5,996)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '63734 mirtha rosa raudales ramirez 22225654 fa63 (78)'.includes(qAccion.toLowerCase()))">
+          <td>63734</td>
+          <td class="font-medium">Mirtha Rosa Raudales Ramirez</td>
+          <td>22225654</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">79</td>
+          <td class="text-xs text-base-content/75">FA63 (78)</td>
           <td class="text-right font-semibold text-warning">+0</td>
           <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
         </tr>
@@ -5120,6 +5271,21 @@
           <td class="text-xs">Llamar: explicar que se puede enviar pedido antes de las 18:00h</td>
         </tr>
         
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '551557 denisse mariela vargas erazo 33338551 fa94 (459)'.includes(qAccion.toLowerCase()))">
+          <td>551557</td>
+          <td class="font-medium">Denisse Mariela Vargas Erazo</td>
+          <td>33338551</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">459</td>
+          <td class="text-xs text-base-content/75">FA94 (459)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
         <tr x-show="(seg === 'Todos' || seg === 'Prioridad alta') && (!qAccion || '89618 fredy osmar martinez zuniga  fa18 (3,342), fa91 (125)'.includes(qAccion.toLowerCase()))">
           <td>89618</td>
           <td class="font-medium">Fredy Osmar Martinez Zuniga</td>
@@ -5178,6 +5344,21 @@
           <td class="text-xs text-base-content/75">FA21 (4,818)</td>
           <td class="text-right font-semibold text-warning">+0</td>
           <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'Prioridad alta') && (!qAccion || '99433079 zoila enriqueta cruz guillen 94834079 fa50 (427)'.includes(qAccion.toLowerCase()))">
+          <td>99433079</td>
+          <td class="font-medium">Zoila Enriqueta Cruz Guillen</td>
+          <td>94834079</td>
+          <td>
+            <span class="badge badge-xs badge-error">
+              Prioridad alta
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">427</td>
+          <td class="text-xs text-base-content/75">FA50 (427)</td>
+          <td class="text-right font-semibold text-warning">-779</td>
+          <td class="text-xs">Llamar: compró en otra suc. y pedía ≥18h (ofrecer envío antes de 6pm)</td>
         </tr>
         
         <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '99734920 suyapa giron valeriano 95151986 fa52 (4,700)'.includes(qAccion.toLowerCase()))">
@@ -5298,6 +5479,21 @@
           <td class="text-xs text-base-content/75">FA55 (3,372)</td>
           <td class="text-right font-semibold text-warning">-2,106</td>
           <td class="text-xs">Llamar: compró en otra suc. y pedía ≥18h (ofrecer envío antes de 6pm)</td>
+        </tr>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '2087807816 maria juana vivas  fa10 (1,717)'.includes(qAccion.toLowerCase()))">
+          <td>2087807816</td>
+          <td class="font-medium">Maria Juana Vivas</td>
+          <td>—</td>
+          <td>
+            <span class="badge badge-xs badge-warning">
+              En otras sucursales
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">1,718</td>
+          <td class="text-xs text-base-content/75">FA10 (1,717)</td>
+          <td class="text-right font-semibold text-warning">+0</td>
+          <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
         </tr>
         
         <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '232455 olinda suyapa torres 22253520 fa93 (1,744)'.includes(qAccion.toLowerCase()))">
@@ -5493,6 +5689,21 @@
           <td class="text-xs text-base-content/75">FA26 (3,900)</td>
           <td class="text-right font-semibold text-warning">+0</td>
           <td class="text-xs">Llamar para recuperar pedido hacia FA11</td>
+        </tr>
+        
+        <tr x-show="(seg === 'Todos' || seg === 'Prioridad alta') && (!qAccion || '99712854 jose julio soriano galeas 95572627 fa02 (796)'.includes(qAccion.toLowerCase()))">
+          <td>99712854</td>
+          <td class="font-medium">Jose Julio Soriano Galeas</td>
+          <td>95572627</td>
+          <td>
+            <span class="badge badge-xs badge-error">
+              Prioridad alta
+            </span>
+          </td>
+          <td class="text-right font-semibold text-error">796</td>
+          <td class="text-xs text-base-content/75">FA02 (796)</td>
+          <td class="text-right font-semibold text-warning">-1,669</td>
+          <td class="text-xs">Llamar: compró en otra suc. y pedía ≥18h (ofrecer envío antes de 6pm)</td>
         </tr>
         
         <tr x-show="(seg === 'Todos' || seg === 'En otras sucursales') && (!qAccion || '2088015019 pedro pablo lanza sosa 33524308 fa73 (2,274), fa10 (1,561)'.includes(qAccion.toLowerCase()))">
@@ -6165,7 +6376,5 @@
 
 
   </main>
-
-  
 </body>
 </html>
