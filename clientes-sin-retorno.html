@@ -29,6 +29,23 @@
   <script src="./static/buscar_select.js?v=1796608958" defer></script>
   <script src="./static/ordenar.js?v=1796608958" defer></script>
   <script src="./static/autocompletar.js?v=1796608958" defer></script>
+<style id="ghpages-pills">
+.reunion-pills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.reunion-pill {
+  display: inline-flex; align-items: center; padding: 0.32rem 0.78rem;
+  border-radius: 9999px; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
+  text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
+  border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
+  color: inherit; opacity: 0.78;
+}
+.reunion-pill:hover { opacity: 1; background: color-mix(in oklch, currentColor 7%, transparent); }
+.reunion-pill.is-active {
+  opacity: 1; font-weight: 600;
+  background: var(--color-primary, #d97757);
+  border-color: var(--color-primary, #d97757);
+  color: #ffffff;
+}
+</style>
 </head>
 <body>
   <header class="appbar sticky top-0 z-30">
@@ -36,18 +53,18 @@
       
 
       
-<nav class="flex flex-1 flex-wrap items-center gap-1 text-sm" aria-label="Principal">
-<a href="./ventas.html" class="nav-btn">Ventas</a>
-<a href="./clientes-sin-retorno.html" class="nav-btn text-primary font-semibold" aria-current="page">Clientes sin retorno</a>
-<a href="./domicilio.html" class="nav-btn">Domicilio y geocercas</a>
-<a href="./margen.html" class="nav-btn">Margen (DG vs CC)</a>
-<a href="./gastos.html" class="nav-btn">Gastos</a>
-<a href="./inventario.html" class="nav-btn">Inventario</a>
-<a href="./adiuvo.html" class="nav-btn">Adiuvo</a>
-<a href="./productos.html" class="nav-btn">Productos</a>
-<a href="./sustituciones.html" class="nav-btn">Sustituciones</a>
-<a href="./sustituciones-nota.html" class="nav-btn">Sustitución Nota</a>
-<a href="./monitoreo.html" class="nav-btn">Monitoreo</a>
+<nav class="reunion-pills" aria-label="Principal">
+<a href="./ventas.html" class="reunion-pill">Ventas</a>
+<a href="./clientes-sin-retorno.html" class="reunion-pill is-active" aria-current="page">Sin retorno</a>
+<a href="./domicilio.html" class="reunion-pill">Domicilio</a>
+<a href="./margen.html" class="reunion-pill">Margen</a>
+<a href="./gastos.html" class="reunion-pill">Gastos</a>
+<a href="./inventario.html" class="reunion-pill">Inventario</a>
+<a href="./adiuvo.html" class="reunion-pill">Adiuvo</a>
+<a href="./productos.html" class="reunion-pill">Productos</a>
+<a href="./sustituciones.html" class="reunion-pill">Sustituciones</a>
+<a href="./sustituciones-nota.html" class="reunion-pill">Nota</a>
+<a href="./monitoreo.html" class="reunion-pill">Monitoreo</a>
 </nav>
 
       
