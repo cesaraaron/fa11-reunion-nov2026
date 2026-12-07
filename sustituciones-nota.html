@@ -1,14 +1,11 @@
 <!doctype html>
-
 <html lang="es" data-theme="fapro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sustituciones · Nota · FA Procesos</title>
+  <title>Nota · Reunión</title>
   <meta name="color-scheme" content="light dark" id="meta-color-scheme">
   <script>
-    // Aplica la elección guardada antes del primer pintado (sin destello).
-    // Sin elección se sigue la preferencia del sistema.
     (function () {
       try {
         var t = localStorage.getItem("fapro-theme");
@@ -18,60 +15,96 @@
           "data-theme", oscuro ? "fapro-dark" : "fapro");
         document.getElementById("meta-color-scheme").content =
           oscuro ? "dark" : "light";
-      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+      } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./static/app.css?v=1796608958">
-  <script src="./static/htmx.min.js?v=1796608958" defer></script>
-  <script src="./static/alpine.min.js?v=1796608958" defer></script>
-  <script src="./static/nav.js?v=1796608958" defer></script>
-  
-  <script src="./static/buscar_select.js?v=1796608958" defer></script>
-  <script src="./static/ordenar.js?v=1796608958" defer></script>
-  <script src="./static/autocompletar.js?v=1796608958" defer></script>
-<style id="ghpages-pills">
-.reunion-pills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.reunion-pill {
-  display: inline-flex; align-items: center; padding: 0.32rem 0.78rem;
-  border-radius: 9999px; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
-  text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
-  border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
-  color: inherit; opacity: 0.78;
-}
-.reunion-pill:hover { opacity: 1; background: color-mix(in oklch, currentColor 7%, transparent); }
-.reunion-pill.is-active {
-  opacity: 1; font-weight: 600;
-  background: var(--color-primary, #d97757);
-  border-color: var(--color-primary, #d97757);
-  color: #ffffff;
-}
-</style>
+  <link rel="stylesheet" href="./static/app.css?v=1796672648">
+  <script src="./static/htmx.min.js?v=1796672648" defer></script>
+  <script src="./static/alpine.min.js?v=1796672648" defer></script>
+  <script src="./static/tabla.js?v=1796672648" defer></script>
+  <script src="./static/buscar_select.js?v=1796672648" defer></script>
+  <script src="./static/ordenar.js?v=1796672648" defer></script>
+  <script src="./static/autocompletar.js?v=1796672648" defer></script>
+  <style>
+    .reunion-pills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .reunion-pill {
+      display: inline-flex; align-items: center; padding: 0.32rem 0.78rem;
+      border-radius: 9999px; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
+      text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
+      border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
+      color: inherit; opacity: 0.78;
+    }
+    .reunion-pill:hover { opacity: 1; background: color-mix(in oklch, currentColor 7%, transparent); }
+    .reunion-pill.is-active {
+      opacity: 1; font-weight: 600;
+      background: var(--color-primary, #d97757);
+      border-color: var(--color-primary, #d97757);
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
   <header class="appbar sticky top-0 z-30">
-    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+    <div class="app-width flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 lg:px-6">
       
-
-      
-<nav class="reunion-pills" aria-label="Principal">
-<a href="./ventas.html" class="reunion-pill">Ventas</a>
-<a href="./clientes-sin-retorno.html" class="reunion-pill">Sin retorno</a>
-<a href="./domicilio.html" class="reunion-pill">Domicilio</a>
-<a href="./margen.html" class="reunion-pill">Margen</a>
-<a href="./gastos.html" class="reunion-pill">Gastos</a>
-<a href="./inventario.html" class="reunion-pill">Inventario</a>
-<a href="./adiuvo.html" class="reunion-pill">Adiuvo</a>
-<a href="./productos.html" class="reunion-pill">Productos</a>
-<a href="./sustituciones.html" class="reunion-pill">Sustituciones</a>
-<a href="./sustituciones-nota.html" class="reunion-pill is-active" aria-current="page">Nota</a>
-<a href="./monitoreo.html" class="reunion-pill">Monitoreo</a>
-</nav>
-
-      
-      
-      
-
-      
+      <nav class="reunion-pills" aria-label="Reunión">
+        
+        
+        <a href="./ventas.html"
+           class="reunion-pill "
+           >Ventas</a>
+        
+        
+        <a href="./clientes-sin-retorno.html"
+           class="reunion-pill "
+           >Sin retorno</a>
+        
+        
+        <a href="./domicilio.html"
+           class="reunion-pill "
+           >Domicilio</a>
+        
+        
+        <a href="./margen.html"
+           class="reunion-pill "
+           >Margen</a>
+        
+        
+        <a href="./gastos.html"
+           class="reunion-pill "
+           >Gastos</a>
+        
+        
+        <a href="./inventario.html"
+           class="reunion-pill "
+           >Inventario</a>
+        
+        
+        <a href="./adiuvo.html"
+           class="reunion-pill "
+           >Adiuvo</a>
+        
+        
+        <a href="./productos.html"
+           class="reunion-pill "
+           >Productos</a>
+        
+        
+        <a href="./sustituciones.html"
+           class="reunion-pill "
+           >Sustituciones</a>
+        
+        
+        <a href="./sustituciones-nota.html"
+           class="reunion-pill is-active"
+           aria-current="page">Nota</a>
+        
+        
+        <a href="./monitoreo.html"
+           class="reunion-pill "
+           >Monitoreo</a>
+        
+      </nav>
 
       <button type="button"
               class="btn btn-ghost btn-sm btn-square appbar-icon"
@@ -87,701 +120,1313 @@
         </svg>
       </button>
     </div>
-    
-    
   </header>
 
-  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+  <main class="app-width px-4 py-6 lg:px-6">
     
 <div class="page-head">
   <div>
-    <h2>Sustituciones · Nota</h2>
-    <p class="hint">
-      La nota mensual del gerente por sustituciones: doce laboratorios, cada uno
-      con su objetivo, su valoración y la banda del 91 %. El <b>Real</b> es el
-      share en tabletas de esta sucursal; el máximo del mes es
-      0,15.
-    </p>
+    <h2>Nota (FA11)</h2>
   </div>
 </div>
 
-
-
-
-
-
-
-<form id="nota-filtros" data-filtros method="get" action="/sustituciones/nota">
-  
-  <input type="hidden" name="suc" value="FA11">
-
-  <div class="filtros">
-    <label>Mes
-      <input type="month" name="mes" value="2026-11"
-             onchange="event.stopPropagation(); this.form.submit()">
-    </label>
-    <label class="min-w-40">Tipo de usuario
-      <select name="tipo_usuario"
-              onchange="event.stopPropagation(); this.form.submit()">
-        <option value="">— todos —</option>
-        
-        <option value="sucursal">Sucursal</option>
-        
-        <option value="geocerca">Geocerca</option>
-        
-        <option value="call_center">Call Center</option>
-        
-        <option value="app">APP</option>
-        
-      </select>
-    </label>
-
-    <label class="check">
-      <input type="hidden" name="excel" value="0">
-      <input type="checkbox" name="excel" value="1"
-             onchange="event.stopPropagation(); this.form.submit()">
-      Comparar con el Excel (aproximado)
-    </label>
+<form class="filtros-grid mb-4" method="get" action="/sustituciones/nota-oficial">
+  <label>Mes
+    <input type="month" name="mes" value="2026-11">
+  </label>
+  <label>Tipo de usuario
+    <select name="tipo_usuario" onchange="this.form.submit()">
+      <option value="">Todos</option>
+      
+      <option value="sucursal" >Sucursal</option>
+      
+      <option value="geocerca" >Geocerca</option>
+      
+      <option value="call_center" >Call Center</option>
+      
+      <option value="app" >APP</option>
+      
+    </select>
+  </label>
+  <label>Laboratorio
+    <select name="lab" onchange="this.form.submit()">
+      <option value="">Todos</option>
+      
+      <option value="Adiuvo" >Adiuvo</option>
+      
+      <option value="Altian Pharma" >Altian Pharma</option>
+      
+      <option value="Americana (Mintlab)" >Americana (Mintlab)</option>
+      
+      <option value="Gutis" >Gutis</option>
+      
+      <option value="Infarma" >Infarma</option>
+      
+      <option value="Laboratorio Saval" >Laboratorio Saval</option>
+      
+      <option value="Med Pharma" >Med Pharma</option>
+      
+      <option value="Megalabs" >Megalabs</option>
+      
+      <option value="Pharmedic Laboratorios" >Pharmedic Laboratorios</option>
+      
+      <option value="Selectpharma" >Selectpharma</option>
+      
+      <option value="Teramed" >Teramed</option>
+      
+      <option value="Viatris" >Viatris</option>
+      
+    </select>
+  </label>
+  <div class="flex items-end gap-2">
     <button type="submit" class="btn-primary">Consultar</button>
-    <button type="button" class="btn btn-sm btn-outline" id="nota-actualizar">Actualizar</button>
+    <a class="btn btn-sm btn-outline" href="/sustituciones/nota-oficial?mes=2026-11">Nov 2026</a>
   </div>
 </form>
+<div id="nota-contenido">
 
 
-<div id="nota-contenido"><div data-tabla
-     data-vista="nota_sustituciones"
-     data-fuente="/api/tabla/nota_sustituciones"
-     data-alto="calc(100vh - 23rem)"
-     data-fila-alto="44"
-     data-total="12"
-     data-total-exacto="1"
-     data-vacio="No hay plan de sustituciones para ese mes.">
 
-  <div class="tabla-barra">
-    <p class="conteo" data-estado aria-live="polite">1–12 de 12</p>
-    <div data-columnas></div>
+<div class="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-4">
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Nota En Vivo</div>
+    <div class="text-xl font-bold text-info">1.62%</div>
+    <div class="text-xs text-base-content/60">de 15.00%</div>
   </div>
-
-  <div class="tabla-marco" data-marco role="region" tabindex="0"
-       aria-label="Nota de sustituciones" style="height: calc(100vh - 23rem)">
-    
-<table role="grid" aria-rowcount="13" aria-busy="false">
-  <caption class="solo-lectores">Nota_sustituciones</caption>
-  <colgroup>
-    
-    <col style="width: 260px">
-    
-    <col style="width: 110px">
-    
-    <col style="width: 110px">
-    
-    <col style="width: 120px">
-    
-    <col style="width: 110px">
-    
-    <col style="width: 110px">
-    
-    <col style="width: 110px">
-    
-  </colgroup>
-  <thead>
-    <tr>
-      
-      <th scope="col"
-          data-clave="laboratorio"
-          data-etiqueta="Laboratorio"
-          data-tipo="badge"
-          data-ancho="260"
-          data-alinear="left"
-          data-ordenable="1"
-          data-html="1"
-          data-total="0" aria-sort="ascending"
-          class="">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Laboratorio</button>
-      </th>
-      
-      <th scope="col"
-          data-clave="objetivo"
-          data-etiqueta="Objetivo"
-          data-tipo="texto"
-          data-ancho="110"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="1"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Objetivo</button>
-      </th>
-      
-      <th scope="col"
-          data-clave="real"
-          data-etiqueta="Real"
-          data-tipo="texto"
-          data-ancho="110"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="1"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Real</button>
-      </th>
-      
-      <th scope="col"
-          data-clave="cumplimiento"
-          data-etiqueta="Cumplimiento"
-          data-tipo="texto"
-          data-ancho="120"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="1"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Cumplimiento</button>
-      </th>
-      
-      <th scope="col"
-          data-clave="valoracion"
-          data-etiqueta="Valoración"
-          data-tipo="texto"
-          data-ancho="110"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="1"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Valoración</button>
-      </th>
-      
-      <th scope="col"
-          data-clave="resultado"
-          data-etiqueta="Resultado"
-          data-tipo="texto"
-          data-ancho="110"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="1"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Resultado</button>
-      </th>
-      
-      <th scope="col"
-          data-clave="nota"
-          data-etiqueta="Nota"
-          data-tipo="texto"
-          data-ancho="110"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="1"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Nota</button>
-      </th>
-      
-    </tr>
-  </thead>
-  <tbody>
-    
-    <tr>
-      
-      <td class="">Adiuvo</td>
-      
-      <td class="num">59,7 %</td>
-      
-      <td class="num">50,3 %</td>
-      
-      <td class="num">84,2 %</td>
-      
-      <td class="num">7,50 %</td>
-      
-      <td class="num">6,32 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Altian Pharma</td>
-      
-      <td class="num">37,0 %</td>
-      
-      <td class="num">12,5 %</td>
-      
-      <td class="num">33,8 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-      <td class="num">0,15 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Americana (Mintlab)</td>
-      
-      <td class="num">55,3 %</td>
-      
-      <td class="num">25,0 %</td>
-      
-      <td class="num">45,2 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-      <td class="num">0,20 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Gutis</td>
-      
-      <td class="num">53,4 %</td>
-      
-      <td class="num">50,9 %</td>
-      
-      <td class="num">95,4 %</td>
-      
-      <td class="num">0,60 %</td>
-      
-      <td class="num">0,57 %</td>
-      
-      <td class="num">0,57 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Infarma</td>
-      
-      <td class="num">51,0 %</td>
-      
-      <td class="num">46,9 %</td>
-      
-      <td class="num">91,9 %</td>
-      
-      <td class="num">0,60 %</td>
-      
-      <td class="num">0,55 %</td>
-      
-      <td class="num">0,55 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Laboratorio Saval <span class="badge badge-xs">solo sustituido</span></td>
-      
-      <td class="num">29,0 %</td>
-      
-      <td class="num">0,0 %</td>
-      
-      <td class="num">0,0 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Med Pharma</td>
-      
-      <td class="num">37,3 %</td>
-      
-      <td class="num">5,5 %</td>
-      
-      <td class="num">14,8 %</td>
-      
-      <td class="num">0,60 %</td>
-      
-      <td class="num">0,09 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Megalabs</td>
-      
-      <td class="num">56,0 %</td>
-      
-      <td class="num">33,3 %</td>
-      
-      <td class="num">59,5 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-      <td class="num">0,27 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Pharmedic Laboratorios</td>
-      
-      <td class="num">62,0 %</td>
-      
-      <td class="num">31,7 %</td>
-      
-      <td class="num">51,1 %</td>
-      
-      <td class="num">1,50 %</td>
-      
-      <td class="num">0,77 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Selectpharma</td>
-      
-      <td class="num">73,4 %</td>
-      
-      <td class="num">36,6 %</td>
-      
-      <td class="num">49,8 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-      <td class="num">0,22 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Teramed</td>
-      
-      <td class="num">73,2 %</td>
-      
-      <td class="num">100,0 %</td>
-      
-      <td class="num">136,6 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-      <td class="num">0,45 %</td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Viatris</td>
-      
-      <td class="num">56,6 %</td>
-      
-      <td class="num">47,6 %</td>
-      
-      <td class="num">84,1 %</td>
-      
-      <td class="num">1,50 %</td>
-      
-      <td class="num">1,26 %</td>
-      
-      <td class="num">0,00 %</td>
-      
-    </tr>
-    
-  </tbody>
-  
-  <tfoot>
-    <tr>
-      
-      <td class=""></td>
-      
-      <td class="num">53,7 %</td>
-      
-      <td class="num">36,7 %</td>
-      
-      <td class="num">68,4 %</td>
-      
-      <td class="num">15,00 %</td>
-      
-      <td class="num">10,86 %</td>
-      
-      <td class="num">1,57 %</td>
-      
-    </tr>
-  </tfoot>
-  
-</table>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Nota Archivo</div>
+    <div class="text-xl font-bold text-success">4.03%</div>
+    <div class="text-xs text-base-content/60">de 15.00%</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Extras</div>
+    <div class="text-xl font-bold">0.00%</div>
+    <div class="text-xs text-base-content/60">1 de 7</div>
   </div>
 </div>
 
-<h3 class="mt-6">Productos Extras</h3>
-
-<div data-tabla
-     data-vista="nota_extras"
-     data-fuente="/api/tabla/nota_extras"
-     data-alto="380px"
-     data-fila-alto="44"
-     data-total="7"
-     data-total-exacto="1"
-     data-vacio="Sin productos Extras para esta sucursal.">
-
-  <div class="tabla-barra">
-    <p class="conteo" data-estado aria-live="polite">1–7 de 7</p>
-    <div data-columnas></div>
-  </div>
-
-  <div class="tabla-marco" data-marco role="region" tabindex="0"
-       aria-label="Productos Extras" style="height: 380px">
-    
-<table role="grid" aria-rowcount="8" aria-busy="false">
-  <caption class="solo-lectores">Productos Extras</caption>
-  <colgroup>
-    
-    <col style="width: 340px">
-    
-    <col style="width: 110px">
-    
-    <col style="width: 110px">
-    
-    <col style="width: 120px">
-    
-    <col style="width: 110px">
-    
-  </colgroup>
-  <thead>
-    <tr>
+<div class="panel p-3 overflow-x-auto mb-4">
+  <h3 class="text-sm font-semibold mb-2">Laboratorios</h3>
+  <table class="table table-xs whitespace-nowrap">
+    <thead>
+      <tr>
+        <th>Laboratorio</th>
+        <th class="text-right">Objetivo</th>
+        <th class="text-right">Real</th>
+        <th class="text-right">Cumplimiento</th>
+        <th class="text-right">Valoración</th>
+        <th class="text-right">Resultado</th>
+        <th class="text-right">Nota</th>
+        <th class="text-right text-base-content/60">Archivo Real</th>
+        <th class="text-right text-base-content/60">Archivo Nota</th>
+      </tr>
+    </thead>
+    <tbody>
       
-      <th scope="col"
-          data-clave="producto"
-          data-etiqueta="Producto"
-          data-tipo="texto"
-          data-ancho="340"
-          data-alinear="left"
-          data-ordenable="1"
-          data-html="0"
-          data-total="1" aria-sort="ascending"
-          class="">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Producto</button>
-      </th>
+      <tr>
+        <td class="font-medium">Adiuvo</td>
+        <td class="text-right">59.69%</td>
+        <td class="text-right font-semibold">50.28%</td>
+        <td class="text-right">84.2%</td>
+        <td class="text-right">7.50%</td>
+        <td class="text-right">6.32%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">52.95%</td>
+        <td class="text-right text-base-content/60">0.00%</td>
+      </tr>
       
-      <th scope="col"
-          data-clave="objetivo"
-          data-etiqueta="Objetivo"
-          data-tipo="texto"
-          data-ancho="110"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="0"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Objetivo</button>
-      </th>
+      <tr>
+        <td class="font-medium">Altian Pharma</td>
+        <td class="text-right">37.00%</td>
+        <td class="text-right font-semibold">12.50%</td>
+        <td class="text-right">33.8%</td>
+        <td class="text-right">0.45%</td>
+        <td class="text-right">0.15%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">12.50%</td>
+        <td class="text-right text-base-content/60">0.00%</td>
+      </tr>
       
-      <th scope="col"
-          data-clave="real"
-          data-etiqueta="Real"
-          data-tipo="texto"
-          data-ancho="110"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="0"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Real</button>
-      </th>
+      <tr>
+        <td class="font-medium">Americana (Mintlab)</td>
+        <td class="text-right">55.29%</td>
+        <td class="text-right font-semibold">25.00%</td>
+        <td class="text-right">45.2%</td>
+        <td class="text-right">0.45%</td>
+        <td class="text-right">0.20%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">25.00%</td>
+        <td class="text-right text-base-content/60">0.00%</td>
+      </tr>
       
-      <th scope="col"
-          data-clave="cumplimiento"
-          data-etiqueta="Cumplimiento"
-          data-tipo="texto"
-          data-ancho="120"
-          data-alinear="right"
-          data-ordenable="1"
-          data-html="0"
-          data-total="0"
-          class="num">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Cumplimiento</button>
-      </th>
+      <tr>
+        <td class="font-medium">Gutis</td>
+        <td class="text-right">53.37%</td>
+        <td class="text-right font-semibold">50.91%</td>
+        <td class="text-right">95.4%</td>
+        <td class="text-right">0.60%</td>
+        <td class="text-right">0.57%</td>
+        <td class="text-right font-bold text-success">0.57%</td>
+        <td class="text-right text-base-content/60">54.09%</td>
+        <td class="text-right text-base-content/60">0.60%</td>
+      </tr>
       
-      <th scope="col"
-          data-clave="estado"
-          data-etiqueta="Estado"
-          data-tipo="badge"
-          data-ancho="110"
-          data-alinear="center"
-          data-ordenable="1"
-          data-html="1"
-          data-total="0"
-          class="">
-        <button type="button" class="tabla-orden" aria-description="Ordenable">Estado</button>
-      </th>
+      <tr>
+        <td class="font-medium">Infarma</td>
+        <td class="text-right">50.97%</td>
+        <td class="text-right font-semibold">70.14%</td>
+        <td class="text-right">137.6%</td>
+        <td class="text-right">0.60%</td>
+        <td class="text-right">0.60%</td>
+        <td class="text-right font-bold text-success">0.60%</td>
+        <td class="text-right text-base-content/60">43.76%</td>
+        <td class="text-right text-base-content/60">0.00%</td>
+      </tr>
       
-    </tr>
-  </thead>
-  <tbody>
-    
-    <tr>
+      <tr>
+        <td class="font-medium">Laboratorio Saval</td>
+        <td class="text-right">29.00%</td>
+        <td class="text-right font-semibold">0.00%</td>
+        <td class="text-right">0.0%</td>
+        <td class="text-right">0.45%</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">Sin venta</td>
+        <td class="text-right text-base-content/60">0.45%</td>
+      </tr>
       
-      <td class="">Cilostazol 100 mg Adiuvo, 28 comprimidos</td>
+      <tr>
+        <td class="font-medium">Med Pharma</td>
+        <td class="text-right">37.28%</td>
+        <td class="text-right font-semibold">5.53%</td>
+        <td class="text-right">14.8%</td>
+        <td class="text-right">0.60%</td>
+        <td class="text-right">0.09%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">64.71%</td>
+        <td class="text-right text-base-content/60">0.60%</td>
+      </tr>
       
-      <td class="num">71,5 %</td>
+      <tr>
+        <td class="font-medium">Megalabs</td>
+        <td class="text-right">56.00%</td>
+        <td class="text-right font-semibold">33.33%</td>
+        <td class="text-right">59.5%</td>
+        <td class="text-right">0.45%</td>
+        <td class="text-right">0.27%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">33.33%</td>
+        <td class="text-right text-base-content/60">0.00%</td>
+      </tr>
       
-      <td class="num">69,1 %</td>
+      <tr>
+        <td class="font-medium">Pharmedic Laboratorios</td>
+        <td class="text-right">62.00%</td>
+        <td class="text-right font-semibold">31.67%</td>
+        <td class="text-right">51.1%</td>
+        <td class="text-right">1.50%</td>
+        <td class="text-right">0.77%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">7.96%</td>
+        <td class="text-right text-base-content/60">0.00%</td>
+      </tr>
       
-      <td class="num">96,8 %</td>
+      <tr>
+        <td class="font-medium">Selectpharma</td>
+        <td class="text-right">73.43%</td>
+        <td class="text-right font-semibold">36.57%</td>
+        <td class="text-right">49.8%</td>
+        <td class="text-right">0.45%</td>
+        <td class="text-right">0.22%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">70.61%</td>
+        <td class="text-right text-base-content/60">0.43%</td>
+      </tr>
       
-      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
+      <tr>
+        <td class="font-medium">Teramed</td>
+        <td class="text-right">73.23%</td>
+        <td class="text-right font-semibold">100.00%</td>
+        <td class="text-right">136.6%</td>
+        <td class="text-right">0.45%</td>
+        <td class="text-right">0.45%</td>
+        <td class="text-right font-bold text-success">0.45%</td>
+        <td class="text-right text-base-content/60">100.00%</td>
+        <td class="text-right text-base-content/60">0.45%</td>
+      </tr>
       
-    </tr>
-    
-    <tr>
+      <tr>
+        <td class="font-medium">Viatris</td>
+        <td class="text-right">56.63%</td>
+        <td class="text-right font-semibold">47.62%</td>
+        <td class="text-right">84.1%</td>
+        <td class="text-right">1.50%</td>
+        <td class="text-right">1.26%</td>
+        <td class="text-right font-bold text-base-content/50">0.00%</td>
+        <td class="text-right text-base-content/60">81.97%</td>
+        <td class="text-right text-base-content/60">1.50%</td>
+      </tr>
       
-      <td class="">Esomeprazol 40mg Adiuvo, 1 de 30</td>
-      
-      <td class="num">68,9 %</td>
-      
-      <td class="num">66,6 %</td>
-      
-      <td class="num">96,6 %</td>
-      
-      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Levofloxacina 500mg Adiuvo, 1 de 30</td>
-      
-      <td class="num">71,2 %</td>
-      
-      <td class="num">66,7 %</td>
-      
-      <td class="num">93,7 %</td>
-      
-      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Linagliptina 5mg Adiuvo, 20 tabletas</td>
-      
-      <td class="num">23,3 %</td>
-      
-      <td class="num">5,1 %</td>
-      
-      <td class="num">21,7 %</td>
-      
-      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Nerviovital 25K Injectable, Jeringa prellenada 2ml</td>
-      
-      <td class="num">65,7 %</td>
-      
-      <td class="num">63,2 %</td>
-      
-      <td class="num">96,2 %</td>
-      
-      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Neupentin 300mg, 1 de 20</td>
-      
-      <td class="num">35,0 %</td>
-      
-      <td class="num">43,9 %</td>
-      
-      <td class="num">125,3 %</td>
-      
-      <td class=""><span class="badge badge-xs badge-success">Logrado</span></td>
-      
-    </tr>
-    
-    <tr>
-      
-      <td class="">Quetiapina 100mg Adiuvo, 30 tabletas</td>
-      
-      <td class="num">55,7 %</td>
-      
-      <td class="num">42,9 %</td>
-      
-      <td class="num">76,9 %</td>
-      
-      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
-      
-    </tr>
-    
-  </tbody>
-  
-  <tfoot>
-    <tr>
-      
-      <td class="">Extras · 1 de 7 logrados → 0,00</td>
-      
-      <td class="num"></td>
-      
-      <td class="num"></td>
-      
-      <td class="num"></td>
-      
-      <td class=""></td>
-      
-    </tr>
-  </tfoot>
-  
-</table>
-  </div>
+    </tbody>
+    <tfoot>
+      <tr class="font-bold bg-base-200/60">
+        <td>Total</td>
+        <td colspan="3"></td>
+        <td class="text-right">15.00%</td>
+        <td class="text-right">10.90%</td>
+        <td class="text-right text-info">1.62%</td>
+        <td></td>
+        <td class="text-right text-success">4.03%</td>
+      </tr>
+    </tfoot>
+  </table>
 </div>
 
-<p class="nota">
-  La nota de la tienda es <b>0,0157</b> de 0,15
-  (10,5 %).
+
+<div class="panel p-3 overflow-x-auto mb-4">
+  <h3 class="text-sm font-semibold mb-2">Extras</h3>
+  <table class="table table-xs whitespace-nowrap">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th class="text-right">Objetivo</th>
+        <th class="text-right">Real</th>
+        <th class="text-right">Cumplimiento</th>
+        <th class="text-right">Falta (100%)</th>
+        <th class="text-center">Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="font-medium">Cilostazol 100 mg Adiuvo, 28 comprimidos</td>
+        <td class="text-right">71.5%</td>
+        <td class="text-right font-semibold">69.1%</td>
+        <td class="text-right">96.8%</td>
+        <td class="text-right">+40 tab.</td>
+        <td class="text-center">
+          <span class="badge badge-xs badge-ghost">
+            No logrado
+          </span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Esomeprazol 40mg Adiuvo, 1 de 30</td>
+        <td class="text-right">68.9%</td>
+        <td class="text-right font-semibold">66.6%</td>
+        <td class="text-right">96.6%</td>
+        <td class="text-right">+89 tab.</td>
+        <td class="text-center">
+          <span class="badge badge-xs badge-ghost">
+            No logrado
+          </span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Levofloxacina 500mg Adiuvo, 1 de 30</td>
+        <td class="text-right">71.2%</td>
+        <td class="text-right font-semibold">66.7%</td>
+        <td class="text-right">93.7%</td>
+        <td class="text-right">+9 tab.</td>
+        <td class="text-center">
+          <span class="badge badge-xs badge-ghost">
+            No logrado
+          </span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Neupentin 300mg, 1 de 20</td>
+        <td class="text-right">35.0%</td>
+        <td class="text-right font-semibold">43.9%</td>
+        <td class="text-right">125.3%</td>
+        <td class="text-right">—</td>
+        <td class="text-center">
+          <span class="badge badge-xs badge-success">
+            Logrado
+          </span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Nerviovital 25K Injectable, Jeringa prellenada 2ml</td>
+        <td class="text-right">65.7%</td>
+        <td class="text-right font-semibold">63.2%</td>
+        <td class="text-right">96.2%</td>
+        <td class="text-right">+9 tab.</td>
+        <td class="text-center">
+          <span class="badge badge-xs badge-ghost">
+            No logrado
+          </span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Linagliptina 5mg Adiuvo, 20 tabletas</td>
+        <td class="text-right">23.3%</td>
+        <td class="text-right font-semibold">5.1%</td>
+        <td class="text-right">21.7%</td>
+        <td class="text-right">+189 tab.</td>
+        <td class="text-center">
+          <span class="badge badge-xs badge-ghost">
+            No logrado
+          </span>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Quetiapina 100mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">55.7%</td>
+        <td class="text-right font-semibold">42.9%</td>
+        <td class="text-right">76.9%</td>
+        <td class="text-right">+122 tab.</td>
+        <td class="text-center">
+          <span class="badge badge-xs badge-ghost">
+            No logrado
+          </span>
+        </td>
+      </tr>
+      
+    </tbody>
+    <tfoot>
+      <tr class="font-bold bg-base-200/60">
+        <td colspan="6">Extras · 1 de 7 logrados → 0.00%</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+
+
+<div class="panel p-3 overflow-x-auto">
+  <h3 class="text-sm font-semibold mb-2">Detalle por Molécula</h3>
+  <table class="table table-xs whitespace-nowrap">
+    <thead>
+      <tr>
+        <th>Laboratorio</th>
+        <th>Molécula</th>
+        <th>Sustituto</th>
+        <th class="text-right">Sustituto (tab.)</th>
+        <th class="text-right">Total (tab.)</th>
+        <th class="text-right">Real</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Dapaglifozina</td>
+        <td class="max-w-[18rem] truncate" title="Dapagliflozina 10mg IR Adiuvo, 30 tabletas">Dapagliflozina 10mg IR Adiuvo, 30 tabletas</td>
+        <td class="text-right">1,350</td>
+        <td class="text-right font-semibold">2,190</td>
+        <td class="text-right font-semibold">61.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Levotiroxina</td>
+        <td class="max-w-[18rem] truncate" title="Levotiroxina 100mcg Adiuvo, 1 de 100 tabletas">Levotiroxina 100mcg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">773</td>
+        <td class="text-right font-semibold">1,833</td>
+        <td class="text-right font-semibold">42.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Acetaminofen</td>
+        <td class="max-w-[18rem] truncate" title="Acetaminofen 500mg Adiuvo, 1 de 100 tabletas">Acetaminofen 500mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">354</td>
+        <td class="text-right font-semibold">1,744</td>
+        <td class="text-right font-semibold">20.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Irbesartan</td>
+        <td class="max-w-[18rem] truncate" title="Irbesartan 300mg Adiuvo, 28 comprimidos">Irbesartan 300mg Adiuvo, 28 comprimidos</td>
+        <td class="text-right">1,176</td>
+        <td class="text-right font-semibold">1,676</td>
+        <td class="text-right font-semibold">70.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Dobesilato calcico</td>
+        <td class="max-w-[18rem] truncate" title="Dobesilato Calcico 500mg Adiuvo, 1 de 100">Dobesilato Calcico 500mg Adiuvo, 1 de 100</td>
+        <td class="text-right">1,168</td>
+        <td class="text-right font-semibold">1,662</td>
+        <td class="text-right font-semibold">70.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Diosmina</td>
+        <td class="max-w-[18rem] truncate" title="Diflah 1000mg Adiuvo, 30 tabletas">Diflah 1000mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">840</td>
+        <td class="text-right font-semibold">1,590</td>
+        <td class="text-right font-semibold">52.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Levotiroxina</td>
+        <td class="max-w-[18rem] truncate" title="Levotiroxina 50mcg Adiuvo, 1 de 100 tabletas">Levotiroxina 50mcg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">200</td>
+        <td class="text-right font-semibold">1,590</td>
+        <td class="text-right font-semibold">12.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Acido Folico</td>
+        <td class="max-w-[18rem] truncate" title="Acido Folico 5mg Adiuvo, 1 de 100 tabletas">Acido Folico 5mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">1,090</td>
+        <td class="text-right font-semibold">1,555</td>
+        <td class="text-right font-semibold">70.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Alfa Cetoanalogos de Aminoacidos</td>
+        <td class="max-w-[18rem] truncate" title="Akothac, 1 de 100 tabletas">Akothac, 1 de 100 tabletas</td>
+        <td class="text-right">860</td>
+        <td class="text-right font-semibold">1,500</td>
+        <td class="text-right font-semibold">57.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Diosmina</td>
+        <td class="max-w-[18rem] truncate" title="Diflah 500mg Adiuvo, 30 comprimidos">Diflah 500mg Adiuvo, 30 comprimidos</td>
+        <td class="text-right">840</td>
+        <td class="text-right font-semibold">1,470</td>
+        <td class="text-right font-semibold">57.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Apixaban</td>
+        <td class="max-w-[18rem] truncate" title="Apixaban 2.5mg Adiuvo, 1 de 20 tabletas">Apixaban 2.5mg Adiuvo, 1 de 20 tabletas</td>
+        <td class="text-right">870</td>
+        <td class="text-right font-semibold">1,420</td>
+        <td class="text-right font-semibold">61.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Acido Acetilsalicilico</td>
+        <td class="max-w-[18rem] truncate" title="Xtrina 81mg Adiuvo, 1 de 100 tabletas">Xtrina 81mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">170</td>
+        <td class="text-right font-semibold">1,340</td>
+        <td class="text-right font-semibold">12.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Sertralina</td>
+        <td class="max-w-[18rem] truncate" title="Sertralina 50mg Adiuvo, 1 de 3 blisters">Sertralina 50mg Adiuvo, 1 de 3 blisters</td>
+        <td class="text-right">720</td>
+        <td class="text-right font-semibold">1,206</td>
+        <td class="text-right font-semibold">59.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Esomeprazol</td>
+        <td class="max-w-[18rem] truncate" title="Esomeprazol 40mg Adiuvo, 1 de 30">Esomeprazol 40mg Adiuvo, 1 de 30</td>
+        <td class="text-right">787</td>
+        <td class="text-right font-semibold">1,182</td>
+        <td class="text-right font-semibold">66.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Olmesartan Medoxomil</td>
+        <td class="max-w-[18rem] truncate" title="Olmesartan+Amlodipina 40/5mg Adiuvo, 30 tabletas">Olmesartan+Amlodipina 40/5mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">450</td>
+        <td class="text-right font-semibold">1,128</td>
+        <td class="text-right font-semibold">39.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Tamsulosina</td>
+        <td class="max-w-[18rem] truncate" title="Tamsulosina 0.4mg+Dutasterida 0.5mg Adiuvo, 30 capsulas">Tamsulosina 0.4mg+Dutasterida 0.5mg Adiuvo, 30 capsulas</td>
+        <td class="text-right">810</td>
+        <td class="text-right font-semibold">1,110</td>
+        <td class="text-right font-semibold">73.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Atorvastatina</td>
+        <td class="max-w-[18rem] truncate" title="Atorvastatina 40mg Adiuvo, 30 tabletas">Atorvastatina 40mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">630</td>
+        <td class="text-right font-semibold">1,108</td>
+        <td class="text-right font-semibold">56.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Metformina</td>
+        <td class="max-w-[18rem] truncate" title="Dapagliflozina 5mg+Metformina 1000mg  XR Adiuvo, 30 tabletas">Dapagliflozina 5mg+Metformina 1000mg  XR Adiuvo, 30 tabletas</td>
+        <td class="text-right">210</td>
+        <td class="text-right font-semibold">1,080</td>
+        <td class="text-right font-semibold">19.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Metformina</td>
+        <td class="max-w-[18rem] truncate" title="Metformina 500mg Adiuvo, 30 tabletas">Metformina 500mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">630</td>
+        <td class="text-right font-semibold">1,020</td>
+        <td class="text-right font-semibold">61.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Amoxicilina</td>
+        <td class="max-w-[18rem] truncate" title="Amoxicilina AMOXIUM 500mg Adiuvo, 1 de 100">Amoxicilina AMOXIUM 500mg Adiuvo, 1 de 100</td>
+        <td class="text-right">451</td>
+        <td class="text-right font-semibold">996</td>
+        <td class="text-right font-semibold">45.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Amlodipina</td>
+        <td class="max-w-[18rem] truncate" title="Valsartan 320 + Hidroclorotiazida 25 + Amlodipina 10 Adiuvo, 30 Tabletas">Valsartan 320 + Hidroclorotiazida 25 + Amlodipina 10 Adiuvo, 30 Tabletas</td>
+        <td class="text-right">150</td>
+        <td class="text-right font-semibold">962</td>
+        <td class="text-right font-semibold">15.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Levotiroxina</td>
+        <td class="max-w-[18rem] truncate" title="Levotiroxina 75mcg Adiuvo , 1 de 100 tabletas ">Levotiroxina 75mcg Adiuvo , 1 de 100 tabletas </td>
+        <td class="text-right">100</td>
+        <td class="text-right font-semibold">920</td>
+        <td class="text-right font-semibold">10.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Irbesartan</td>
+        <td class="max-w-[18rem] truncate" title="Irbesartan+Hidroclorotiazida 300/25mg Adiuvo, 28 tabletas">Irbesartan+Hidroclorotiazida 300/25mg Adiuvo, 28 tabletas</td>
+        <td class="text-right">504</td>
+        <td class="text-right font-semibold">894</td>
+        <td class="text-right font-semibold">56.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Furosemide</td>
+        <td class="max-w-[18rem] truncate" title="Furosemida 40mg Adiuvo, 1 de 100 tabletas">Furosemida 40mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">440</td>
+        <td class="text-right font-semibold">870</td>
+        <td class="text-right font-semibold">50.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Metformina</td>
+        <td class="max-w-[18rem] truncate" title="Dapagliflozina 10mg+Metformina 1000mg  XR Adiuvo, 30 tabletas">Dapagliflozina 10mg+Metformina 1000mg  XR Adiuvo, 30 tabletas</td>
+        <td class="text-right">270</td>
+        <td class="text-right font-semibold">870</td>
+        <td class="text-right font-semibold">31.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Vitamina C</td>
+        <td class="max-w-[18rem] truncate" title="Vitamina C 500mg Adiuvo, 1 de 100 tabletas ">Vitamina C 500mg Adiuvo, 1 de 100 tabletas </td>
+        <td class="text-right">840</td>
+        <td class="text-right font-semibold">840</td>
+        <td class="text-right font-semibold">100.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Pregabalina</td>
+        <td class="max-w-[18rem] truncate" title="Pregabalina 75mg Adiuvo, 1 de 30 capsulas">Pregabalina 75mg Adiuvo, 1 de 30 capsulas</td>
+        <td class="text-right">385</td>
+        <td class="text-right font-semibold">815</td>
+        <td class="text-right font-semibold">47.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Metformina</td>
+        <td class="max-w-[18rem] truncate" title="Metformina Glufemet 850mg ADIUVO, 30 tabletas">Metformina Glufemet 850mg ADIUVO, 30 tabletas</td>
+        <td class="text-right">480</td>
+        <td class="text-right font-semibold">798</td>
+        <td class="text-right font-semibold">60.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Dexketoprofeno</td>
+        <td class="max-w-[18rem] truncate" title="Dexketoprofeno 25mg Solucion Oral Adiuvo, 1 de 10 sobres">Dexketoprofeno 25mg Solucion Oral Adiuvo, 1 de 10 sobres</td>
+        <td class="text-right">451</td>
+        <td class="text-right font-semibold">793</td>
+        <td class="text-right font-semibold">56.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Nebivolol</td>
+        <td class="max-w-[18rem] truncate" title="Nebivolol 5mg Adiuvo, 30 tabletas">Nebivolol 5mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">390</td>
+        <td class="text-right font-semibold">790</td>
+        <td class="text-right font-semibold">49.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Ciprofibrato</td>
+        <td class="max-w-[18rem] truncate" title="Ciprofibrato 100mg Adiuvo, 30 tabletas">Ciprofibrato 100mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">570</td>
+        <td class="text-right font-semibold">790</td>
+        <td class="text-right font-semibold">72.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Linagliptina</td>
+        <td class="max-w-[18rem] truncate" title="Linagliptina 5mg Adiuvo, 20 tabletas">Linagliptina 5mg Adiuvo, 20 tabletas</td>
+        <td class="text-right">40</td>
+        <td class="text-right font-semibold">790</td>
+        <td class="text-right font-semibold">5.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Amitriptilina</td>
+        <td class="max-w-[18rem] truncate" title="Amitriptilina 25mg Adiuvo, 1 de 100 tabletas">Amitriptilina 25mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">555</td>
+        <td class="text-right font-semibold">775</td>
+        <td class="text-right font-semibold">71.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Acetaminofen</td>
+        <td class="max-w-[18rem] truncate" title="Acetaminofen 750mg Adiuvo, 1 de 100 tabletas">Acetaminofen 750mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">482</td>
+        <td class="text-right font-semibold">765</td>
+        <td class="text-right font-semibold">63.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Irbesartan</td>
+        <td class="max-w-[18rem] truncate" title="Irbesartan+Hidroclorotiazida 300/12.5mg Adiuvo, 28 comprimidos">Irbesartan+Hidroclorotiazida 300/12.5mg Adiuvo, 28 comprimidos</td>
+        <td class="text-right">308</td>
+        <td class="text-right font-semibold">754</td>
+        <td class="text-right font-semibold">40.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Sitagliptina</td>
+        <td class="max-w-[18rem] truncate" title="Sitagliptina+Metformina 50/1000mg Adiuvo, 30 tabletas">Sitagliptina+Metformina 50/1000mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">360</td>
+        <td class="text-right font-semibold">708</td>
+        <td class="text-right font-semibold">50.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Citrato de calcio</td>
+        <td class="max-w-[18rem] truncate" title="Citrato de Calcio + Vitamina D3 Adiuvo, 30 tabletas">Citrato de Calcio + Vitamina D3 Adiuvo, 30 tabletas</td>
+        <td class="text-right">210</td>
+        <td class="text-right font-semibold">690</td>
+        <td class="text-right font-semibold">30.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Gliclazida</td>
+        <td class="max-w-[18rem] truncate" title="Gliclazida 60MR Adiuvo, 30 tabletas">Gliclazida 60MR Adiuvo, 30 tabletas</td>
+        <td class="text-right">0</td>
+        <td class="text-right font-semibold">690</td>
+        <td class="text-right font-semibold">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Levotiroxina</td>
+        <td class="max-w-[18rem] truncate" title="Levotiroxina 25mcg Adiuvo, 1 de 100 tabletas">Levotiroxina 25mcg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">120</td>
+        <td class="text-right font-semibold">680</td>
+        <td class="text-right font-semibold">17.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Amoxicilina</td>
+        <td class="max-w-[18rem] truncate" title="Amoxicilina+Acido Clavulanico 875/125mg Adiuvo (Koact), 1 de 15">Amoxicilina+Acido Clavulanico 875/125mg Adiuvo (Koact), 1 de 15</td>
+        <td class="text-right">516</td>
+        <td class="text-right font-semibold">664</td>
+        <td class="text-right font-semibold">77.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Pregabalina</td>
+        <td class="max-w-[18rem] truncate" title="Pregabalina 150mg Adiuvo, 1 de 30 capsulas">Pregabalina 150mg Adiuvo, 1 de 30 capsulas</td>
+        <td class="text-right">405</td>
+        <td class="text-right font-semibold">635</td>
+        <td class="text-right font-semibold">63.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Olmesartan Medoxomil</td>
+        <td class="max-w-[18rem] truncate" title="Olmesartan+Amlodipina 20/5mg Adiuvo, 30 tabletas">Olmesartan+Amlodipina 20/5mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">616</td>
+        <td class="text-right font-semibold">29.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Cetirizina</td>
+        <td class="max-w-[18rem] truncate" title="Cetirizina 10mg Adiuvo, 1 de 100 tabletas">Cetirizina 10mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">448</td>
+        <td class="text-right font-semibold">607</td>
+        <td class="text-right font-semibold">73.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Candesartan cilexetilo</td>
+        <td class="max-w-[18rem] truncate" title="Candesartan 32mg Adiuvo, 28 comprimidos">Candesartan 32mg Adiuvo, 28 comprimidos</td>
+        <td class="text-right">168</td>
+        <td class="text-right font-semibold">600</td>
+        <td class="text-right font-semibold">28.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Vitamina E</td>
+        <td class="max-w-[18rem] truncate" title="Vitamina E 400UI Adiuvo, 1 de 30 softgel">Vitamina E 400UI Adiuvo, 1 de 30 softgel</td>
+        <td class="text-right">501</td>
+        <td class="text-right font-semibold">591</td>
+        <td class="text-right font-semibold">84.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Escitalopram</td>
+        <td class="max-w-[18rem] truncate" title="Escitalopram 10mg Adiuvo, 30 comprimidos">Escitalopram 10mg Adiuvo, 30 comprimidos</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">584</td>
+        <td class="text-right font-semibold">30.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Dexketoprofeno</td>
+        <td class="max-w-[18rem] truncate" title="Dexketoprofeno 25mg Adiuvo, 1 de 10">Dexketoprofeno 25mg Adiuvo, 1 de 10</td>
+        <td class="text-right">320</td>
+        <td class="text-right font-semibold">544</td>
+        <td class="text-right font-semibold">58.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Quetiapina</td>
+        <td class="max-w-[18rem] truncate" title="Quetiapina 25mg Adiuvo, 30 tabletas">Quetiapina 25mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">270</td>
+        <td class="text-right font-semibold">540</td>
+        <td class="text-right font-semibold">50.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Metformina</td>
+        <td class="max-w-[18rem] truncate" title="Metformina 1000mg XR Adiuvo, 30 tabletas">Metformina 1000mg XR Adiuvo, 30 tabletas</td>
+        <td class="text-right">360</td>
+        <td class="text-right font-semibold">540</td>
+        <td class="text-right font-semibold">66.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Enalapril Maleato</td>
+        <td class="max-w-[18rem] truncate" title="Enalapril 20mg ADIUVO, 1 de 100">Enalapril 20mg ADIUVO, 1 de 100</td>
+        <td class="text-right">369</td>
+        <td class="text-right font-semibold">519</td>
+        <td class="text-right font-semibold">71.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Bisoprolol</td>
+        <td class="max-w-[18rem] truncate" title="Bisoprolol 10mg Adiuvo, 30 tabletas">Bisoprolol 10mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">210</td>
+        <td class="text-right font-semibold">510</td>
+        <td class="text-right font-semibold">41.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Bisoprolol</td>
+        <td class="max-w-[18rem] truncate" title="Bisoprolol 5mg Adiuvo, 30 comprimidos">Bisoprolol 5mg Adiuvo, 30 comprimidos</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">510</td>
+        <td class="text-right font-semibold">35.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Espironolactona</td>
+        <td class="max-w-[18rem] truncate" title="Espironolactona 25mg Adiuvo, 30 tabletas">Espironolactona 25mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">120</td>
+        <td class="text-right font-semibold">510</td>
+        <td class="text-right font-semibold">23.5%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Olmesartan Medoxomil</td>
+        <td class="max-w-[18rem] truncate" title="Olmesartan 20mg Adiuvo, 28 tabletas">Olmesartan 20mg Adiuvo, 28 tabletas</td>
+        <td class="text-right">56</td>
+        <td class="text-right font-semibold">504</td>
+        <td class="text-right font-semibold">11.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Pantoprazol</td>
+        <td class="max-w-[18rem] truncate" title="Pantoprazol 40mg Adiuvo, 1 de 100 comprimidos">Pantoprazol 40mg Adiuvo, 1 de 100 comprimidos</td>
+        <td class="text-right">260</td>
+        <td class="text-right font-semibold">492</td>
+        <td class="text-right font-semibold">52.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Cilostazol</td>
+        <td class="max-w-[18rem] truncate" title="Cilostazol 100 mg Adiuvo, 28 comprimidos">Cilostazol 100 mg Adiuvo, 28 comprimidos</td>
+        <td class="text-right">336</td>
+        <td class="text-right font-semibold">486</td>
+        <td class="text-right font-semibold">69.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Amlodipina</td>
+        <td class="max-w-[18rem] truncate" title="Amlodipina 10mg Adiuvo, 1 de 30 tabletas">Amlodipina 10mg Adiuvo, 1 de 30 tabletas</td>
+        <td class="text-right">393</td>
+        <td class="text-right font-semibold">483</td>
+        <td class="text-right font-semibold">81.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Apixaban</td>
+        <td class="max-w-[18rem] truncate" title="Apixaban 5mg Adiuvo, 1 de 28 tabletas">Apixaban 5mg Adiuvo, 1 de 28 tabletas</td>
+        <td class="text-right">0</td>
+        <td class="text-right font-semibold">480</td>
+        <td class="text-right font-semibold">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Colageno</td>
+        <td class="max-w-[18rem] truncate" title="Colageno 10g Adiuvo, 1 de 30 sobres">Colageno 10g Adiuvo, 1 de 30 sobres</td>
+        <td class="text-right">444</td>
+        <td class="text-right font-semibold">474</td>
+        <td class="text-right font-semibold">93.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Hidroclorotiazida</td>
+        <td class="max-w-[18rem] truncate" title="Olmesartan+Hidroclorotizida 20/12.5mg Adiuvo, 30 tabletas">Olmesartan+Hidroclorotizida 20/12.5mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">460</td>
+        <td class="text-right font-semibold">39.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Clopidogrel</td>
+        <td class="max-w-[18rem] truncate" title="Clopidogrel 75mg Adiuvo, 30 tabletas">Clopidogrel 75mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">150</td>
+        <td class="text-right font-semibold">458</td>
+        <td class="text-right font-semibold">32.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Irbesartan</td>
+        <td class="max-w-[18rem] truncate" title="Irbesartan+Hidroclorotiazida 150/12.5mg Adiuvo, 28 tabletas">Irbesartan+Hidroclorotiazida 150/12.5mg Adiuvo, 28 tabletas</td>
+        <td class="text-right">308</td>
+        <td class="text-right font-semibold">458</td>
+        <td class="text-right font-semibold">67.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Amlodipina</td>
+        <td class="max-w-[18rem] truncate" title="Amlodipina 5mg Adiuvo, 1 de 30 tabletas">Amlodipina 5mg Adiuvo, 1 de 30 tabletas</td>
+        <td class="text-right">330</td>
+        <td class="text-right font-semibold">450</td>
+        <td class="text-right font-semibold">73.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Irbesartan</td>
+        <td class="max-w-[18rem] truncate" title="Irbesartan+Amlodipina 300/5mg Adiuvo, 30 tabletas ">Irbesartan+Amlodipina 300/5mg Adiuvo, 30 tabletas </td>
+        <td class="text-right">300</td>
+        <td class="text-right font-semibold">450</td>
+        <td class="text-right font-semibold">66.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Irbesartan</td>
+        <td class="max-w-[18rem] truncate" title="Irbesartan 150mg Adiuvo, 28 comprimidos">Irbesartan 150mg Adiuvo, 28 comprimidos</td>
+        <td class="text-right">252</td>
+        <td class="text-right font-semibold">430</td>
+        <td class="text-right font-semibold">58.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Loratadina</td>
+        <td class="max-w-[18rem] truncate" title="Loratadina 10mg Adiuvo, 1 de 100 tabletas">Loratadina 10mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">364</td>
+        <td class="text-right font-semibold">429</td>
+        <td class="text-right font-semibold">84.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Quetiapina</td>
+        <td class="max-w-[18rem] truncate" title="Quetiapina 100mg Adiuvo, 30 tabletas">Quetiapina 100mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">420</td>
+        <td class="text-right font-semibold">42.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Hidroxicloroquina</td>
+        <td class="max-w-[18rem] truncate" title="Hidroxicloroquina 400mg Adiuvo, 30 tabletas">Hidroxicloroquina 400mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">240</td>
+        <td class="text-right font-semibold">420</td>
+        <td class="text-right font-semibold">57.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Metformina</td>
+        <td class="max-w-[18rem] truncate" title="Metformina 750 XR Adiuvo, 30 comprimidos">Metformina 750 XR Adiuvo, 30 comprimidos</td>
+        <td class="text-right">0</td>
+        <td class="text-right font-semibold">420</td>
+        <td class="text-right font-semibold">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Rosuvastatina</td>
+        <td class="max-w-[18rem] truncate" title="Rosuvastatina 20mg Adiuvo, 30 comprimidos">Rosuvastatina 20mg Adiuvo, 30 comprimidos</td>
+        <td class="text-right">120</td>
+        <td class="text-right font-semibold">414</td>
+        <td class="text-right font-semibold">29.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Fluoxetina</td>
+        <td class="max-w-[18rem] truncate" title="Fluoxetina 20mg Adiuvo, 1 de 20 capsulas">Fluoxetina 20mg Adiuvo, 1 de 20 capsulas</td>
+        <td class="text-right">255</td>
+        <td class="text-right font-semibold">405</td>
+        <td class="text-right font-semibold">63.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Atenolol</td>
+        <td class="max-w-[18rem] truncate" title="Atenolol 100mg Adiuvo, 1 de 100">Atenolol 100mg Adiuvo, 1 de 100</td>
+        <td class="text-right">350</td>
+        <td class="text-right font-semibold">403</td>
+        <td class="text-right font-semibold">86.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Lansoprazol</td>
+        <td class="max-w-[18rem] truncate" title="Lansoprazol 30mg Adiuvo, 1 de 100">Lansoprazol 30mg Adiuvo, 1 de 100</td>
+        <td class="text-right">237</td>
+        <td class="text-right font-semibold">395</td>
+        <td class="text-right font-semibold">60.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Olmesartan Medoxomil</td>
+        <td class="max-w-[18rem] truncate" title="Olmesartan 40mg Adiuvo, 28 tabletas">Olmesartan 40mg Adiuvo, 28 tabletas</td>
+        <td class="text-right">84</td>
+        <td class="text-right font-semibold">390</td>
+        <td class="text-right font-semibold">21.5%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Rosuvastatina</td>
+        <td class="max-w-[18rem] truncate" title="Rosuvastatina 10mg Adiuvo, 30 comprimidos">Rosuvastatina 10mg Adiuvo, 30 comprimidos</td>
+        <td class="text-right">240</td>
+        <td class="text-right font-semibold">386</td>
+        <td class="text-right font-semibold">62.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Gabapentina</td>
+        <td class="max-w-[18rem] truncate" title="Neupentin 300mg, 1 de 20">Neupentin 300mg, 1 de 20</td>
+        <td class="text-right">164</td>
+        <td class="text-right font-semibold">374</td>
+        <td class="text-right font-semibold">43.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Levotiroxina</td>
+        <td class="max-w-[18rem] truncate" title="Levotiroxina 125mcg Adiuvo , 1 de 100 tabletas ">Levotiroxina 125mcg Adiuvo , 1 de 100 tabletas </td>
+        <td class="text-right">0</td>
+        <td class="text-right font-semibold">370</td>
+        <td class="text-right font-semibold">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Flunarizina</td>
+        <td class="max-w-[18rem] truncate" title="Flunarizina 10mg Adiuvo, 30 tabletas ">Flunarizina 10mg Adiuvo, 30 tabletas </td>
+        <td class="text-right">300</td>
+        <td class="text-right font-semibold">360</td>
+        <td class="text-right font-semibold">83.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Espironolactona</td>
+        <td class="max-w-[18rem] truncate" title="Espironolactona 100mg Adiuvo, 30 tabletas">Espironolactona 100mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">360</td>
+        <td class="text-right font-semibold">50.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Gabapentina</td>
+        <td class="max-w-[18rem] truncate" title="Gabapentina 300mg Adiuvo, 30 capsulas">Gabapentina 300mg Adiuvo, 30 capsulas</td>
+        <td class="text-right">240</td>
+        <td class="text-right font-semibold">360</td>
+        <td class="text-right font-semibold">66.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Lamotrigina</td>
+        <td class="max-w-[18rem] truncate" title="Lamotrigina 100mg Adiuvo, 30 tabletas">Lamotrigina 100mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">210</td>
+        <td class="text-right font-semibold">360</td>
+        <td class="text-right font-semibold">58.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Losartan Potasico</td>
+        <td class="max-w-[18rem] truncate" title="Losartan+Hidroclorotiazida 100/25mg Adiuvo, 30 comprimidos">Losartan+Hidroclorotiazida 100/25mg Adiuvo, 30 comprimidos</td>
+        <td class="text-right">270</td>
+        <td class="text-right font-semibold">360</td>
+        <td class="text-right font-semibold">75.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Diclofenaco Sódico</td>
+        <td class="max-w-[18rem] truncate" title="Dolo-Nerviovital XR, 1 de 100 tabletas">Dolo-Nerviovital XR, 1 de 100 tabletas</td>
+        <td class="text-right">215</td>
+        <td class="text-right font-semibold">343</td>
+        <td class="text-right font-semibold">62.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Levotiroxina</td>
+        <td class="max-w-[18rem] truncate" title="Levotiroxina 150mcg Adiuvo, 1 de 100 tabletas ">Levotiroxina 150mcg Adiuvo, 1 de 100 tabletas </td>
+        <td class="text-right">80</td>
+        <td class="text-right font-semibold">340</td>
+        <td class="text-right font-semibold">23.5%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Cinarizina</td>
+        <td class="max-w-[18rem] truncate" title="Cinarizina 75mg Adiuvo, 30 tabletas">Cinarizina 75mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">30</td>
+        <td class="text-right font-semibold">340</td>
+        <td class="text-right font-semibold">8.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Infarma</td>
+        <td class="font-medium">Benzocaina</td>
+        <td class="max-w-[18rem] truncate" title="Mentolina Pastillas, 1 de 48 tabletas">Mentolina Pastillas, 1 de 48 tabletas</td>
+        <td class="text-right">201</td>
+        <td class="text-right font-semibold">338</td>
+        <td class="text-right font-semibold">59.5%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Ciproterona</td>
+        <td class="max-w-[18rem] truncate" title="Genzinity, 21 Tabletas">Genzinity, 21 Tabletas</td>
+        <td class="text-right">42</td>
+        <td class="text-right font-semibold">336</td>
+        <td class="text-right font-semibold">12.5%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Diclofenaco Potasico</td>
+        <td class="max-w-[18rem] truncate" title="Diclofenaco Potasico 100mg Adiuvo , 1 de 100 capsulas">Diclofenaco Potasico 100mg Adiuvo , 1 de 100 capsulas</td>
+        <td class="text-right">320</td>
+        <td class="text-right font-semibold">334</td>
+        <td class="text-right font-semibold">95.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Tamsulosina</td>
+        <td class="max-w-[18rem] truncate" title="Tamsulosina PROTAM 0.4mg Adiuvo, 30 capsulas">Tamsulosina PROTAM 0.4mg Adiuvo, 30 capsulas</td>
+        <td class="text-right">210</td>
+        <td class="text-right font-semibold">330</td>
+        <td class="text-right font-semibold">63.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Duloxetina</td>
+        <td class="max-w-[18rem] truncate" title="Duloxetina 60mg Adiuvo, 30 capsulas">Duloxetina 60mg Adiuvo, 30 capsulas</td>
+        <td class="text-right">120</td>
+        <td class="text-right font-semibold">330</td>
+        <td class="text-right font-semibold">36.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Etoricoxib</td>
+        <td class="max-w-[18rem] truncate" title="Etoricoxib 120mg Adiuvo, 1 de 100 tabletas">Etoricoxib 120mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">209</td>
+        <td class="text-right font-semibold">328</td>
+        <td class="text-right font-semibold">63.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Alopurinol</td>
+        <td class="max-w-[18rem] truncate" title="Alopurinol 300mg Adiuvo, 1 de 30 comprimidos">Alopurinol 300mg Adiuvo, 1 de 30 comprimidos</td>
+        <td class="text-right">120</td>
+        <td class="text-right font-semibold">328</td>
+        <td class="text-right font-semibold">36.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Nitazoxanida</td>
+        <td class="max-w-[18rem] truncate" title="Nitazoxanida 500mg Adiuvo, 6 comprimidos">Nitazoxanida 500mg Adiuvo, 6 comprimidos</td>
+        <td class="text-right">306</td>
+        <td class="text-right font-semibold">324</td>
+        <td class="text-right font-semibold">94.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Carvedilol</td>
+        <td class="max-w-[18rem] truncate" title="Carvedilol 25mg Adiuvo, 30 comprimidos">Carvedilol 25mg Adiuvo, 30 comprimidos</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">324</td>
+        <td class="text-right font-semibold">55.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Olmesartan Medoxomil</td>
+        <td class="max-w-[18rem] truncate" title="Olmesartan+Amlodipina 40/10mg Adiuvo, 30 tabletas">Olmesartan+Amlodipina 40/10mg Adiuvo, 30 tabletas</td>
+        <td class="text-right">180</td>
+        <td class="text-right font-semibold">320</td>
+        <td class="text-right font-semibold">56.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Ciprofloxacina</td>
+        <td class="max-w-[18rem] truncate" title="Ciprofloxacina 500mg Adiuvo (Ciflomax), 1 de 100">Ciprofloxacina 500mg Adiuvo (Ciflomax), 1 de 100</td>
+        <td class="text-right">191</td>
+        <td class="text-right font-semibold">319</td>
+        <td class="text-right font-semibold">59.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Tiamina-Vit.B1</td>
+        <td class="max-w-[18rem] truncate" title="Nerviovital, 1 de 100 tabletas">Nerviovital, 1 de 100 tabletas</td>
+        <td class="text-right">119</td>
+        <td class="text-right font-semibold">314</td>
+        <td class="text-right font-semibold">37.9%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Metformina</td>
+        <td class="max-w-[18rem] truncate" title="Metformina+Glibenclamida 1000/5mg Adiuvo, 40 comprimidos">Metformina+Glibenclamida 1000/5mg Adiuvo, 40 comprimidos</td>
+        <td class="text-right">120</td>
+        <td class="text-right font-semibold">310</td>
+        <td class="text-right font-semibold">38.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Bromuro de Otilonio</td>
+        <td class="max-w-[18rem] truncate" title="Bromuro de Otilonio 40mg Adiuvo 1 de 30 tabletas">Bromuro de Otilonio 40mg Adiuvo 1 de 30 tabletas</td>
+        <td class="text-right">140</td>
+        <td class="text-right font-semibold">310</td>
+        <td class="text-right font-semibold">45.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="font-medium">Amlodipina</td>
+        <td class="max-w-[18rem] truncate" title="Valsartan 160 + Hidroclorotiazida 12.5 + Amlodipina 5 Adiuvo, 30 tabletas">Valsartan 160 + Hidroclorotiazida 12.5 + Amlodipina 5 Adiuvo, 30 tabletas</td>
+        <td class="text-right">0</td>
+        <td class="text-right font-semibold">308</td>
+        <td class="text-right font-semibold">0.0%</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+
   
-</p></div>
-
-
+</div>
+</main>
 
 <script>
-  // «Actualizar» vacía el informe recordado en el servidor (cinco minutos) y
-  // recarga la página entera: la tabla la pide el motor, pero el titular —la
-  // nota, los avisos— lo pinta el servidor y se quedaría viejo.
-  (function () {
-    var boton = document.getElementById("nota-actualizar");
-    if (!boton) return;
-    boton.addEventListener("click", function () {
-      var recargar = function () { window.location.reload(); };
-      boton.disabled = true;
-      fetch("/sustituciones/nota/refrescar", { cache: "no-store" }).then(
-        recargar,
-        recargar
-      );
-    });
-  })();
-</script>
-
-  </main>
-
-  
-<script data-static-filter>
 (function () {
-  var form = document.querySelector('form');
+  var form = document.querySelector('form[action="/sustituciones/nota-oficial"]');
   var box = document.getElementById('nota-contenido');
   if (!form || !box) return;
   var datos = null;
@@ -789,17 +1434,43 @@
     if (datos) return Promise.resolve(datos);
     return fetch('./data/nota.json').then(function (r) { return r.json(); }).then(function (d) { datos = d; return d; });
   }
+  function filtrarLabEnDOM() {
+    var labSel = form.querySelector('[name="lab_filtro"]');
+    var lab = (labSel ? labSel.value : '').trim().toLowerCase();
+    var h3s = box.querySelectorAll('h3');
+    var molTable = null;
+    h3s.forEach(function (h) {
+      if (h.textContent.indexOf('Detalle por Mol') !== -1) {
+        molTable = h.parentElement.querySelector('table');
+      }
+    });
+    if (!molTable) return;
+    molTable.querySelectorAll('tbody tr').forEach(function (tr) {
+      var td0 = tr.querySelector('td');
+      if (!td0) return;
+      var rowLab = td0.textContent.trim().toLowerCase();
+      tr.style.display = (!lab || rowLab === lab) ? '' : 'none';
+    });
+  }
   function aplicar() {
     cargar().then(function (all) {
       var tu = form.querySelector('[name="tipo_usuario"]')?.value || '';
-      var ex = form.querySelector('input[type="checkbox"][name="excel"]')?.checked ? '1' : '0';
-      var html = all[tu + ':' + ex];
-      if (html) box.innerHTML = html;
+      var html = all[tu] || all[''];
+      if (html) {
+        box.innerHTML = html;
+        filtrarLabEnDOM();
+      }
     });
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); aplicar(); });
-  form.querySelectorAll('select, input[type="checkbox"]').forEach(function (el) { el.addEventListener('change', aplicar); });
+  form.querySelectorAll('select').forEach(function (el) {
+    el.addEventListener('change', function () {
+      if (el.name === 'lab_filtro') { filtrarLabEnDOM(); }
+      else { aplicar(); }
+    });
+  });
 })();
 </script>
+
 </body>
 </html>

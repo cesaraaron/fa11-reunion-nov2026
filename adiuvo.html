@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html lang="es" data-theme="fapro">
 <head>
   <meta charset="utf-8">
@@ -7,8 +6,6 @@
   <title>Adiuvo · Reunión · FA Procesos</title>
   <meta name="color-scheme" content="light dark" id="meta-color-scheme">
   <script>
-    // Aplica la elección guardada antes del primer pintado (sin destello).
-    // Sin elección se sigue la preferencia del sistema.
     (function () {
       try {
         var t = localStorage.getItem("fapro-theme");
@@ -18,60 +15,96 @@
           "data-theme", oscuro ? "fapro-dark" : "fapro");
         document.getElementById("meta-color-scheme").content =
           oscuro ? "dark" : "light";
-      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+      } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./static/app.css?v=1796608958">
-  <script src="./static/htmx.min.js?v=1796608958" defer></script>
-  <script src="./static/alpine.min.js?v=1796608958" defer></script>
-  <script src="./static/nav.js?v=1796608958" defer></script>
-  
-  <script src="./static/buscar_select.js?v=1796608958" defer></script>
-  <script src="./static/ordenar.js?v=1796608958" defer></script>
-  <script src="./static/autocompletar.js?v=1796608958" defer></script>
-<style id="ghpages-pills">
-.reunion-pills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.reunion-pill {
-  display: inline-flex; align-items: center; padding: 0.32rem 0.78rem;
-  border-radius: 9999px; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
-  text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
-  border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
-  color: inherit; opacity: 0.78;
-}
-.reunion-pill:hover { opacity: 1; background: color-mix(in oklch, currentColor 7%, transparent); }
-.reunion-pill.is-active {
-  opacity: 1; font-weight: 600;
-  background: var(--color-primary, #d97757);
-  border-color: var(--color-primary, #d97757);
-  color: #ffffff;
-}
-</style>
+  <link rel="stylesheet" href="./static/app.css?v=1796672648">
+  <script src="./static/htmx.min.js?v=1796672648" defer></script>
+  <script src="./static/alpine.min.js?v=1796672648" defer></script>
+  <script src="./static/tabla.js?v=1796672648" defer></script>
+  <script src="./static/buscar_select.js?v=1796672648" defer></script>
+  <script src="./static/ordenar.js?v=1796672648" defer></script>
+  <script src="./static/autocompletar.js?v=1796672648" defer></script>
+  <style>
+    .reunion-pills { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .reunion-pill {
+      display: inline-flex; align-items: center; padding: 0.32rem 0.78rem;
+      border-radius: 9999px; font-size: 0.8rem; font-weight: 500; line-height: 1.2;
+      text-decoration: none; white-space: nowrap; transition: all 0.15s ease;
+      border: 1px solid color-mix(in oklch, currentColor 18%, transparent);
+      color: inherit; opacity: 0.78;
+    }
+    .reunion-pill:hover { opacity: 1; background: color-mix(in oklch, currentColor 7%, transparent); }
+    .reunion-pill.is-active {
+      opacity: 1; font-weight: 600;
+      background: var(--color-primary, #d97757);
+      border-color: var(--color-primary, #d97757);
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
   <header class="appbar sticky top-0 z-30">
-    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+    <div class="app-width flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 lg:px-6">
       
-
-      
-<nav class="reunion-pills" aria-label="Principal">
-<a href="./ventas.html" class="reunion-pill">Ventas</a>
-<a href="./clientes-sin-retorno.html" class="reunion-pill">Sin retorno</a>
-<a href="./domicilio.html" class="reunion-pill">Domicilio</a>
-<a href="./margen.html" class="reunion-pill">Margen</a>
-<a href="./gastos.html" class="reunion-pill">Gastos</a>
-<a href="./inventario.html" class="reunion-pill">Inventario</a>
-<a href="./adiuvo.html" class="reunion-pill is-active" aria-current="page">Adiuvo</a>
-<a href="./productos.html" class="reunion-pill">Productos</a>
-<a href="./sustituciones.html" class="reunion-pill">Sustituciones</a>
-<a href="./sustituciones-nota.html" class="reunion-pill">Nota</a>
-<a href="./monitoreo.html" class="reunion-pill">Monitoreo</a>
-</nav>
-
-      
-      
-      
-
-      
+      <nav class="reunion-pills" aria-label="Reunión">
+        
+        
+        <a href="./ventas.html"
+           class="reunion-pill "
+           >Ventas</a>
+        
+        
+        <a href="./clientes-sin-retorno.html"
+           class="reunion-pill "
+           >Sin retorno</a>
+        
+        
+        <a href="./domicilio.html"
+           class="reunion-pill "
+           >Domicilio</a>
+        
+        
+        <a href="./margen.html"
+           class="reunion-pill "
+           >Margen</a>
+        
+        
+        <a href="./gastos.html"
+           class="reunion-pill "
+           >Gastos</a>
+        
+        
+        <a href="./inventario.html"
+           class="reunion-pill "
+           >Inventario</a>
+        
+        
+        <a href="./adiuvo.html"
+           class="reunion-pill is-active"
+           aria-current="page">Adiuvo</a>
+        
+        
+        <a href="./productos.html"
+           class="reunion-pill "
+           >Productos</a>
+        
+        
+        <a href="./sustituciones.html"
+           class="reunion-pill "
+           >Sustituciones</a>
+        
+        
+        <a href="./sustituciones-nota.html"
+           class="reunion-pill "
+           >Nota</a>
+        
+        
+        <a href="./monitoreo.html"
+           class="reunion-pill "
+           >Monitoreo</a>
+        
+      </nav>
 
       <button type="button"
               class="btn btn-ghost btn-sm btn-square appbar-icon"
@@ -87,11 +120,9 @@
         </svg>
       </button>
     </div>
-    
-    
   </header>
 
-  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+  <main class="app-width px-4 py-6 lg:px-6">
     
 <div class="page-head">
   <div>
@@ -119,11 +150,12 @@
   </label>
   <div class="flex items-end gap-2">
     <button type="submit" class="btn-primary">Consultar</button>
-    <a class="btn btn-sm btn-outline" href="./adiuvo.html">Nov 2026</a>
-    <a class="btn btn-sm btn-outline" href="./adiuvo.html">Oct 2026</a>
-    <a class="btn btn-sm btn-outline" href="./adiuvo.html">Ago 2026</a>
+    <a class="btn btn-sm btn-outline" href="/reunion/adiuvo?mes=2026-11">Nov 2026</a>
+    <a class="btn btn-sm btn-outline" href="/reunion/adiuvo?mes=2026-10">Oct 2026</a>
+    <a class="btn btn-sm btn-outline" href="/reunion/adiuvo?mes=2026-08">Ago 2026</a>
   </div>
 </form>
+<div id="adiuvo-contenido">
 
 
 
@@ -312,7 +344,7 @@
       <tr>
         <td class="font-mono text-xs">BDURON</td>
         <td class="font-medium">Brenda Yalani Duron</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">17,555.68</td>
         <td class="text-right font-semibold">7,004.39</td>
         <td class="text-right font-semibold text-error">-10,551.29</td>
@@ -507,7 +539,7 @@
       <tr>
         <td class="font-mono text-xs">IPAVON</td>
         <td class="font-medium">IPAVON</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">0.00</td>
         <td class="text-right font-semibold">2,214.09</td>
         <td class="text-right font-semibold text-success">+2,214.09</td>
@@ -559,7 +591,7 @@
       <tr>
         <td class="font-mono text-xs">KMONCADA</td>
         <td class="font-medium">KMONCADA</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">4,272.62</td>
         <td class="text-right font-semibold">1,892.00</td>
         <td class="text-right font-semibold text-error">-2,380.62</td>
@@ -611,7 +643,7 @@
       <tr>
         <td class="font-mono text-xs">TMEDINA</td>
         <td class="font-medium">tania geraldina najera medina</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">2,158.20</td>
         <td class="text-right font-semibold">1,464.75</td>
         <td class="text-right font-semibold text-error">-693.45</td>
@@ -702,7 +734,7 @@
       <tr>
         <td class="font-mono text-xs">NVASQUEZ</td>
         <td class="font-medium">NVASQUEZ</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">3,373.60</td>
         <td class="text-right font-semibold">1,055.80</td>
         <td class="text-right font-semibold text-error">-2,317.80</td>
@@ -741,7 +773,7 @@
       <tr>
         <td class="font-mono text-xs">MANDINO</td>
         <td class="font-medium">Merlyn Andino</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">2,663.40</td>
         <td class="text-right font-semibold">990.70</td>
         <td class="text-right font-semibold text-error">-1,672.70</td>
@@ -819,26 +851,13 @@
       <tr>
         <td class="font-mono text-xs">KHERNANDEZ</td>
         <td class="font-medium">KHERNANDEZ</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">0.00</td>
         <td class="text-right font-semibold">666.40</td>
         <td class="text-right font-semibold text-success">+666.40</td>
         <td class="text-right">0.00%</td>
         <td class="text-right font-semibold text-info">95.04%</td>
         <td class="text-right font-semibold text-success">+95.04 pp</td>
-        <td class="text-right text-base-content/70">0.1%</td>
-      </tr>
-      
-      <tr>
-        <td class="font-mono text-xs">ELOPEZ</td>
-        <td class="font-medium">ELOPEZ</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
-        <td class="text-right">664.80</td>
-        <td class="text-right font-semibold">664.80</td>
-        <td class="text-right font-semibold text-success">+0.00</td>
-        <td class="text-right">36.46%</td>
-        <td class="text-right font-semibold text-info">94.51%</td>
-        <td class="text-right font-semibold text-success">+58.04 pp</td>
         <td class="text-right text-base-content/70">0.1%</td>
       </tr>
       
@@ -852,6 +871,19 @@
         <td class="text-right">0.00%</td>
         <td class="text-right font-semibold text-info">44.36%</td>
         <td class="text-right font-semibold text-success">+44.36 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">ELOPEZ</td>
+        <td class="font-medium">ELOPEZ</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">664.80</td>
+        <td class="text-right font-semibold">664.80</td>
+        <td class="text-right font-semibold text-success">+0.00</td>
+        <td class="text-right">36.46%</td>
+        <td class="text-right font-semibold text-info">94.51%</td>
+        <td class="text-right font-semibold text-success">+58.04 pp</td>
         <td class="text-right text-base-content/70">0.1%</td>
       </tr>
       
@@ -871,7 +903,7 @@
       <tr>
         <td class="font-mono text-xs">NHERNANDEZ</td>
         <td class="font-medium">NHERNANDEZ</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">546.00</td>
         <td class="text-right font-semibold">566.00</td>
         <td class="text-right font-semibold text-success">+20.00</td>
@@ -910,7 +942,7 @@
       <tr>
         <td class="font-mono text-xs">MCOREA</td>
         <td class="font-medium">MCOREA</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">0.00</td>
         <td class="text-right font-semibold">463.23</td>
         <td class="text-right font-semibold text-success">+463.23</td>
@@ -923,7 +955,7 @@
       <tr>
         <td class="font-mono text-xs">MRAMOS</td>
         <td class="font-medium">MRAMOS</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">0.00</td>
         <td class="text-right font-semibold">441.59</td>
         <td class="text-right font-semibold text-success">+441.59</td>
@@ -1012,22 +1044,9 @@
       </tr>
       
       <tr>
-        <td class="font-mono text-xs">LYANINA</td>
-        <td class="font-medium">Lisbeth Yanina Valladares Valladares</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
-        <td class="text-right">39,957.42</td>
-        <td class="text-right font-semibold">0.00</td>
-        <td class="text-right font-semibold text-error">-39,957.42</td>
-        <td class="text-right">14.63%</td>
-        <td class="text-right font-semibold text-info">0.00%</td>
-        <td class="text-right font-semibold text-error">-14.63 pp</td>
-        <td class="text-right text-base-content/70">0.0%</td>
-      </tr>
-      
-      <tr>
         <td class="font-mono text-xs">LUCLES</td>
         <td class="font-medium">LUCLES</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">798.00</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-798.00</td>
@@ -1040,7 +1059,7 @@
       <tr>
         <td class="font-mono text-xs">YESPINOZA</td>
         <td class="font-medium">YESPINOZA</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">875.00</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-875.00</td>
@@ -1053,26 +1072,13 @@
       <tr>
         <td class="font-mono text-xs">MSIERRA</td>
         <td class="font-medium">MSIERRA</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">1,125.60</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-1,125.60</td>
         <td class="text-right">4.50%</td>
         <td class="text-right font-semibold text-info">0.00%</td>
         <td class="text-right font-semibold text-error">-4.50 pp</td>
-        <td class="text-right text-base-content/70">0.0%</td>
-      </tr>
-      
-      <tr>
-        <td class="font-mono text-xs">JCRUZ</td>
-        <td class="font-medium">JCRUZ</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
-        <td class="text-right">184.80</td>
-        <td class="text-right font-semibold">0.00</td>
-        <td class="text-right font-semibold text-error">-184.80</td>
-        <td class="text-right">0.77%</td>
-        <td class="text-right font-semibold text-info">0.00%</td>
-        <td class="text-right font-semibold text-error">-0.77 pp</td>
         <td class="text-right text-base-content/70">0.0%</td>
       </tr>
       
@@ -1092,7 +1098,7 @@
       <tr>
         <td class="font-mono text-xs">NFORTIN</td>
         <td class="font-medium">Ninoska Melissa Fortin</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">63.40</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-63.40</td>
@@ -1105,7 +1111,7 @@
       <tr>
         <td class="font-mono text-xs">ACASTILLO</td>
         <td class="font-medium">ACASTILLO</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">106.75</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-106.75</td>
@@ -1116,15 +1122,28 @@
       </tr>
       
       <tr>
-        <td class="font-mono text-xs">CC90ESTHER</td>
-        <td class="font-medium">CC90ESTHER</td>
-        <td class="text-xs text-base-content/70">Call Center</td>
-        <td class="text-right">17.19</td>
+        <td class="font-mono text-xs">JCRUZ</td>
+        <td class="font-medium">JCRUZ</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">184.80</td>
         <td class="text-right font-semibold">0.00</td>
-        <td class="text-right font-semibold text-error">-17.19</td>
-        <td class="text-right">0.07%</td>
+        <td class="text-right font-semibold text-error">-184.80</td>
+        <td class="text-right">0.77%</td>
         <td class="text-right font-semibold text-info">0.00%</td>
-        <td class="text-right font-semibold text-error">-0.07 pp</td>
+        <td class="text-right font-semibold text-error">-0.77 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">LYANINA</td>
+        <td class="font-medium">Lisbeth Yanina Valladares Valladares</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">39,957.42</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-39,957.42</td>
+        <td class="text-right">14.63%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-14.63 pp</td>
         <td class="text-right text-base-content/70">0.0%</td>
       </tr>
       
@@ -1155,9 +1174,22 @@
       </tr>
       
       <tr>
+        <td class="font-mono text-xs">CC90ESTHER</td>
+        <td class="font-medium">CC90ESTHER</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">17.19</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-17.19</td>
+        <td class="text-right">0.07%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-0.07 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
         <td class="font-mono text-xs">ERODRIGUEZ</td>
         <td class="font-medium">Emilse Carolina Almendares Rodriguez</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">970.00</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-970.00</td>
@@ -1170,7 +1202,7 @@
       <tr>
         <td class="font-mono text-xs">SERVELLON</td>
         <td class="font-medium">SERVELLON</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">1,577.80</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-1,577.80</td>
@@ -1183,7 +1215,7 @@
       <tr>
         <td class="font-mono text-xs">IVARELA</td>
         <td class="font-medium">Ingrid Suyapa Varela Portillo</td>
-        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
         <td class="text-right">1,234.80</td>
         <td class="text-right font-semibold">0.00</td>
         <td class="text-right font-semibold text-error">-1,234.80</td>
@@ -1214,19 +1246,19 @@
       <tbody>
         
         <tr>
-          <td class="max-w-[14rem] truncate" title="Losartan+Hidroclorotiazida 50/12.5mg Adiuvo, 30 comprimidos">Losartan Potasico</td>
-          <td class="text-right">0.0%</td>
-          <td class="text-right font-semibold">100.0%</td>
-          <td class="text-right text-success font-bold">+100.0 pp</td>
-          <td class="text-right">382</td>
-        </tr>
-        
-        <tr>
           <td class="max-w-[14rem] truncate" title="Bisoprolol+Hidroclorotiazida 10/6.25mg Adiuvo, 30 tabletas">Bisoprolol</td>
           <td class="text-right">0.0%</td>
           <td class="text-right font-semibold">100.0%</td>
           <td class="text-right text-success font-bold">+100.0 pp</td>
           <td class="text-right">976</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Losartan+Hidroclorotiazida 50/12.5mg Adiuvo, 30 comprimidos">Losartan Potasico</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">100.0%</td>
+          <td class="text-right text-success font-bold">+100.0 pp</td>
+          <td class="text-right">382</td>
         </tr>
         
         <tr>
@@ -1336,14 +1368,6 @@
         </tr>
         
         <tr>
-          <td class="max-w-[14rem] truncate" title="Tolterodina 2mg Adiuvo, 28 tabletas">L-tartrato de tolterodina</td>
-          <td class="text-right">100.0%</td>
-          <td class="text-right font-semibold">0.0%</td>
-          <td class="text-right text-error font-bold">-100.0 pp</td>
-          <td class="text-right">0</td>
-        </tr>
-        
-        <tr>
           <td class="max-w-[14rem] truncate" title="Rivaroxaban 10mg Adiuvo, 28 tabletas">Rivaroxaban</td>
           <td class="text-right">100.0%</td>
           <td class="text-right font-semibold">0.0%</td>
@@ -1353,6 +1377,14 @@
         
         <tr>
           <td class="max-w-[14rem] truncate" title="Ginkgo Biloba 80mg Adiuvo, 30 capsulas">Ginkgo Biloba</td>
+          <td class="text-right">100.0%</td>
+          <td class="text-right font-semibold">0.0%</td>
+          <td class="text-right text-error font-bold">-100.0 pp</td>
+          <td class="text-right">0</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Tolterodina 2mg Adiuvo, 28 tabletas">L-tartrato de tolterodina</td>
           <td class="text-right">100.0%</td>
           <td class="text-right font-semibold">0.0%</td>
           <td class="text-right text-error font-bold">-100.0 pp</td>
@@ -1632,8 +1664,39 @@
   </div>
 </div>
 
-  </main>
-
   
+</div>
+</main>
+
+<script>
+(function () {
+  var form = document.querySelector('form[action="/reunion/adiuvo"]');
+  var box = document.getElementById('adiuvo-contenido');
+  if (!form || !box) return;
+  var datos = null;
+  function cargar() {
+    if (datos) return Promise.resolve(datos);
+    return fetch('./data/adiuvo.json').then(function (r) { return r.json(); }).then(function (d) { datos = d; return d; });
+  }
+  function aplicar() {
+    cargar().then(function (all) {
+      var mes = form.querySelector('[name="mes"]')?.value || '2026-11';
+      var tu = form.querySelector('[name="tipo_usuario"]')?.value || '';
+      var html = all[mes + '|' + tu] || all['2026-11|' + tu] || all['2026-11|'];
+      if (html) box.innerHTML = html;
+    });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); aplicar(); });
+  form.querySelectorAll('select, input[type="month"]').forEach(function (el) { el.addEventListener('change', aplicar); });
+  form.querySelectorAll('button[data-mes]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mEl = form.querySelector('[name="mes"]');
+      if (mEl) mEl.value = btn.getAttribute('data-mes');
+      aplicar();
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

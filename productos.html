@@ -2088,5 +2088,47 @@
   </main>
 
   
+
+<script>
+/* ghpages-productos-filter */
+(function () {
+  var form = document.querySelector('form[action="/reunion/productos"]');
+  if (!form) return;
+  var tables = document.querySelectorAll('table');
+  var mainTable = tables[tables.length - 1];
+  if (!mainTable) return;
+  var tbody = mainTable.querySelector('tbody');
+  if (!tbody) return;
+  var origRows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  function num(s) { return parseFloat((s || '0').replace(/[,+]/g, '')) || 0; }
+  function aplicar() {
+    var orden = form.querySelector('[name="orden"]')?.value || 'vta_act';
+    var q = (form.querySelector('[name="q"]')?.value || '').trim().toLowerCase();
+    var filtered = origRows.filter(function (tr) {
+      if (!q) return true;
+      var tds = tr.querySelectorAll('td');
+      var txt = ((tds[1]?.textContent || '') + ' ' + (tds[2]?.textContent || '')).toLowerCase();
+      return txt.indexOf(q) !== -1;
+    });
+    filtered.sort(function (a, b) {
+      var ta = a.querySelectorAll('td'), tb = b.querySelectorAll('td');
+      if (orden === 'cant_act') return num(tb[4]?.textContent) - num(ta[4]?.textContent);
+      if (orden === 'delta_desc') return num(tb[8]?.textContent) - num(ta[8]?.textContent);
+      if (orden === 'delta_asc') return num(ta[8]?.textContent) - num(tb[8]?.textContent);
+      return num(tb[7]?.textContent) - num(ta[7]?.textContent);
+    });
+    tbody.innerHTML = '';
+    filtered.forEach(function (tr, i) {
+      var td0 = tr.querySelector('td');
+      if (td0) td0.textContent = String(i + 1);
+      tbody.appendChild(tr);
+    });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); aplicar(); });
+  form.querySelector('[name="orden"]')?.addEventListener('change', aplicar);
+  form.querySelector('[name="q"]')?.addEventListener('input', aplicar);
+})();
+</script>
+
 </body>
 </html>
