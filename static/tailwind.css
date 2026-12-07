@@ -1,0 +1,1312 @@
+/*
+ * Source for app/static/app.css — do not edit the generated file.
+ *
+ *   ./build-css          one-off build (minified)
+ *   ./build-css --watch  rebuild on template changes
+ *
+ * Tailwind v4 + daisyUI v5. The output is committed so the app runs offline
+ * with no Node toolchain at runtime, like the vendored htmx.
+ */
+
+@import "tailwindcss";
+
+/* Templates are outside the CSS file's directory; scan them explicitly. */
+@source "../templates";
+
+@plugin "daisyui";
+
+/* Fuentes locales (OFL, en app/static/fonts). Anthropic Sans/Serif/Mono no
+   son públicas: el documento de referencia recomienda estas sustitutas. */
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/static/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/static/fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/static/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* Editorial: papel marfil, avena, tinta. Sin color de marca en la interfaz:
+   el color entra por los datos (estados) y las bandas oscuras. */
+@plugin "daisyui/theme" {
+  name: "fapro";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #faf9f5;
+  --color-base-200: #f5f4ed;
+  --color-base-300: #e8e6dc;
+  --color-base-content: #141413;
+  /* Paleta Anthropic: book cloth, avena, oliva. El primario lleva etiqueta
+     en tinta (5,6:1); como texto se usa `primary-deep` (5,6:1 sobre papel). */
+  --color-primary: #cc785c;
+  --color-primary-content: #141413;
+  --color-secondary: #e8e6dc;
+  --color-secondary-content: #30302e;
+  --color-accent: #788c5d;
+  --color-accent-content: #faf9f5;
+  --color-neutral: #141413;
+  --color-neutral-content: #faf9f5;
+  --color-info: #4a6d7a;
+  --color-info-content: #faf9f5;
+  --color-success: #4d7c5f;
+  --color-success-content: #faf9f5;
+  --color-warning: #b0803a;
+  --color-warning-content: #141413;
+  --color-error: #a2453a;
+  --color-error-content: #faf9f5;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "fapro-dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #141413;
+  --color-base-200: #1d1d1b;
+  --color-base-300: #30302e;
+  --color-base-content: #faf9f5;
+  --color-primary: #cc785c;
+  --color-primary-content: #141413;
+  --color-secondary: #30302e;
+  --color-secondary-content: #e8e6dc;
+  --color-accent: #b0aea5;
+  --color-accent-content: #141413;
+  --color-neutral: #30302e;
+  --color-neutral-content: #faf9f5;
+  --color-info: #7fa3b0;
+  --color-info-content: #141413;
+  --color-success: #7aa88a;
+  --color-success-content: #141413;
+  --color-warning: #d0a25e;
+  --color-warning-content: #141413;
+  --color-error: #d08a80;
+  --color-error-content: #141413;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Hairlines propias: daisyUI pone `base-content` en `btn-outline` (borde
+   negro en claro y blanco en oscuro) y `base-content/20` en los campos. En la
+   gramática editorial el borde sale del papel: avena oscura, nunca tinta. */
+:root,
+[data-theme="fapro"] {
+  --line: #e3e0d5;
+  --line-strong: #cdc9ba;
+  /* El mismo color de marca, oscurecido para que funcione como texto sobre
+     el papel (5,6:1). El relleno usa el book cloth claro con etiqueta tinta. */
+  --color-primary-deep: #9a5033;
+  --color-accent-deep: #5c6b45;
+}
+
+[data-theme="fapro-dark"] {
+  --line: #3a3a36;
+  --line-strong: #4c4c47;
+  --color-primary-deep: #d97757;
+  --color-accent-deep: #b0aea5;
+}
+
+@layer base {
+  html {
+    @apply bg-base-100;
+  }
+
+  body {
+    @apply flex min-h-screen flex-col bg-base-100 text-base-content antialiased;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  /* El contenido manda: en la portada, que está vacía, el pie no se sube a
+     la cabecera. */
+  main { @apply flex-1; }
+
+  h1, h2 {
+    @apply font-bold tracking-[-0.02em];
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.375rem);
+    line-height: 1.13;
+  }
+
+  h3 {
+    @apply mb-3 mt-6 font-mono text-[0.6875rem] font-normal uppercase tracking-[0.12em] text-base-content/50;
+  }
+
+  p { text-wrap: pretty; }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-base-300);
+    text-underline-offset: 0.2em;
+  }
+  a:not(.btn):hover { text-decoration-color: currentColor; }
+  a.btn { text-decoration: none; }
+
+  code {
+    @apply rounded-[0.25rem] bg-base-200 px-1 py-0.5 font-mono text-[0.85em];
+  }
+
+  /* Foco: un anillo tenue de tinta, no un borde negro de 2px. Sigue siendo
+     visible (3:1 sobre el papel) y no compite con el borde del control. */
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--color-base-content) 50%, transparent);
+    outline-offset: 2px;
+  }
+
+  [x-cloak] { display: none !important; }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- shell */
+  .app-width { @apply mx-auto w-full max-w-[96rem]; }
+
+  /* --------------------------------------------------------------- cabecera */
+  .appbar {
+    @apply border-b border-base-300 bg-base-100/90 backdrop-blur;
+    min-block-size: 5rem;
+  }
+
+  .brand { @apply flex items-center gap-2.5 text-[0.9375rem] font-semibold; }
+
+  .brand-mark {
+    @apply grid size-7 place-items-center rounded-[0.375rem] bg-base-content text-[0.625rem] font-bold text-base-100;
+  }
+
+  .brand-sub { @apply font-serif font-normal text-base-content/70; }
+
+  .appbar-label {
+    @apply font-mono text-[0.625rem] uppercase tracking-[0.1em] text-base-content/50;
+  }
+
+  .appbar-select {
+    height: 1.75rem;
+    min-height: 1.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    padding-inline: 0.625rem;
+  }
+
+  .appbar-icon {
+    height: 1.75rem;
+    width: 1.75rem;
+    min-height: 0;
+    border-radius: 0.5rem;
+    color: var(--color-base-content);
+    opacity: 0.6;
+  }
+  .appbar-icon:hover { opacity: 1; background: var(--color-base-200); }
+
+  .badge-sucursal {
+    @apply border border-base-300 bg-base-200 text-base-content/70;
+  }
+
+  .app-foot { background: #141413; color: #87867f; }
+  [data-theme="fapro-dark"] .app-foot { background: #0f0f0e; }
+  .app-foot b { color: #faf9f5; font-weight: 500; }
+  .app-foot-mono {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ----------------------------------------------------------------- menú */
+  /* Un solo árbol (app/nav.py) dibujado por `_menu.html`. Los paneles se
+     abren con :hover, con :focus-within y con aria-expanded="true" (lo pone
+     nav.js), así que funcionan igual con ratón que con teclado. */
+  .nav-item { @apply relative; }
+
+  .nav-panel {
+    @apply absolute z-50 hidden max-w-[22rem] min-w-60 rounded-[0.75rem] border border-base-300 bg-base-100 p-1.5 shadow-none;
+  }
+
+  .nav-item:hover > .nav-panel,
+  .nav-item:focus-within > .nav-panel,
+  .nav-item > [aria-expanded="true"] + .nav-panel {
+    display: block;
+  }
+
+  /* Primer nivel: cuelga del disparador. El último grupo se ancla a la
+     derecha para que el tercer nivel (lealtad → ahorropuntos → transacciones)
+     siga abriéndose a la derecha sin salirse de la ventana. */
+  .nav-item[data-nivel="0"] > .nav-panel {
+    top: 100%;
+    left: 0;
+    margin-top: 0.35rem;
+  }
+
+  .nav-item[data-nivel="0"].nav-fin > .nav-panel {
+    left: auto;
+    right: 0;
+  }
+
+  /* Niveles 2 y 3: al costado de la fila, pegados (sin hueco que cierre el
+     menú al mover el puntero). */
+  .nav-item:not([data-nivel="0"]) > .nav-panel {
+    top: -0.4rem;
+    left: 100%;
+  }
+
+  /* Puente invisible bajo el disparador de primer nivel. */
+  .nav-item[data-nivel="0"]::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 0.4rem;
+  }
+
+  .nav-grupo {
+    @apply btn btn-ghost btn-sm h-7 min-h-0 gap-1 rounded-full border border-base-300 bg-base-200 px-3 text-[0.78125rem] font-normal text-base-content/70 shadow-none;
+    height: 1.75rem;
+    min-height: 1.75rem;
+  }
+
+  /* Los enlaces de primer nivel (Inventario) también son píldoras. */
+  .nav-item[data-nivel="0"] > .nav-fila {
+    @apply h-7 rounded-full border border-base-300 bg-base-200 px-3 text-[0.78125rem] no-underline;
+    height: 1.75rem;
+    min-height: 1.75rem;
+  }
+
+  .nav-item[data-nivel="0"] > .nav-grupo:hover,
+  .nav-item[data-nivel="0"] > .nav-fila:hover,
+  .nav-item[data-nivel="0"]:focus-within > .nav-grupo {
+    @apply bg-base-300 text-base-content;
+  }
+
+  .nav-activo { @apply bg-base-300 font-medium text-base-content; }
+
+  /* Filas del panel: sin las clases de daisyUI, que traen `pointer-events:
+     none` con aria-disabled y el hover del `btn` no es el que queremos. */
+  .nav-fila {
+    @apply flex h-auto min-h-0 w-full items-center justify-start gap-2 rounded-field border-0 bg-transparent px-2 py-1.5 text-left text-sm font-normal whitespace-nowrap text-base-content/70 shadow-none;
+  }
+
+  .nav-fila:hover { @apply bg-base-200 text-base-content; }
+
+  .nav-disparador { @apply justify-between text-base-content/60; }
+  .nav-enlace { @apply no-underline; }
+  .nav-pendiente { @apply cursor-default text-base-content/40; }
+  .nav-pendiente:hover { @apply bg-transparent text-base-content/40; }
+
+  .nav-flecha { @apply size-3 shrink-0 opacity-60 transition-transform duration-200; }
+
+  .nav-item:hover > .nav-grupo .nav-flecha,
+  .nav-item:focus-within > .nav-grupo .nav-flecha {
+    @apply rotate-180;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-flecha { transition: none; }
+  }
+
+  .page-head { @apply mb-4 flex flex-wrap items-end justify-between gap-3; }
+  .page-head p { @apply mt-0.5; }
+  .page-head h2 { @apply font-bold tracking-[-0.02em]; text-wrap: balance; }
+  .page-head .hint {
+    @apply font-serif text-[1.0625rem] leading-[1.5] text-base-content/60;
+    max-inline-size: 80ch;
+    text-wrap: pretty;
+  }
+
+  .statement { @apply font-bold tracking-[-0.02em]; }
+  .statement .serif {
+    @apply font-serif font-normal tracking-[-0.01em] text-base-content/80;
+  }
+
+  .panel {
+    @apply rounded-[0.75rem] border border-base-300 bg-base-100 shadow-none;
+  }
+
+  /* -------------------------------------------------------------- controles */
+  /* Un solo idioma para campos y botones: hairline de avena, papel y tinta.
+     El valor va en Inter (la etiqueta es la que va en mono). Los elementos
+     sueltos se visten aquí; las clases de daisyUI (`input`, `select`, `btn…`)
+     se visten en la capa `utilities`, que es la única que gana sobre
+     `daisyui` — ver el bloque al final del archivo. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  textarea,
+  select {
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.35;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select {
+    width: 100%;
+    height: 2rem;
+    min-block-size: 2rem;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):hover,
+  textarea:hover,
+  select:hover {
+    border-color: var(--line-strong);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus-visible,
+  textarea:focus,
+  textarea:focus-visible,
+  select:focus,
+  select:focus-visible {
+    border-color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-base-content) 8%, transparent);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: color-mix(in oklab, var(--color-base-content) 32%, transparent);
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 0.5;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply checkbox checkbox-sm;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 30%, transparent);
+    background-color: var(--color-base-100);
+    box-shadow: none;
+  }
+
+  input[type="checkbox"]:checked,
+  input[type="radio"]:checked {
+    border-color: var(--color-base-content);
+    background-color: var(--color-base-content);
+    color: var(--color-base-100);
+  }
+
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  }
+
+  /* Botones: el secundario es avena con hairline, no un contorno en tinta.
+     El primario es la única superficie de tinta plena de la pantalla. */
+  button {
+    @apply btn btn-sm font-medium;
+    --btn-inset: 0 0 0 0 oklch(0% 0 0 / 0);
+    --btn-shadow: 0 0 0 0 oklch(0% 0 0 / 0);
+    border: 1px solid var(--line);
+    border-radius: 0.625rem;
+    background-color: var(--color-base-200);
+    color: var(--color-base-content);
+    box-shadow: none;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background-color: var(--color-base-300);
+  }
+
+  button:active:not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-base-300) 80%, var(--color-base-content) 6%);
+  }
+
+  button:disabled {
+    border-color: var(--line);
+    background-color: var(--color-base-200);
+    color: color-mix(in oklab, var(--color-base-content) 38%, transparent);
+    cursor: not-allowed;
+  }
+
+  /* Enlaces dentro de una tabla que son botones de verdad. */
+  button.link {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .filtros {
+    @apply flex flex-wrap items-end gap-3 rounded-[0.75rem] border border-base-300 bg-base-200 p-3 shadow-none;
+  }
+
+  .filtros > label:not(.check) {
+    @apply flex min-w-40 flex-col gap-1 font-mono text-[0.625rem] uppercase tracking-[0.09em] text-base-content/50;
+  }
+
+  .filtros-grid {
+    @apply grid grid-cols-2 items-end gap-3 rounded-[0.75rem] border border-base-300 bg-base-200 p-3 shadow-none sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6;
+  }
+
+  .filtros-grid > label:not(.check) {
+    @apply flex flex-col gap-1 font-mono text-[0.625rem] uppercase tracking-[0.09em] text-base-content/50;
+  }
+
+  .cabecera-form {
+    @apply mb-4 grid grid-cols-1 items-end gap-3 rounded-[0.75rem] border border-base-300 bg-base-200 p-4 shadow-none sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6;
+  }
+
+  .cabecera-form > label:not(.check),
+  .acciones > label,
+  .productos-form .toolbar > label {
+    @apply flex flex-col gap-1 font-mono text-[0.625rem] uppercase tracking-[0.09em] text-base-content/50;
+  }
+
+  .cabecera-form .ancho { @apply sm:col-span-2 lg:col-span-4 xl:col-span-6; }
+  .cabecera-form .valor { @apply pt-1 text-sm text-base-content; }
+
+  .check {
+    @apply flex flex-row items-center gap-2 self-end pb-1.5 text-sm font-normal text-base-content/70;
+  }
+
+  .check input { @apply shrink-0; }
+
+  /* --------------------------------------------------- select buscable */
+  /* Mejora progresiva (app/static/buscar_select.js): el <select> nativo sigue
+     en el formulario; este es el control que se ve. */
+  .buscable { @apply block w-full; }
+
+  .select.buscable-disparador { @apply w-full cursor-pointer text-left; }
+
+  .buscable-disparador .buscable-valor { @apply min-w-0 flex-1 truncate; }
+
+  .buscable-panel {
+    @apply fixed z-50 rounded-[0.75rem] border border-base-300 bg-base-100 p-2 shadow-none;
+  }
+
+  .buscable-buscar { @apply mb-1; }
+
+  .buscable-lista {
+    @apply m-0 max-h-72 list-none overflow-auto p-0;
+  }
+
+  .buscable-opcion {
+    @apply cursor-pointer rounded-field px-2 py-1.5 text-sm leading-snug;
+  }
+
+  .buscable-opcion:hover { @apply bg-base-200; }
+  .buscable-opcion.buscable-activo { @apply bg-base-200 text-base-content; }
+  .buscable-opcion[aria-selected="true"] { @apply font-medium text-base-content; }
+
+  .buscable-mas { @apply cursor-default px-2 py-1.5 text-xs text-base-content/50; }
+  .buscable-sin { @apply px-2 py-3 text-center text-sm text-base-content/50; }
+
+  /* ------------------------------------------------ autocompletar producto */
+  /* Mejora progresiva (app/static/autocompletar.js): el <input> sigue siendo
+     el del formulario; el panel cuelga de su contenedor, que es quien pone el
+     `position: relative` para no flotar sobre el resto de la página. */
+  .auto { @apply relative block w-full; }
+
+  .auto-panel {
+    @apply absolute left-0 right-0 top-full z-50 mt-1 rounded-[0.75rem] border border-base-300 bg-base-100 p-1 shadow-none;
+  }
+
+  /* El campo está al final de la página: sin sitio debajo, el panel sale
+     arriba (lo decide autocompletar.js midiendo la ventana). */
+  .auto-panel.auto-arriba {
+    @apply bottom-full top-auto mb-1 mt-0;
+  }
+
+  .auto-lista { @apply m-0 max-h-72 list-none overflow-auto p-0; }
+
+  .auto-opcion {
+    @apply flex cursor-pointer flex-wrap items-baseline gap-x-2 rounded-field px-2 py-1.5 text-sm leading-snug;
+  }
+
+  .auto-opcion:hover { @apply bg-base-200; }
+  .auto-opcion.auto-activo { @apply bg-base-200 text-base-content; }
+  .auto-opcion[aria-selected="true"] { @apply font-medium; }
+
+  .auto-nombre { @apply min-w-0 flex-1 truncate; }
+
+  .auto-barcode {
+    @apply font-mono text-xs text-base-content/50;
+  }
+
+  .auto-existencia {
+    @apply whitespace-nowrap text-xs tabular-nums text-base-content/50;
+  }
+
+  .auto-agotado { @apply cursor-not-allowed opacity-50; }
+  .auto-agotado .auto-existencia { @apply text-warning; }
+  /* En las pantallas de consulta sí se puede elegir un producto sin stock. */
+  .auto-cero .auto-existencia { @apply text-warning; }
+
+  .auto-mas { @apply cursor-default px-2 py-1.5 text-xs text-base-content/50; }
+  .auto-sin { @apply px-2 py-3 text-center text-sm text-base-content/50; }
+
+  /* Modo de búsqueda: al inicio (por defecto) o en cualquier parte. */
+  .auto-modo {
+    @apply mt-1 flex w-full cursor-pointer items-center gap-2 rounded-field border-t border-base-300 px-2 py-1.5 text-left text-xs text-base-content/60;
+  }
+  .auto-modo:hover { @apply bg-base-200 text-base-content; }
+  .auto-modo[aria-pressed="true"] { @apply font-medium text-primary; }
+
+  /* --------------------------------------------------------------- tables */
+  table { @apply table table-sm mt-4 w-full; }
+
+  th {
+    @apply bg-base-200/60 text-xs font-medium text-base-content/50;
+  }
+
+  th, td { @apply align-top; }
+
+  tbody tr:hover { @apply bg-base-200/40; }
+
+  tfoot th {
+    @apply bg-base-200 font-semibold text-base-content;
+  }
+
+  td.num, th.num { @apply text-right tabular-nums; }
+
+  .tabla-scroll {
+    @apply overflow-x-auto rounded-[0.75rem] border border-base-300 bg-base-100 shadow-none;
+  }
+
+  .tabla-scroll > table { @apply mt-0; }
+  .tabla-scroll table { min-width: 100%; }
+  .tabla-scroll.tabla-ancha table { min-width: 60rem; }
+  .tabla-scroll.tabla-nowrap th,
+  .tabla-scroll.tabla-nowrap td { @apply whitespace-nowrap; }
+  .tabla-scroll.tabla-prioridades table { min-width: 88rem; }
+  .tabla-prioridades th:nth-child(2),
+  .tabla-prioridades td:nth-child(2) { min-width: 14rem; }
+
+  /* La cabecera se queda pegada al recorrer una lista larga, con la misma
+     pinta que la del motor de tablas (`.tabla-marco thead th`). El contenedor
+     desplaza en los dos ejes, así que la cabecera se pega arriba y la columna
+     «Guardar» a la derecha. */
+  .tabla-prioridades {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .tabla-prioridades thead th {
+    @apply sticky top-0 z-10 bg-base-200 text-left align-middle text-xs font-medium text-base-content/70;
+    box-shadow: inset 0 -1px 0 var(--color-base-300);
+  }
+  .tabla-prioridades thead th:last-child { @apply bg-base-200; }
+
+  /* «Guardar» siempre visible aunque la tabla se desplace. */
+  .tabla-prioridades th:last-child,
+  .tabla-prioridades td:last-child {
+    @apply sticky right-0 bg-base-100;
+    box-shadow: -1px 0 0 var(--color-base-300);
+  }
+
+  /* ------------------------------------------------------------ typography */
+  .hint {
+    @apply font-serif text-[0.9375rem] leading-[1.5] text-base-content/60;
+    max-inline-size: 80ch;
+    text-wrap: pretty;
+  }
+  .nota {
+    @apply mt-4 text-[0.8125rem] leading-[1.55] text-base-content/50;
+    max-inline-size: 80ch;
+  }
+  .conteo {
+    @apply mt-3 font-mono text-[0.65625rem] uppercase tracking-[0.12em] text-base-content/50;
+  }
+
+  .error {
+    @apply mt-3 rounded-box border border-error/30 bg-error/10 px-3 py-2 text-sm text-error;
+  }
+
+  .aviso {
+    @apply mt-3 rounded-box border border-success/30 bg-success/10 px-3 py-2 text-sm text-success;
+  }
+
+  .advertencia {
+    @apply mt-3 rounded-box border border-warning/40 bg-warning/10 px-3 py-2 text-sm;
+  }
+
+  /* ------------------------------------------------------------ pagination */
+  .pager {
+    @apply mt-3 flex flex-wrap items-center gap-3 text-sm text-base-content/60;
+  }
+
+  /* --------------------------------------------------------------- totals */
+  .resumen-totales {
+    @apply mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-[0.75rem] border border-base-300 bg-base-200 px-4 py-3 text-sm text-base-content/60 shadow-none;
+  }
+
+  .resumen-totales b {
+    @apply text-base font-semibold text-base-content tabular-nums;
+  }
+
+  /* ------------------------------------------------------------- F2 header */
+  .cabecera-factura {
+    @apply mb-4 grid gap-x-6 gap-y-3 rounded-[0.75rem] border border-base-300 bg-base-100 p-4 shadow-none sm:grid-cols-2 lg:grid-cols-4;
+  }
+
+  .cabecera-factura > span {
+    @apply flex flex-col gap-0.5 font-mono text-[0.625rem] uppercase tracking-[0.09em] text-base-content/50;
+  }
+
+  .cabecera-factura b {
+    @apply font-sans text-sm font-medium normal-case tracking-normal text-base-content;
+  }
+
+  /* F3: «Usuario ingresa» de la lista o escrito a mano. */
+  .usuario-fuente {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .usuario-o {
+    @apply text-xs text-base-content/40;
+  }
+
+  .acciones {
+    @apply mt-4 flex flex-wrap items-end gap-3 rounded-[0.75rem] border border-base-300 bg-base-200 p-3 shadow-none;
+  }
+
+  .acciones form { @apply flex items-end gap-2; }
+
+  .peligro { @apply btn-error btn-outline; }
+
+  .boton { @apply btn btn-sm btn-outline; }
+
+  .progreso { @apply my-4 text-sm text-base-content/60; }
+  .progreso b { @apply text-base-content; }
+
+  .propuesta {
+    @apply mb-4 rounded-box border border-info/30 bg-info/10 p-4 text-sm;
+  }
+
+  .acciones-linea { @apply flex flex-wrap items-center gap-1; }
+  .acciones-linea form { @apply inline-flex; }
+  .acciones-linea button { @apply btn-xs; }
+
+  .mini { @apply ml-1 text-xs font-normal text-primary; }
+
+  .atajo { @apply flex flex-wrap items-center gap-3; }
+
+  .productos-form .toolbar {
+    @apply mb-3 flex flex-wrap items-end gap-3 rounded-[0.75rem] border border-base-300 bg-base-200 p-3 shadow-none;
+  }
+
+  .productos-form .toolbar > .hint { @apply pb-2; }
+
+  input.mini { @apply input-xs w-24; }
+
+  .bulk { @apply mt-3; }
+
+  /* -------------------------------------------------------- tabla virtual */
+  .tabla-barra {
+    @apply mt-3 flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .tabla-marco {
+    @apply relative mt-3 min-w-0 max-w-full overflow-auto rounded-[0.75rem] border border-base-300 bg-base-100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-base-300) transparent;
+    container-type: inline-size;
+  }
+
+  /* El panel se desplaza solo cuando la tabla no cabe; la página no. */
+  .tabla-marco:focus-visible {
+    outline: 2px solid var(--color-base-content);
+    outline-offset: -2px;
+  }
+
+  .tabla-marco table {
+    @apply mt-0 w-full;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .tabla-marco th,
+  .tabla-marco td {
+    padding-inline: 0.5625rem;
+  }
+
+  /* Altura fija por la virtualización: el offset del scroll se calcula con
+     `filaAlto` (44 px en tabla.js). El texto no envuelve. */
+  .tabla-marco tbody td {
+    height: var(--tabla-fila-alto, 44px);
+    line-height: calc(var(--tabla-fila-alto, 44px) - 1px);
+    padding-block: 0;
+    border-bottom: 1px solid var(--color-base-300);
+    font-size: 0.84375rem;
+    @apply overflow-hidden align-middle text-ellipsis whitespace-nowrap;
+  }
+
+  .tabla-marco thead th {
+    @apply sticky top-0 z-10 border-b border-base-300 bg-base-100 text-left align-bottom font-mono text-[0.625rem] font-normal uppercase tracking-[0.11em] text-base-content/50;
+    padding-block: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .tabla-marco tbody tr:hover td { background: var(--color-base-200); }
+
+  .tabla-marco th.tabla-seleccion,
+  .tabla-marco td.tabla-seleccion {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    padding: 0;
+    text-align: center;
+    background: var(--color-base-100);
+    border-right: 1px solid var(--color-base-300);
+  }
+
+  .tabla-marco thead th.tabla-seleccion { z-index: 12; }
+
+  .tabla-marco tbody tr[data-seleccionada="1"] td {
+    background: var(--color-base-200);
+  }
+
+  .tabla-marco tbody tr[data-seleccionada="1"]:hover td {
+    background: var(--color-base-300);
+  }
+
+  .tabla-marco tbody tr[data-seleccionada="1"] td.tabla-seleccion {
+    background: var(--color-base-200);
+  }
+
+  .tabla-check {
+    @apply checkbox checkbox-xs;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    cursor: pointer;
+    border-color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+  }
+
+  .tabla-menu {
+    position: fixed;
+    z-index: 100;
+    min-width: 13rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: 0.5rem;
+    background: var(--color-base-100);
+  }
+
+  .tabla-menu[hidden] { display: none; }
+
+  .tabla-menu-item {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--color-base-content);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: none;
+    cursor: pointer;
+  }
+
+  .tabla-menu-item:hover,
+  .tabla-menu-item:focus-visible {
+    background: var(--color-base-200);
+    outline: none;
+  }
+
+  .tabla-menu-sep {
+    height: 1px;
+    margin: 0.25rem 0;
+    background: var(--color-base-300);
+  }
+
+  .tabla-aviso { @apply ml-auto text-xs text-success; }
+
+  .tabla-pie-sel {
+    @apply inline-flex items-center gap-1 text-[0.6875rem] normal-case tracking-normal text-base-content/70;
+    margin-inline: 0.75rem;
+  }
+
+  .tabla-pie-limpiar {
+    @apply ml-1 rounded-[0.25rem] border border-base-300 px-1.5 py-0.5 text-[0.625rem] text-base-content/60;
+  }
+
+  .tabla-pie-limpiar:hover { background: var(--color-base-300); }
+
+  [data-fila-enlace] tbody tr[data-href] { cursor: pointer; }
+
+  .tabla-marco tfoot td {
+    @apply sticky bottom-0 z-10 overflow-hidden border-t border-base-300 bg-base-200 align-middle font-semibold whitespace-nowrap;
+  }
+
+  /* Totales fuera del marco que se desplaza: un tfoot sticky no se queda
+     pegado en Chrome. */
+  /* Sin sangría horizontal: la fila de totales toma la geometría de la tabla
+     por JS para caer exactamente debajo de cada columna. */
+  .tabla-pie {
+    @apply mt-2 flex flex-col gap-y-1 overflow-hidden rounded-[0.5rem] border border-base-300 bg-base-200 py-1.5 font-mono text-[0.6875rem] text-base-content/60;
+  }
+
+  /* Las celdas del pie se colocan con las mismas anchuras que las columnas. */
+  .tabla-pie-fila { @apply grid items-baseline; }
+
+  .tabla-pie-celda {
+    @apply truncate font-medium text-base-content tabular-nums;
+    /* La misma sangría que las celdas de la tabla. */
+    padding-inline: 0.5625rem;
+  }
+
+  .tabla-pie-celda.num { @apply text-right; }
+
+  /* La suma de las filas seleccionadas va como pares etiqueta/valor: no es una
+     columna de la tabla, es un resumen de la selección. */
+  .tabla-pie-par { @apply inline-flex items-baseline gap-1.5; }
+
+  .tabla-pie strong { @apply font-medium text-base-content tabular-nums; }
+
+  .tabla-pie-etiqueta { @apply text-base-content/60; }
+
+  .tabla-pie strong { @apply font-medium text-base-content tabular-nums; }
+
+  .tabla-marco td.num,
+  .tabla-marco th.num { @apply text-right tabular-nums; }
+
+  .tabla-marco td.centro,
+  .tabla-marco th.centro { @apply text-center; }
+
+  .tabla-orden {
+    @apply h-auto min-h-0 w-full justify-start gap-1 border-0 bg-transparent px-0 text-inherit shadow-none;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+  }
+
+  .tabla-orden[aria-description] { cursor: pointer; }
+
+  .tabla-marco th.num .tabla-orden { @apply justify-end; }
+
+  .tabla-flecha { @apply text-[0.625rem] text-base-content/40; }
+
+  .solo-lectores {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .tabla-marco { scrollbar-width: auto; }
+    .tabla-marco::-webkit-scrollbar { width: 10px; height: 10px; }
+    .tabla-marco::-webkit-scrollbar-thumb {
+      background: var(--color-base-300);
+      border-radius: 9999px;
+    }
+    .tabla-marco::-webkit-scrollbar-track { background: transparent; }
+  }
+
+  .tabla-redimensionar {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    bottom: 0;
+    width: 6px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .tabla-redimensionar:hover { background: var(--color-base-300); }
+
+  .tabla-espaciador td,
+  .tabla-cargando td {
+    padding: 0;
+    border: 0;
+  }
+
+  .tabla-vacia { @apply py-10 text-center text-sm text-base-content/50; }
+
+  .tabla-error {
+    @apply mt-3 flex flex-wrap items-center gap-3 rounded-box border border-error/30 bg-error/10 px-3 py-2 text-sm text-error;
+  }
+
+  .tabla-columnas { @apply relative inline-block; }
+
+  .tabla-columnas-panel {
+    @apply absolute right-0 z-40 mt-1 max-h-72 w-56 overflow-auto rounded-[0.75rem] border border-base-300 bg-base-100 p-2 shadow-none;
+  }
+
+  .tabla-columnas-panel label {
+    @apply flex items-center gap-2 rounded px-1.5 py-1 text-sm;
+  }
+
+  .tabla-columnas-panel label:hover { @apply bg-base-200; }
+
+  /* ------------------------------------------------- panel de canjes */
+  /* El Código de cada fila abre el detalle; sin la clase, daisyUI le pone a
+     cada botón el tamaño de un botón de verdad dentro de una fila de 32 px. */
+  .enlace-detalle {
+    @apply btn btn-ghost btn-xs h-auto min-h-0 px-1 font-normal text-accent;
+  }
+
+  .detalle-canje {
+    @apply m-auto w-[min(46rem,92vw)] rounded-[0.75rem] border border-base-300 bg-base-100 p-0 text-sm text-base-content shadow-none;
+  }
+
+  .detalle-canje::backdrop { background: rgb(0 0 0 / 0.35); }
+
+  .detalle-canje-barra {
+    @apply flex items-center justify-between gap-3 border-b border-base-300 px-4 py-2;
+  }
+
+  .detalle-canje-cuerpo { @apply max-h-[70vh] overflow-auto px-4 py-3; }
+
+  /* -------------------------------------------- direcciones (F3 domicilio) */
+  /* Las direcciones se cargan por htmx al elegir «Domicilio»; cada fila es
+     un radio con la dirección, la zona y la sucursal dueña. */
+  .oculto { @apply hidden; }
+
+  .direcciones-lista {
+    @apply flex flex-col gap-2 rounded-box border border-base-300 bg-base-100 p-3 shadow-xs;
+  }
+
+  .direccion-fila {
+    @apply rounded-field border border-base-300 bg-base-100 p-2 text-sm;
+  }
+
+  .direccion-fila:hover { @apply bg-base-200; }
+
+  /* La misma hairline en paneles y flotantes: avena oscura, no el borde
+     fuerte de base-300 que daisyUI pone por defecto. */
+  .panel,
+  .filtros,
+  .filtros-grid,
+  .cabecera-form,
+  .acciones,
+  .productos-form .toolbar,
+  .tabla-marco,
+  .tabla-columnas-panel,
+  .nav-panel,
+  .tabla-menu,
+  .detalle-canje,
+  .direcciones-lista {
+    border-color: var(--line);
+  }
+
+  .detalle-canje::backdrop {
+    background: rgb(20 20 19 / 0.42);
+    backdrop-filter: blur(3px);
+  }
+
+  /* El «Limpiar» del pie de la tabla: texto, no un botón de 34px. */
+  .tabla-pie-limpiar {
+    height: auto;
+    min-height: 0;
+    padding: 0.05rem 0.375rem;
+    border-color: var(--line);
+    border-radius: 0.25rem;
+    background-color: transparent;
+    font-size: 0.625rem;
+    font-weight: 400;
+  }
+
+  .tabla-pie-limpiar:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background-color: var(--color-base-300);
+  }
+}
+
+  /* La barra de confirmar del traslado se queda a la vista mientras se lee el
+     ensayo: es larga y el botón estaba al final, fuera de pantalla. */
+  .acciones-fijas {
+    @apply sticky bottom-0 z-20 flex flex-wrap items-center gap-3 border-t border-base-300 bg-base-100 py-3;
+  }
+
+/* --------------------------------------------------------------------------
+ * Sin capa: gana a `components`, `daisyui` y `utilities`.
+ *
+ * Quedan aquí solo los detalles que daisyUI declara dentro de subcapas y que
+ * ninguna regla con capa puede pisar: el anillo negro del foco de los campos
+ * y el borde que el foco del navegador dibuja dentro de un `input[type=date]`.
+ * ------------------------------------------------------------------------ */
+html :is(.input, .select, .textarea):focus,
+html :is(.input, .select, .textarea):focus-within,
+html :is(.input, .select, .textarea):focus-visible,
+html input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+html input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus-within,
+html input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus-visible,
+html select:focus,
+html select:focus-within,
+html select:focus-visible,
+html textarea:focus,
+html textarea:focus-within,
+html textarea:focus-visible {
+  outline: 0;
+  border-color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-base-content) 9%, transparent);
+}
+
+html input[type="checkbox"]:focus-visible,
+html input[type="radio"]:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+
+/* El color de marca como TEXTO pide una versión más profunda: el book cloth
+   claro sobre papel queda en 3,2:1 y no se lee a 12px. El relleno del botón
+   primario sí usa el tono claro, con etiqueta en tinta (5,6:1). */
+html .link-primary,
+html .text-primary,
+html .mini,
+html .auto-modo[aria-pressed="true"] {
+  color: var(--color-primary-deep);
+}
+
+/* Un solo color de enlace: el código de un canje no es un enlace verde. */
+html .text-accent,
+html .enlace-detalle {
+  color: var(--color-primary-deep);
+}
+
+/* --------------------------------------------------------------------------
+ * Capa de utilidades: donde se visten las clases de daisyUI.
+ *
+ * daisyUI 5 emite sus componentes en la capa `daisyui`, que gana sobre
+ * `components` sin importar la especificidad. Por eso su `btn-outline`
+ * seguía pintando el borde en tinta pura (negro en claro, blanco en oscuro)
+ * y su `.input` el anillo negro al enfocar. La capa `utilities` sí gana; aquí
+ * se ajustan solo las clases, y se tocan variables (`--btn-bg`,
+ * `--btn-border`) en vez de `background`/`color` sueltos para no pisar las
+ * utilidades de la plantilla (p. ej. el `bg-transparent` de un botón de fila).
+ * ------------------------------------------------------------------------ */
+@layer utilities {
+  /* ---------------------------------------------------------------- botones */
+  /* Solo el contorno: daisyUI le pone `--btn-border: base-content` (tinta
+     plena) y así nace el borde negro en claro y blanco en oscuro. El botón
+     lleno (`.btn`, `.btn-primary`) ya sale bien del tema y no se toca. */
+  .btn-outline,
+  .boton {
+    --btn-bg: var(--color-base-200);
+    --btn-border: var(--line);
+    --btn-border-style: solid;
+    color: var(--color-base-content);
+    font-weight: 500;
+  }
+
+  .btn-outline:hover,
+  .boton:hover {
+    --btn-bg: var(--color-base-300);
+    --btn-border: var(--line-strong);
+  }
+
+  /* El primario es la única tinta plena: se declara aquí para que ningún
+     vestido de elemento lo devuelva a avena. */
+  .btn-primary {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .btn-primary:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 86%, var(--color-base-100));
+    background-color: color-mix(in oklab, var(--color-primary) 86%, var(--color-base-100));
+  }
+
+  .btn-ghost {
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .btn-ghost:hover {
+    border-color: transparent;
+    background-color: var(--color-base-200);
+  }
+
+  /* El rojo tampoco va a plena tinta: hairline y texto. */
+  .btn-error.btn-outline,
+  .peligro {
+    --btn-bg: transparent;
+    --btn-border: color-mix(in oklab, var(--color-error) 38%, transparent);
+    color: var(--color-error);
+  }
+
+  .btn-error.btn-outline:hover,
+  .peligro:hover {
+    --btn-bg: color-mix(in oklab, var(--color-error) 8%, transparent);
+    --btn-border: color-mix(in oklab, var(--color-error) 55%, transparent);
+  }
+
+  /* ---------------------------------------------------------------- campos */
+  .input,
+  .select,
+  .textarea {
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input,
+  .select {
+    height: 2rem;
+    min-block-size: 2rem;
+  }
+
+  .input:hover,
+  .select:hover,
+  .textarea:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* El foco es un halo de tinta al 8%: se ve, no grita. */
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    border-color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-base-content) 8%, transparent);
+  }
+
+  /* Los selectores de la cabecera siguen en 28px. */
+  .appbar-select {
+    height: 1.75rem;
+    min-height: 1.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .checkbox,
+  .radio {
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 30%, transparent);
+    background-color: var(--color-base-100);
+    box-shadow: none;
+  }
+
+  .checkbox:checked,
+  .radio:checked {
+    border-color: var(--color-base-content);
+    background-color: var(--color-base-content);
+    color: var(--color-base-100);
+  }
+
+  /* --------------------------------------------------------------- modales */
+  /* Un diálogo es una hoja de papel sobre el escritorio: hairline, radio de
+     14px y una sombra muy difusa; el fondo se oscurece apenas. */
+  .modal-box {
+    max-width: min(44rem, 92vw);
+    padding: 1.375rem 1.5rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background-color: var(--color-base-100);
+    box-shadow: 0 28px 64px -32px rgb(20 20 19 / 0.45);
+  }
+
+  [data-theme="fapro-dark"] .modal-box {
+    box-shadow: 0 28px 64px -32px rgb(0 0 0 / 0.8);
+  }
+
+  .modal-box > h3:first-child {
+    margin-top: 0;
+    margin-bottom: 0.375rem;
+    color: var(--color-base-content);
+  }
+
+  .modal-box .hint {
+    margin-top: 0.25rem;
+  }
+
+  .modal-backdrop {
+    background-color: rgb(20 20 19 / 0.42);
+    backdrop-filter: blur(3px);
+  }
+
+  [data-theme="fapro-dark"] .modal-backdrop {
+    background-color: rgb(0 0 0 / 0.58);
+  }
+
+  .modal-action {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    gap: 0.5rem;
+  }
+}

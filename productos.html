@@ -1,0 +1,2354 @@
+<!doctype html>
+
+<html lang="es" data-theme="fapro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos · Reunión · FA Procesos</title>
+  <meta name="color-scheme" content="light dark" id="meta-color-scheme">
+  <script>
+    // Aplica la elección guardada antes del primer pintado (sin destello).
+    // Sin elección se sigue la preferencia del sistema.
+    (function () {
+      try {
+        var t = localStorage.getItem("fapro-theme");
+        var oscuro = t ? t === "fapro-dark"
+                       : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute(
+          "data-theme", oscuro ? "fapro-dark" : "fapro");
+        document.getElementById("meta-color-scheme").content =
+          oscuro ? "dark" : "light";
+      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./static/app.css?v=1796608958">
+  <script src="./static/htmx.min.js?v=1796608958" defer></script>
+  <script src="./static/alpine.min.js?v=1796608958" defer></script>
+  <script src="./static/nav.js?v=1796608958" defer></script>
+  
+  <script src="./static/buscar_select.js?v=1796608958" defer></script>
+  <script src="./static/ordenar.js?v=1796608958" defer></script>
+  <script src="./static/autocompletar.js?v=1796608958" defer></script>
+</head>
+<body>
+  <header class="appbar sticky top-0 z-30">
+    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+      <a href="/" class="brand no-underline">
+        <span class="brand-mark">FA</span>
+        <span>Procesos</span>
+        <span class="brand-sub">· lectura</span>
+      </a>
+
+      
+<nav class="flex flex-1 flex-wrap items-center gap-1 text-sm" aria-label="Principal">
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Principal
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Canjes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/canjes" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/cortes-caja" class="nav-fila nav-enlace">Cortes de caja
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/contabilidad" class="nav-fila nav-enlace">Contabilidad
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/transacciones" class="nav-fila nav-enlace">Transacciones contables
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/caja" class="nav-fila nav-enlace">Caja
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/bancos" class="nav-fila nav-enlace">Bancos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxc" class="nav-fila nav-enlace">CxC
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxp" class="nav-fila nav-enlace">CxP
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/anticipos" class="nav-fila nav-enlace">Anticipos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/balance-iva" class="nav-fila nav-enlace">Balance IVA
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cambios-cuenta" class="nav-fila nav-enlace">Cambios de cuenta
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/gastos" class="nav-fila nav-enlace">Registro de gastos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/consulta-dia" class="nav-fila nav-enlace">Consulta día
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cierres" class="nav-fila nav-enlace">Cierre contable
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Ventas
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/ventas" class="nav-fila nav-enlace">Consultar
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f3" class="nav-fila nav-enlace">Nueva venta
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f2" class="nav-fila nav-enlace">Pepeneo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/faltantes" class="nav-fila nav-enlace">Faltantes
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <a href="/inventario" class="nav-fila nav-enlace">Inventario
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=actual" class="nav-fila nav-enlace">Actual (por lote)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=consolidado" class="nav-fila nav-enlace">Consolidado (por producto)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/movimiento" class="nav-fila nav-enlace">Movimiento de producto
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/sucursales" class="nav-fila nav-enlace">Existencias en sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/traslado" class="nav-fila nav-enlace">Traslado entre sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/extraordinarias" class="nav-fila nav-enlace">Entradas y salidas extraordinarias
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Diccionarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Usuarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/usuarios" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Reportes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/cierre-ventas" class="nav-fila nav-enlace">Cierre de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/detalle-ventas" class="nav-fila nav-enlace">Detalle de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/exportar-ventas" class="nav-fila nav-enlace">Exportar ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Compras
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/cierre" class="nav-fila nav-enlace">Cierre de compras
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/detalle" class="nav-fila nav-enlace">Detalle de compras
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Nota
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/clientes" class="nav-fila nav-enlace">Clientes
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/geocercas" class="nav-fila nav-enlace">Geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/productos" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Programa de lealtad
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/lealtad" class="nav-fila nav-enlace">Ahorropuntos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/redencion" class="nav-fila nav-enlace">Puntos redimidos
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/planes-medicos" class="nav-fila nav-enlace">Planes médicos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/promerica" class="nav-fila nav-enlace">Corte pago tarjeta Promerica
+  </a></li>
+</ul></div>
+<div class="nav-item nav-fin" data-nivel="0">
+  <button type="button"
+          class="nav-grupo nav-activo"
+          aria-haspopup="true" aria-expanded="false" aria-current="true">Reunión
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="./ventas.html" class="nav-fila nav-enlace">Ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./clientes-sin-retorno.html" class="nav-fila nav-enlace">Clientes sin retorno
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./domicilio.html" class="nav-fila nav-enlace">Domicilio y geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./margen.html" class="nav-fila nav-enlace">Margen (DG vs CC)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./gastos.html" class="nav-fila nav-enlace">Gastos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./inventario.html" class="nav-fila nav-enlace">Inventario
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./adiuvo.html" class="nav-fila nav-enlace">Adiuvo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./productos.html" class="nav-fila nav-enlace nav-activo" aria-current="page">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Sustitución Nota
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./monitoreo.html" class="nav-fila nav-enlace">Monitoreo
+  </a></li>
+</ul></div>
+</nav>
+
+      
+      
+      <form action="/sucursal" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="sucursal-header">Sucursal:</label>
+        <select id="sucursal-header" name="suc" class="select select-sm appbar-select max-w-xs" data-buscable
+                onchange="this.form.submit()"
+                hx-get="/sucursal/opciones" hx-trigger="focus once" hx-swap="innerHTML">
+          <option value="FA11" selected>FA11</option>
+        </select>
+        <input type="hidden" name="volver" value="/reunion/productos?mes=2026-11">
+        
+      </form>
+
+      <form action="/operador" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="operador-header">Usuario:</label>
+        <span id="operador-select"
+              hx-get="/operador/opciones" hx-trigger="load" hx-swap="innerHTML">
+          <select id="operador-header" name="operador" class="select select-sm appbar-select max-w-40" data-buscable
+                  onchange="this.form.submit()">
+            <option value="" selected>—</option>
+          </select>
+        </span>
+        <input type="hidden" name="volver" value="/reunion/productos?mes=2026-11">
+        <span id="operador-aviso"></span>
+      </form>
+
+      <button type="button"
+              class="btn btn-ghost btn-sm btn-square appbar-icon"
+              title="Cambiar tema" aria-label="Cambiar tema"
+              x-data="{ oscuro: document.documentElement.dataset.theme === 'fapro-dark' }"
+              x-on:click="oscuro = !oscuro; const t = oscuro ? 'fapro-dark' : 'fapro'; document.documentElement.dataset.theme = t; document.getElementById('meta-color-scheme').content = oscuro ? 'dark' : 'light'; localStorage.setItem('fapro-theme', t)">
+        <svg x-show="!oscuro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+        <svg x-show="oscuro" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+    
+    
+  </header>
+
+  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+    
+<div class="page-head">
+  <div>
+    <h2>Productos — Ranking y Comparativo Mensual (FA11)</h2>
+  </div>
+</div>
+
+<form class="filtros-grid mb-4" method="get" action="/reunion/productos">
+  <label>Mes
+    <input type="month" name="mes" value="2026-11">
+  </label>
+  <label>Ordenar por
+    <select name="orden">
+      
+      <option value="vta_act" selected>Más vendidos (Venta Neta)</option>
+      
+      <option value="cant_act" >Más vendidos (Cantidad)</option>
+      
+      <option value="delta_desc" >Mayor crecimiento (Δ L)</option>
+      
+      <option value="delta_asc" >Mayor caída (Δ L)</option>
+      
+    </select>
+  </label>
+  <label>Buscar producto / laboratorio
+    <input type="text" name="q" value="" placeholder="Nombre o lab...">
+  </label>
+  <div class="flex items-end gap-2">
+    <button type="submit" class="btn-primary">Consultar</button>
+    <a class="btn btn-sm btn-outline" href="./productos.html">Nov 2026</a>
+    <a class="btn btn-sm btn-outline" href="./productos.html">Oct 2026</a>
+  </div>
+</form>
+
+
+
+
+
+<div class="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-4">
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Venta Neta (2026-11)</div>
+    <div class="text-xl font-bold">5,875,468.35</div>
+    <div class="text-xs text-error">
+      -296,769.18 (-4.8%) vs 2026-10
+    </div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Unidades Vendidas</div>
+    <div class="text-xl font-bold">71,067</div>
+    <div class="text-xs text-error">
+      -2,814 (-3.8%) vs 2026-10
+    </div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">SKUs con Venta</div>
+    <div class="text-xl font-bold text-info">3,407</div>
+    <div class="text-xs text-base-content/60">anterior: 3,400</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Margen Promedio</div>
+    <div class="text-xl font-bold text-success">24.08%</div>
+    <div class="text-xs text-error">
+      -0.53 pp (ant: 24.61%)
+    </div>
+  </div>
+</div>
+
+
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+  <div class="panel p-3 overflow-x-auto">
+    <h3 class="text-sm font-semibold mb-2 text-success">1A. Productos que más crecieron (2026-10 → 2026-11)</h3>
+    <table class="table table-xs whitespace-nowrap">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="text-right">2026-10</th>
+          <th class="text-right">2026-11</th>
+          <th class="text-right">Δ Venta</th>
+          <th class="text-right">Δ Cant</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Wegovy 2.4mg Inyectable, Pluma Recargada® (Novo Nordisk)">Wegovy 2.4mg Inyectable, Pluma Recargada®</td>
+          <td class="text-right">0</td>
+          <td class="text-right font-semibold">19,962</td>
+          <td class="text-right text-success font-bold">+19,962</td>
+          <td class="text-right text-base-content/70">+3</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Similac Total Comfort 1 HMO, lata 800g (Leches Abbott)">Similac Total Comfort 1 HMO, lata 800g</td>
+          <td class="text-right">11,859</td>
+          <td class="text-right font-semibold">29,367</td>
+          <td class="text-right text-success font-bold">+17,508</td>
+          <td class="text-right text-base-content/70">+14</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Wegovy 1mg Inyectable, Pluma Recargada® (Novo Nordisk)">Wegovy 1mg Inyectable, Pluma Recargada®</td>
+          <td class="text-right">25,370</td>
+          <td class="text-right font-semibold">39,730</td>
+          <td class="text-right text-success font-bold">+14,360</td>
+          <td class="text-right text-base-content/70">+2</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Empiria DUO 12.5/1000mg, 60 tabletas recubiertas (Lafage)">Empiria DUO 12.5/1000mg, 60 tabletas recubiertas</td>
+          <td class="text-right">6,435</td>
+          <td class="text-right font-semibold">20,374</td>
+          <td class="text-right text-success font-bold">+13,939</td>
+          <td class="text-right text-base-content/70">+16</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Apixaban 2.5mg Adiuvo, 1 de 20 tabletas (Adiuvo)">Apixaban 2.5mg Adiuvo, 1 de 20 tabletas</td>
+          <td class="text-right">0</td>
+          <td class="text-right font-semibold">13,247</td>
+          <td class="text-right text-success font-bold">+13,247</td>
+          <td class="text-right text-base-content/70">+870</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Valpakine 500mg, 1 de 4 blisters (Sanofi-Aventis)">Valpakine 500mg, 1 de 4 blisters</td>
+          <td class="text-right">2,972</td>
+          <td class="text-right font-semibold">13,021</td>
+          <td class="text-right text-success font-bold">+10,049</td>
+          <td class="text-right text-base-content/70">+42</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Firialta 20mg, 28 tabletas (Bayer-Schering)">Firialta 20mg, 28 tabletas</td>
+          <td class="text-right">13,895</td>
+          <td class="text-right font-semibold">23,338</td>
+          <td class="text-right text-success font-bold">+9,444</td>
+          <td class="text-right text-base-content/70">+7</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Benicar Triple 40/25/10mg, 28 Tabletas (Menarini)">Benicar Triple 40/25/10mg, 28 Tabletas</td>
+          <td class="text-right">4,196</td>
+          <td class="text-right font-semibold">12,783</td>
+          <td class="text-right text-success font-bold">+8,587</td>
+          <td class="text-right text-base-content/70">+7</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Avamys Spray Nasal, 120 dosis (Glaxo(gsk))">Avamys Spray Nasal, 120 dosis</td>
+          <td class="text-right">2,693</td>
+          <td class="text-right font-semibold">10,759</td>
+          <td class="text-right text-success font-bold">+8,066</td>
+          <td class="text-right text-base-content/70">+8</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Rivaroxaban 20mg Adiuvo, 28 tabletas (Adiuvo)">Rivaroxaban 20mg Adiuvo, 28 tabletas</td>
+          <td class="text-right">1,076</td>
+          <td class="text-right font-semibold">8,970</td>
+          <td class="text-right text-success font-bold">+7,894</td>
+          <td class="text-right text-base-content/70">+8</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel p-3 overflow-x-auto">
+    <h3 class="text-sm font-semibold mb-2 text-error">1B. Productos que más cayeron (2026-10 → 2026-11)</h3>
+    <table class="table table-xs whitespace-nowrap">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="text-right">2026-10</th>
+          <th class="text-right">2026-11</th>
+          <th class="text-right">Δ Venta</th>
+          <th class="text-right">Δ Cant</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Ketosteril, 1 de 100 tabletas (Americana (Fresenius Kabi))">Ketosteril, 1 de 100 tabletas</td>
+          <td class="text-right">31,825</td>
+          <td class="text-right font-semibold">9,415</td>
+          <td class="text-right text-error font-bold">-22,410</td>
+          <td class="text-right text-base-content/70">-904</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Zyvox 600mg, 1 tableta (Pfizer)">Zyvox 600mg, 1 tableta</td>
+          <td class="text-right">22,258</td>
+          <td class="text-right font-semibold">0</td>
+          <td class="text-right text-error font-bold">-22,258</td>
+          <td class="text-right text-base-content/70">-12</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Micoflavin 500mg, 50 comprimidos (Iclos Biotecnologia)">Micoflavin 500mg, 50 comprimidos</td>
+          <td class="text-right">23,096</td>
+          <td class="text-right font-semibold">2,953</td>
+          <td class="text-right text-error font-bold">-20,143</td>
+          <td class="text-right text-base-content/70">-7</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Ozempic Dual Dose, jeringa® (Novo Nordisk)">Ozempic Dual Dose, jeringa®</td>
+          <td class="text-right">57,823</td>
+          <td class="text-right font-semibold">44,397</td>
+          <td class="text-right text-error font-bold">-13,426</td>
+          <td class="text-right text-base-content/70">-2</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Insulina Tresiba Flextouch, jeringa 3ml® (Novo Nordisk)">Insulina Tresiba Flextouch, jeringa 3ml®</td>
+          <td class="text-right">51,921</td>
+          <td class="text-right font-semibold">40,167</td>
+          <td class="text-right text-error font-bold">-11,754</td>
+          <td class="text-right text-base-content/70">-13</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Invanz 1gr IV/IM, ampolla (Merck Sharp &amp; Dohme)">Invanz 1gr IV/IM, ampolla</td>
+          <td class="text-right">10,798</td>
+          <td class="text-right font-semibold">0</td>
+          <td class="text-right text-error font-bold">-10,798</td>
+          <td class="text-right text-base-content/70">-7</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Trayenta Duo 2.5/500mg, 60 tabletas (Boehringer Ingelheim)">Trayenta Duo 2.5/500mg, 60 tabletas</td>
+          <td class="text-right">10,458</td>
+          <td class="text-right font-semibold">0</td>
+          <td class="text-right text-error font-bold">-10,458</td>
+          <td class="text-right text-base-content/70">-6</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Enqiovit Q10, 30 capsulas (Adiuvo)">Enqiovit Q10, 30 capsulas</td>
+          <td class="text-right">35,446</td>
+          <td class="text-right font-semibold">25,093</td>
+          <td class="text-right text-error font-bold">-10,353</td>
+          <td class="text-right text-base-content/70">-45</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Pristiq 50mg, 28 tabletas (Pfizer)">Pristiq 50mg, 28 tabletas</td>
+          <td class="text-right">9,573</td>
+          <td class="text-right font-semibold">0</td>
+          <td class="text-right text-error font-bold">-9,573</td>
+          <td class="text-right text-base-content/70">-4</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Movisil HMB, 30 sobres (Lafage)">Movisil HMB, 30 sobres</td>
+          <td class="text-right">9,536</td>
+          <td class="text-right font-semibold">0</td>
+          <td class="text-right text-error font-bold">-9,536</td>
+          <td class="text-right text-base-content/70">-5</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="panel p-3 overflow-x-auto">
+  <h3 class="text-sm font-semibold mb-2">2. Top 100 Productos (Más vendidos (Venta Neta))</h3>
+  <table class="table table-xs whitespace-nowrap">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Producto</th>
+        <th>Laboratorio</th>
+        <th class="text-right">Cant 2026-10</th>
+        <th class="text-right">Cant 2026-11</th>
+        <th class="text-right">Δ Cant</th>
+        <th class="text-right">Venta 2026-10</th>
+        <th class="text-right">Venta 2026-11</th>
+        <th class="text-right">Δ Venta</th>
+        <th class="text-right">Δ %</th>
+        <th class="text-right">Margen %</th>
+        <th class="text-right">Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="text-base-content/50">1</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Ozempic Dual Dose, jeringa®">Ozempic Dual Dose, jeringa®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">15</td>
+        <td class="text-right font-semibold">13</td>
+        <td class="text-right text-error">-2</td>
+        <td class="text-right">57,823.15</td>
+        <td class="text-right font-semibold">44,397.10</td>
+        <td class="text-right font-semibold text-error">-13,426.05</td>
+        <td class="text-right text-error">
+          -23.2%
+        </td>
+        <td class="text-right">-14.6%</td>
+        <td class="text-right text-base-content/70">0.76%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">2</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Ozempic Fix Dose, jeringa®">Ozempic Fix Dose, jeringa®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">7</td>
+        <td class="text-right font-semibold">8</td>
+        <td class="text-right text-success">+1</td>
+        <td class="text-right">37,342.96</td>
+        <td class="text-right font-semibold">41,242.15</td>
+        <td class="text-right font-semibold text-success">+3,899.19</td>
+        <td class="text-right text-success">
+          +10.4%
+        </td>
+        <td class="text-right">-10.8%</td>
+        <td class="text-right text-base-content/70">0.70%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">3</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Domicilio">Domicilio</td>
+        <td class="text-xs text-base-content/70">Otros</td>
+        <td class="text-right">1,035</td>
+        <td class="text-right font-semibold">1,187</td>
+        <td class="text-right text-success">+152</td>
+        <td class="text-right">34,829.57</td>
+        <td class="text-right font-semibold">40,787.39</td>
+        <td class="text-right font-semibold text-success">+5,957.82</td>
+        <td class="text-right text-success">
+          +17.1%
+        </td>
+        <td class="text-right">100.0%</td>
+        <td class="text-right text-base-content/70">0.69%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">4</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Insulina Tresiba Flextouch, jeringa 3ml®">Insulina Tresiba Flextouch, jeringa 3ml®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">67</td>
+        <td class="text-right font-semibold">54</td>
+        <td class="text-right text-error">-13</td>
+        <td class="text-right">51,921.06</td>
+        <td class="text-right font-semibold">40,167.20</td>
+        <td class="text-right font-semibold text-error">-11,753.86</td>
+        <td class="text-right text-error">
+          -22.6%
+        </td>
+        <td class="text-right">-2.3%</td>
+        <td class="text-right text-base-content/70">0.68%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">5</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Wegovy 1mg Inyectable, Pluma Recargada®">Wegovy 1mg Inyectable, Pluma Recargada®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">25,369.51</td>
+        <td class="text-right font-semibold">39,729.51</td>
+        <td class="text-right font-semibold text-success">+14,360.00</td>
+        <td class="text-right text-success">
+          +56.6%
+        </td>
+        <td class="text-right">-0.0%</td>
+        <td class="text-right text-base-content/70">0.68%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">6</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Xigduo XR 10/1000mg, 30 comprimidos">Xigduo XR 10/1000mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Astra Zeneca</td>
+        <td class="text-right">23</td>
+        <td class="text-right font-semibold">20</td>
+        <td class="text-right text-error">-3</td>
+        <td class="text-right">37,058.75</td>
+        <td class="text-right font-semibold">32,673.15</td>
+        <td class="text-right font-semibold text-error">-4,385.60</td>
+        <td class="text-right text-error">
+          -11.8%
+        </td>
+        <td class="text-right">5.7%</td>
+        <td class="text-right text-base-content/70">0.56%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">7</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Dapagliflozina 10mg IR Adiuvo, 30 tabletas">Dapagliflozina 10mg IR Adiuvo, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">38</td>
+        <td class="text-right font-semibold">45</td>
+        <td class="text-right text-success">+7</td>
+        <td class="text-right">26,201.45</td>
+        <td class="text-right font-semibold">29,734.49</td>
+        <td class="text-right font-semibold text-success">+3,533.04</td>
+        <td class="text-right text-success">
+          +13.5%
+        </td>
+        <td class="text-right">29.2%</td>
+        <td class="text-right text-base-content/70">0.51%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">8</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Wegovy 1.7mg Inyectable, Pluma Recargada®">Wegovy 1.7mg Inyectable, Pluma Recargada®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">6</td>
+        <td class="text-right font-semibold">5</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">35,111.56</td>
+        <td class="text-right font-semibold">29,709.98</td>
+        <td class="text-right font-semibold text-error">-5,401.58</td>
+        <td class="text-right text-error">
+          -15.4%
+        </td>
+        <td class="text-right">-10.1%</td>
+        <td class="text-right text-base-content/70">0.51%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">9</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Similac Total Comfort 1 HMO, lata 800g">Similac Total Comfort 1 HMO, lata 800g</td>
+        <td class="text-xs text-base-content/70">Leches Abbott</td>
+        <td class="text-right">9</td>
+        <td class="text-right font-semibold">23</td>
+        <td class="text-right text-success">+14</td>
+        <td class="text-right">11,859.13</td>
+        <td class="text-right font-semibold">29,367.16</td>
+        <td class="text-right font-semibold text-success">+17,508.03</td>
+        <td class="text-right text-success">
+          +147.6%
+        </td>
+        <td class="text-right">21.2%</td>
+        <td class="text-right text-base-content/70">0.50%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">10</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Exforge HCT 10/320/25mg, 28 comprimidos">Exforge HCT 10/320/25mg, 28 comprimidos</td>
+        <td class="text-xs text-base-content/70">Siegfried</td>
+        <td class="text-right">15</td>
+        <td class="text-right font-semibold">21</td>
+        <td class="text-right text-success">+6</td>
+        <td class="text-right">20,707.92</td>
+        <td class="text-right font-semibold">27,521.49</td>
+        <td class="text-right font-semibold text-success">+6,813.57</td>
+        <td class="text-right text-success">
+          +32.9%
+        </td>
+        <td class="text-right">2.7%</td>
+        <td class="text-right text-base-content/70">0.47%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">11</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Jardianz DPP 25/5mg, 30 tabletas ">Jardianz DPP 25/5mg, 30 tabletas </td>
+        <td class="text-xs text-base-content/70">Boehringer Ingelheim</td>
+        <td class="text-right">11</td>
+        <td class="text-right font-semibold">13</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">21,409.60</td>
+        <td class="text-right font-semibold">27,358.38</td>
+        <td class="text-right font-semibold text-success">+5,948.78</td>
+        <td class="text-right text-success">
+          +27.8%
+        </td>
+        <td class="text-right">3.3%</td>
+        <td class="text-right text-base-content/70">0.47%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">12</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Xigduo XR 5/1000mg, 30 comprimidos">Xigduo XR 5/1000mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Astra Zeneca</td>
+        <td class="text-right">25</td>
+        <td class="text-right font-semibold">29</td>
+        <td class="text-right text-success">+4</td>
+        <td class="text-right">22,166.75</td>
+        <td class="text-right font-semibold">25,994.87</td>
+        <td class="text-right font-semibold text-success">+3,828.12</td>
+        <td class="text-right text-success">
+          +17.3%
+        </td>
+        <td class="text-right">10.4%</td>
+        <td class="text-right text-base-content/70">0.44%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">13</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Enqiovit Q10, 30 capsulas">Enqiovit Q10, 30 capsulas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">140</td>
+        <td class="text-right font-semibold">95</td>
+        <td class="text-right text-error">-45</td>
+        <td class="text-right">35,446.26</td>
+        <td class="text-right font-semibold">25,093.35</td>
+        <td class="text-right font-semibold text-error">-10,352.91</td>
+        <td class="text-right text-error">
+          -29.2%
+        </td>
+        <td class="text-right">19.6%</td>
+        <td class="text-right text-base-content/70">0.43%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">14</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Firialta 20mg, 28 tabletas">Firialta 20mg, 28 tabletas</td>
+        <td class="text-xs text-base-content/70">Bayer-Schering</td>
+        <td class="text-right">10</td>
+        <td class="text-right font-semibold">17</td>
+        <td class="text-right text-success">+7</td>
+        <td class="text-right">13,894.56</td>
+        <td class="text-right font-semibold">23,338.45</td>
+        <td class="text-right font-semibold text-success">+9,443.89</td>
+        <td class="text-right text-success">
+          +68.0%
+        </td>
+        <td class="text-right">3.3%</td>
+        <td class="text-right text-base-content/70">0.40%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">15</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Jardianz Duo 12.5/1000 mg, 60 tabletas">Jardianz Duo 12.5/1000 mg, 60 tabletas</td>
+        <td class="text-xs text-base-content/70">Boehringer Ingelheim</td>
+        <td class="text-right">21</td>
+        <td class="text-right font-semibold">18</td>
+        <td class="text-right text-error">-3</td>
+        <td class="text-right">28,220.99</td>
+        <td class="text-right font-semibold">22,818.07</td>
+        <td class="text-right font-semibold text-error">-5,402.92</td>
+        <td class="text-right text-error">
+          -19.1%
+        </td>
+        <td class="text-right">-11.8%</td>
+        <td class="text-right text-base-content/70">0.39%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">16</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Rebasin 2mg, 1 de 30 tabletas">Rebasin 2mg, 1 de 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Karnel</td>
+        <td class="text-right">1,635</td>
+        <td class="text-right font-semibold">1,720</td>
+        <td class="text-right text-success">+85</td>
+        <td class="text-right">21,789.70</td>
+        <td class="text-right font-semibold">22,590.90</td>
+        <td class="text-right font-semibold text-success">+801.20</td>
+        <td class="text-right text-success">
+          +3.7%
+        </td>
+        <td class="text-right">24.9%</td>
+        <td class="text-right text-base-content/70">0.38%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">17</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Trayenta 5mg, 30 tabletas">Trayenta 5mg, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Boehringer Ingelheim</td>
+        <td class="text-right">11</td>
+        <td class="text-right font-semibold">17</td>
+        <td class="text-right text-success">+6</td>
+        <td class="text-right">14,532.09</td>
+        <td class="text-right font-semibold">21,000.21</td>
+        <td class="text-right font-semibold text-success">+6,468.12</td>
+        <td class="text-right text-success">
+          +44.5%
+        </td>
+        <td class="text-right">-6.2%</td>
+        <td class="text-right text-base-content/70">0.36%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">18</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Empiria DUO 12.5/1000mg, 60 tabletas recubiertas">Empiria DUO 12.5/1000mg, 60 tabletas recubiertas</td>
+        <td class="text-xs text-base-content/70">Lafage</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">24</td>
+        <td class="text-right text-success">+16</td>
+        <td class="text-right">6,434.61</td>
+        <td class="text-right font-semibold">20,373.79</td>
+        <td class="text-right font-semibold text-success">+13,939.18</td>
+        <td class="text-right text-success">
+          +216.6%
+        </td>
+        <td class="text-right">14.8%</td>
+        <td class="text-right text-base-content/70">0.35%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">19</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Wegovy 2.4mg Inyectable, Pluma Recargada®">Wegovy 2.4mg Inyectable, Pluma Recargada®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">0</td>
+        <td class="text-right font-semibold">3</td>
+        <td class="text-right text-success">+3</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">19,962.03</td>
+        <td class="text-right font-semibold text-success">+19,962.03</td>
+        <td class="text-right text-success">
+          —
+        </td>
+        <td class="text-right">-10.2%</td>
+        <td class="text-right text-base-content/70">0.34%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">20</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Forxiga 10mg, 30 capsulas">Forxiga 10mg, 30 capsulas</td>
+        <td class="text-xs text-base-content/70">Astra Zeneca</td>
+        <td class="text-right">13</td>
+        <td class="text-right font-semibold">12</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">22,244.63</td>
+        <td class="text-right font-semibold">19,777.46</td>
+        <td class="text-right font-semibold text-error">-2,467.17</td>
+        <td class="text-right text-error">
+          -11.1%
+        </td>
+        <td class="text-right">9.1%</td>
+        <td class="text-right text-base-content/70">0.34%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">21</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Amoxicilina+Acido Clavulanico 875/125mg Adiuvo (Koact), 1 de 15">Amoxicilina+Acido Clavulanico 875/125mg Adiuvo (Koact), 1 de 15</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">583</td>
+        <td class="text-right font-semibold">516</td>
+        <td class="text-right text-error">-67</td>
+        <td class="text-right">21,590.65</td>
+        <td class="text-right font-semibold">19,253.78</td>
+        <td class="text-right font-semibold text-error">-2,336.87</td>
+        <td class="text-right text-error">
+          -10.8%
+        </td>
+        <td class="text-right">44.8%</td>
+        <td class="text-right text-base-content/70">0.33%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">22</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Esomeprazol 40mg Adiuvo, 1 de 30">Esomeprazol 40mg Adiuvo, 1 de 30</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">838</td>
+        <td class="text-right font-semibold">787</td>
+        <td class="text-right text-error">-51</td>
+        <td class="text-right">19,945.31</td>
+        <td class="text-right font-semibold">19,169.03</td>
+        <td class="text-right font-semibold text-error">-776.28</td>
+        <td class="text-right text-error">
+          -3.9%
+        </td>
+        <td class="text-right">35.5%</td>
+        <td class="text-right text-base-content/70">0.33%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">23</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Empiria Complex 25/5mg, 30 tabletas">Empiria Complex 25/5mg, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Lafage</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">13</td>
+        <td class="text-right text-success">+5</td>
+        <td class="text-right">11,985.33</td>
+        <td class="text-right font-semibold">18,685.58</td>
+        <td class="text-right font-semibold text-success">+6,700.25</td>
+        <td class="text-right text-success">
+          +55.9%
+        </td>
+        <td class="text-right">20.5%</td>
+        <td class="text-right text-base-content/70">0.32%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">24</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Diflah 1000mg Adiuvo, 30 tabletas">Diflah 1000mg Adiuvo, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">29</td>
+        <td class="text-right font-semibold">28</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">18,308.31</td>
+        <td class="text-right font-semibold">18,637.44</td>
+        <td class="text-right font-semibold text-success">+329.13</td>
+        <td class="text-right text-success">
+          +1.8%
+        </td>
+        <td class="text-right">38.5%</td>
+        <td class="text-right text-base-content/70">0.32%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">25</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Wegovy 0.5mg Inyectable, Pluma Recargada®">Wegovy 0.5mg Inyectable, Pluma Recargada®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">6</td>
+        <td class="text-right font-semibold">5</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">22,461.04</td>
+        <td class="text-right font-semibold">17,614.15</td>
+        <td class="text-right font-semibold text-error">-4,846.89</td>
+        <td class="text-right text-error">
+          -21.6%
+        </td>
+        <td class="text-right">-10.8%</td>
+        <td class="text-right text-base-content/70">0.30%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">26</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Daflon 1000mg, 30 comprimidos">Daflon 1000mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Servier</td>
+        <td class="text-right">13</td>
+        <td class="text-right font-semibold">12</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">18,519.94</td>
+        <td class="text-right font-semibold">16,777.18</td>
+        <td class="text-right font-semibold text-error">-1,742.76</td>
+        <td class="text-right text-error">
+          -9.4%
+        </td>
+        <td class="text-right">22.2%</td>
+        <td class="text-right text-base-content/70">0.29%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">27</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Dexketoprofeno 25mg Solucion Oral Adiuvo, 1 de 10 sobres">Dexketoprofeno 25mg Solucion Oral Adiuvo, 1 de 10 sobres</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">478</td>
+        <td class="text-right font-semibold">451</td>
+        <td class="text-right text-error">-27</td>
+        <td class="text-right">17,522.93</td>
+        <td class="text-right font-semibold">16,592.18</td>
+        <td class="text-right font-semibold text-error">-930.75</td>
+        <td class="text-right text-error">
+          -5.3%
+        </td>
+        <td class="text-right">48.0%</td>
+        <td class="text-right text-base-content/70">0.28%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">28</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Dolo-(Neurobion) Injectable, jeringa de 3ml">Dolo-(Neurobion) Injectable, jeringa de 3ml</td>
+        <td class="text-xs text-base-content/70">Procter&amp;Gamble (Merck)</td>
+        <td class="text-right">54</td>
+        <td class="text-right font-semibold">41</td>
+        <td class="text-right text-error">-13</td>
+        <td class="text-right">20,582.86</td>
+        <td class="text-right font-semibold">15,470.46</td>
+        <td class="text-right font-semibold text-error">-5,112.40</td>
+        <td class="text-right text-error">
+          -24.8%
+        </td>
+        <td class="text-right">16.4%</td>
+        <td class="text-right text-base-content/70">0.26%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">29</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Enfamil Confort Promental etapa 1, lata 800g">Enfamil Confort Promental etapa 1, lata 800g</td>
+        <td class="text-xs text-base-content/70">Leches Mead Johnson</td>
+        <td class="text-right">9</td>
+        <td class="text-right font-semibold">12</td>
+        <td class="text-right text-success">+3</td>
+        <td class="text-right">12,129.90</td>
+        <td class="text-right font-semibold">15,305.99</td>
+        <td class="text-right font-semibold text-success">+3,176.09</td>
+        <td class="text-right text-success">
+          +26.2%
+        </td>
+        <td class="text-right">2.6%</td>
+        <td class="text-right text-base-content/70">0.26%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">30</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Basaglar Kwikpen, 1 de 5 lapiceros®">Basaglar Kwikpen, 1 de 5 lapiceros®</td>
+        <td class="text-xs text-base-content/70">Lilly</td>
+        <td class="text-right">19</td>
+        <td class="text-right font-semibold">27</td>
+        <td class="text-right text-success">+8</td>
+        <td class="text-right">10,105.26</td>
+        <td class="text-right font-semibold">14,480.82</td>
+        <td class="text-right font-semibold text-success">+4,375.56</td>
+        <td class="text-right text-success">
+          +43.3%
+        </td>
+        <td class="text-right">4.9%</td>
+        <td class="text-right text-base-content/70">0.25%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">31</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Nerviovital 25K Injectable, Jeringa prellenada 2ml">Nerviovital 25K Injectable, Jeringa prellenada 2ml</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">62</td>
+        <td class="text-right font-semibold">72</td>
+        <td class="text-right text-success">+10</td>
+        <td class="text-right">12,506.92</td>
+        <td class="text-right font-semibold">14,249.60</td>
+        <td class="text-right font-semibold text-success">+1,742.68</td>
+        <td class="text-right text-success">
+          +13.9%
+        </td>
+        <td class="text-right">47.8%</td>
+        <td class="text-right text-base-content/70">0.24%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">32</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Tamsulosina 0.4mg+Dutasterida 0.5mg Adiuvo, 30 capsulas">Tamsulosina 0.4mg+Dutasterida 0.5mg Adiuvo, 30 capsulas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">26</td>
+        <td class="text-right font-semibold">27</td>
+        <td class="text-right text-success">+1</td>
+        <td class="text-right">13,362.80</td>
+        <td class="text-right font-semibold">13,989.68</td>
+        <td class="text-right font-semibold text-success">+626.88</td>
+        <td class="text-right text-success">
+          +4.7%
+        </td>
+        <td class="text-right">36.0%</td>
+        <td class="text-right text-base-content/70">0.24%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">33</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Enantyum 25mg Solucion Oral, 1 de 100">Enantyum 25mg Solucion Oral, 1 de 100</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">303</td>
+        <td class="text-right font-semibold">228</td>
+        <td class="text-right text-error">-75</td>
+        <td class="text-right">18,602.69</td>
+        <td class="text-right font-semibold">13,770.11</td>
+        <td class="text-right font-semibold text-error">-4,832.58</td>
+        <td class="text-right text-error">
+          -26.0%
+        </td>
+        <td class="text-right">34.1%</td>
+        <td class="text-right text-base-content/70">0.23%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">34</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Firialta 10mg, 28 tabletas">Firialta 10mg, 28 tabletas</td>
+        <td class="text-xs text-base-content/70">Bayer-Schering</td>
+        <td class="text-right">11</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-error">-2</td>
+        <td class="text-right">15,383.28</td>
+        <td class="text-right font-semibold">13,613.25</td>
+        <td class="text-right font-semibold text-error">-1,770.03</td>
+        <td class="text-right text-error">
+          -11.5%
+        </td>
+        <td class="text-right">9.4%</td>
+        <td class="text-right text-base-content/70">0.23%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">35</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Colmibe 40/10mg, 30 comprimidos">Colmibe 40/10mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Asofarma Etico</td>
+        <td class="text-right">4</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-success">+3</td>
+        <td class="text-right">8,651.56</td>
+        <td class="text-right font-semibold">13,596.89</td>
+        <td class="text-right font-semibold text-success">+4,945.33</td>
+        <td class="text-right text-success">
+          +57.2%
+        </td>
+        <td class="text-right">26.8%</td>
+        <td class="text-right text-base-content/70">0.23%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">36</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Neurobion 25K Injectable, jeringa de 2ml">Neurobion 25K Injectable, jeringa de 2ml</td>
+        <td class="text-xs text-base-content/70">Procter&amp;Gamble (Merck)</td>
+        <td class="text-right">21</td>
+        <td class="text-right font-semibold">35</td>
+        <td class="text-right text-success">+14</td>
+        <td class="text-right">8,204.49</td>
+        <td class="text-right font-semibold">13,594.03</td>
+        <td class="text-right font-semibold text-success">+5,389.54</td>
+        <td class="text-right text-success">
+          +65.7%
+        </td>
+        <td class="text-right">18.9%</td>
+        <td class="text-right text-base-content/70">0.23%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">37</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Lipitor 40mg, 30 tabletas">Lipitor 40mg, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Upjohn</td>
+        <td class="text-right">4</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-success">+3</td>
+        <td class="text-right">8,552.59</td>
+        <td class="text-right font-semibold">13,258.17</td>
+        <td class="text-right font-semibold text-success">+4,705.58</td>
+        <td class="text-right text-success">
+          +55.0%
+        </td>
+        <td class="text-right">-1.8%</td>
+        <td class="text-right text-base-content/70">0.23%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">38</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Apixaban 2.5mg Adiuvo, 1 de 20 tabletas">Apixaban 2.5mg Adiuvo, 1 de 20 tabletas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">0</td>
+        <td class="text-right font-semibold">870</td>
+        <td class="text-right text-success">+870</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">13,246.80</td>
+        <td class="text-right font-semibold text-success">+13,246.80</td>
+        <td class="text-right text-success">
+          —
+        </td>
+        <td class="text-right">30.7%</td>
+        <td class="text-right text-base-content/70">0.23%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">39</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Valpakine 500mg, 1 de 4 blisters">Valpakine 500mg, 1 de 4 blisters</td>
+        <td class="text-xs text-base-content/70">Sanofi-Aventis</td>
+        <td class="text-right">11</td>
+        <td class="text-right font-semibold">53</td>
+        <td class="text-right text-success">+42</td>
+        <td class="text-right">2,972.07</td>
+        <td class="text-right font-semibold">13,020.85</td>
+        <td class="text-right font-semibold text-success">+10,048.78</td>
+        <td class="text-right text-success">
+          +338.1%
+        </td>
+        <td class="text-right">5.3%</td>
+        <td class="text-right text-base-content/70">0.22%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">40</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Benicar Triple 40/12.5/5mg, 28 Tabletas">Benicar Triple 40/12.5/5mg, 28 Tabletas</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+1</td>
+        <td class="text-right">11,204.71</td>
+        <td class="text-right font-semibold">12,805.28</td>
+        <td class="text-right font-semibold text-success">+1,600.57</td>
+        <td class="text-right text-success">
+          +14.3%
+        </td>
+        <td class="text-right">15.7%</td>
+        <td class="text-right text-base-content/70">0.22%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">41</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Benicar Triple 40/25/10mg, 28 Tabletas">Benicar Triple 40/25/10mg, 28 Tabletas</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">10</td>
+        <td class="text-right text-success">+7</td>
+        <td class="text-right">4,195.82</td>
+        <td class="text-right font-semibold">12,782.77</td>
+        <td class="text-right font-semibold text-success">+8,586.95</td>
+        <td class="text-right text-success">
+          +204.7%
+        </td>
+        <td class="text-right">6.4%</td>
+        <td class="text-right text-base-content/70">0.22%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">42</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Vozama 20mg, 30 comprimidos">Vozama 20mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Asofarma Etico</td>
+        <td class="text-right">10</td>
+        <td class="text-right font-semibold">8</td>
+        <td class="text-right text-error">-2</td>
+        <td class="text-right">17,103.30</td>
+        <td class="text-right font-semibold">12,728.44</td>
+        <td class="text-right font-semibold text-error">-4,374.86</td>
+        <td class="text-right text-error">
+          -25.6%
+        </td>
+        <td class="text-right">18.9%</td>
+        <td class="text-right text-base-content/70">0.22%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">43</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Ceumid 1000mg, 30 comprimidos">Ceumid 1000mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Megalabs</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">10</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">10,679.30</td>
+        <td class="text-right font-semibold">12,601.56</td>
+        <td class="text-right font-semibold text-success">+1,922.26</td>
+        <td class="text-right text-success">
+          +18.0%
+        </td>
+        <td class="text-right">0.6%</td>
+        <td class="text-right text-base-content/70">0.21%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">44</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Dolo-(Neurobion) Injectable Tri-Pack">Dolo-(Neurobion) Injectable Tri-Pack</td>
+        <td class="text-xs text-base-content/70">Procter&amp;Gamble (Merck)</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">12</td>
+        <td class="text-right text-success">+4</td>
+        <td class="text-right">9,143.13</td>
+        <td class="text-right font-semibold">12,072.77</td>
+        <td class="text-right font-semibold text-success">+2,929.64</td>
+        <td class="text-right text-success">
+          +32.0%
+        </td>
+        <td class="text-right">16.0%</td>
+        <td class="text-right text-base-content/70">0.21%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">45</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Ensure Advance Vainilla, lata 850g">Ensure Advance Vainilla, lata 850g</td>
+        <td class="text-xs text-base-content/70">Leches Abbott</td>
+        <td class="text-right">13</td>
+        <td class="text-right font-semibold">10</td>
+        <td class="text-right text-error">-3</td>
+        <td class="text-right">14,745.11</td>
+        <td class="text-right font-semibold">11,934.82</td>
+        <td class="text-right font-semibold text-error">-2,810.29</td>
+        <td class="text-right text-error">
+          -19.1%
+        </td>
+        <td class="text-right">32.2%</td>
+        <td class="text-right text-base-content/70">0.20%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">46</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Conflexil Plus Shot, 1 de 50 sticks bebibles">Conflexil Plus Shot, 1 de 50 sticks bebibles</td>
+        <td class="text-xs text-base-content/70">Gutis</td>
+        <td class="text-right">194</td>
+        <td class="text-right font-semibold">217</td>
+        <td class="text-right text-success">+23</td>
+        <td class="text-right">10,327.78</td>
+        <td class="text-right font-semibold">11,785.76</td>
+        <td class="text-right font-semibold text-success">+1,457.98</td>
+        <td class="text-right text-success">
+          +14.1%
+        </td>
+        <td class="text-right">27.4%</td>
+        <td class="text-right text-base-content/70">0.20%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">47</td>
+        <td class="font-medium max-w-[18rem] truncate" title="CoPlavix 75mg, 14 comprimidos">CoPlavix 75mg, 14 comprimidos</td>
+        <td class="text-xs text-base-content/70">Sanofi-Aventis</td>
+        <td class="text-right">6</td>
+        <td class="text-right font-semibold">12</td>
+        <td class="text-right text-success">+6</td>
+        <td class="text-right">5,857.88</td>
+        <td class="text-right font-semibold">11,746.51</td>
+        <td class="text-right font-semibold text-success">+5,888.63</td>
+        <td class="text-right text-success">
+          +100.5%
+        </td>
+        <td class="text-right">-28.2%</td>
+        <td class="text-right text-base-content/70">0.20%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">48</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Hominus, 30 capsulas">Hominus, 30 capsulas</td>
+        <td class="text-xs text-base-content/70">Eurofarma</td>
+        <td class="text-right">12</td>
+        <td class="text-right font-semibold">15</td>
+        <td class="text-right text-success">+3</td>
+        <td class="text-right">8,261.59</td>
+        <td class="text-right font-semibold">11,437.23</td>
+        <td class="text-right font-semibold text-success">+3,175.64</td>
+        <td class="text-right text-success">
+          +38.4%
+        </td>
+        <td class="text-right">7.9%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">49</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Trayenta Duo 2.5/1000mg, 60 tabletas">Trayenta Duo 2.5/1000mg, 60 tabletas</td>
+        <td class="text-xs text-base-content/70">Boehringer Ingelheim</td>
+        <td class="text-right">7</td>
+        <td class="text-right font-semibold">8</td>
+        <td class="text-right text-success">+1</td>
+        <td class="text-right">9,286.13</td>
+        <td class="text-right font-semibold">11,310.33</td>
+        <td class="text-right font-semibold text-success">+2,024.20</td>
+        <td class="text-right text-success">
+          +21.8%
+        </td>
+        <td class="text-right">7.8%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">50</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Urelog, 1 de 100 tabletas ">Urelog, 1 de 100 tabletas </td>
+        <td class="text-xs text-base-content/70">Ultimate de Honduras(UDEHSA)</td>
+        <td class="text-right">500</td>
+        <td class="text-right font-semibold">640</td>
+        <td class="text-right text-success">+140</td>
+        <td class="text-right">8,575.00</td>
+        <td class="text-right font-semibold">11,261.20</td>
+        <td class="text-right font-semibold text-success">+2,686.20</td>
+        <td class="text-right text-success">
+          +31.3%
+        </td>
+        <td class="text-right">25.7%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">51</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Exforge 10/320mg, 28 comprimidos">Exforge 10/320mg, 28 comprimidos</td>
+        <td class="text-xs text-base-content/70">Siegfried</td>
+        <td class="text-right">7</td>
+        <td class="text-right font-semibold">10</td>
+        <td class="text-right text-success">+3</td>
+        <td class="text-right">7,083.86</td>
+        <td class="text-right font-semibold">11,137.64</td>
+        <td class="text-right font-semibold text-success">+4,053.78</td>
+        <td class="text-right text-success">
+          +57.2%
+        </td>
+        <td class="text-right">20.5%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">52</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Pulmicort *Sobres* para Nebulizar, 1 de 4 sobres">Pulmicort *Sobres* para Nebulizar, 1 de 4 sobres</td>
+        <td class="text-xs text-base-content/70">Astra Zeneca (Alter)</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">18</td>
+        <td class="text-right text-success">+10</td>
+        <td class="text-right">4,152.83</td>
+        <td class="text-right font-semibold">11,049.42</td>
+        <td class="text-right font-semibold text-success">+6,896.59</td>
+        <td class="text-right text-success">
+          +166.1%
+        </td>
+        <td class="text-right">19.1%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">53</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Insulina Toujeo, cartucho 1.5ml®">Insulina Toujeo, cartucho 1.5ml®</td>
+        <td class="text-xs text-base-content/70">Sanofi-Aventis</td>
+        <td class="text-right">10</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">11,592.60</td>
+        <td class="text-right font-semibold">10,953.98</td>
+        <td class="text-right font-semibold text-error">-638.62</td>
+        <td class="text-right text-error">
+          -5.5%
+        </td>
+        <td class="text-right">-5.4%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">54</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Benicar Amlo 40/5mg, 14 tabletas">Benicar Amlo 40/5mg, 14 tabletas</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">18</td>
+        <td class="text-right font-semibold">17</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">11,107.79</td>
+        <td class="text-right font-semibold">10,943.12</td>
+        <td class="text-right font-semibold text-error">-164.67</td>
+        <td class="text-right text-error">
+          -1.5%
+        </td>
+        <td class="text-right">10.3%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">55</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Azitromicina ZITROX 500mg ADIUVO, 1 de 30">Azitromicina ZITROX 500mg ADIUVO, 1 de 30</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">129</td>
+        <td class="text-right font-semibold">118</td>
+        <td class="text-right text-error">-11</td>
+        <td class="text-right">11,811.81</td>
+        <td class="text-right font-semibold">10,936.70</td>
+        <td class="text-right font-semibold text-error">-875.11</td>
+        <td class="text-right text-error">
+          -7.4%
+        </td>
+        <td class="text-right">44.9%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">56</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Dexketoprofeno 25mg Adiuvo, 1 de 10">Dexketoprofeno 25mg Adiuvo, 1 de 10</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">520</td>
+        <td class="text-right font-semibold">320</td>
+        <td class="text-right text-error">-200</td>
+        <td class="text-right">17,409.63</td>
+        <td class="text-right font-semibold">10,909.97</td>
+        <td class="text-right font-semibold text-error">-6,499.66</td>
+        <td class="text-right text-error">
+          -37.3%
+        </td>
+        <td class="text-right">45.9%</td>
+        <td class="text-right text-base-content/70">0.19%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">57</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Fanter 10mg, 30 comprimidos">Fanter 10mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Asofarma Etico</td>
+        <td class="text-right">6</td>
+        <td class="text-right font-semibold">10</td>
+        <td class="text-right text-success">+4</td>
+        <td class="text-right">6,357.71</td>
+        <td class="text-right font-semibold">10,838.19</td>
+        <td class="text-right font-semibold text-success">+4,480.48</td>
+        <td class="text-right text-success">
+          +70.5%
+        </td>
+        <td class="text-right">17.9%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">58</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Nitazoxanida 500mg Adiuvo, 6 comprimidos">Nitazoxanida 500mg Adiuvo, 6 comprimidos</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">43</td>
+        <td class="text-right font-semibold">51</td>
+        <td class="text-right text-success">+8</td>
+        <td class="text-right">9,014.40</td>
+        <td class="text-right font-semibold">10,762.12</td>
+        <td class="text-right font-semibold text-success">+1,747.72</td>
+        <td class="text-right text-success">
+          +19.4%
+        </td>
+        <td class="text-right">43.8%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">59</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Avamys Spray Nasal, 120 dosis">Avamys Spray Nasal, 120 dosis</td>
+        <td class="text-xs text-base-content/70">Glaxo(gsk)</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">11</td>
+        <td class="text-right text-success">+8</td>
+        <td class="text-right">2,693.31</td>
+        <td class="text-right font-semibold">10,759.11</td>
+        <td class="text-right font-semibold text-success">+8,065.80</td>
+        <td class="text-right text-success">
+          +299.5%
+        </td>
+        <td class="text-right">13.6%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">60</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Irbesartan 300mg Adiuvo, 28 comprimidos">Irbesartan 300mg Adiuvo, 28 comprimidos</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">55</td>
+        <td class="text-right font-semibold">42</td>
+        <td class="text-right text-error">-13</td>
+        <td class="text-right">14,340.44</td>
+        <td class="text-right font-semibold">10,695.95</td>
+        <td class="text-right font-semibold text-error">-3,644.49</td>
+        <td class="text-right text-error">
+          -25.4%
+        </td>
+        <td class="text-right">35.7%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">61</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Renovart Platinum, 30 sticks">Renovart Platinum, 30 sticks</td>
+        <td class="text-xs text-base-content/70">Gutis</td>
+        <td class="text-right">12</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-error">-5</td>
+        <td class="text-right">18,909.28</td>
+        <td class="text-right font-semibold">10,599.29</td>
+        <td class="text-right font-semibold text-error">-8,309.99</td>
+        <td class="text-right text-error">
+          -43.9%
+        </td>
+        <td class="text-right">8.3%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">62</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Atorvastatina 40mg Adiuvo, 30 tabletas">Atorvastatina 40mg Adiuvo, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">23</td>
+        <td class="text-right font-semibold">21</td>
+        <td class="text-right text-error">-2</td>
+        <td class="text-right">11,288.04</td>
+        <td class="text-right font-semibold">10,514.34</td>
+        <td class="text-right font-semibold text-error">-773.70</td>
+        <td class="text-right text-error">
+          -6.9%
+        </td>
+        <td class="text-right">36.0%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">63</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Keppra 500mg, 30 tabletas">Keppra 500mg, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Glaxo(gsk)</td>
+        <td class="text-right">7</td>
+        <td class="text-right font-semibold">14</td>
+        <td class="text-right text-success">+7</td>
+        <td class="text-right">5,047.82</td>
+        <td class="text-right font-semibold">10,487.75</td>
+        <td class="text-right font-semibold text-success">+5,439.93</td>
+        <td class="text-right text-success">
+          +107.8%
+        </td>
+        <td class="text-right">-10.3%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">64</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Eliquis 2.5mg, 1 de 60 tabletas">Eliquis 2.5mg, 1 de 60 tabletas</td>
+        <td class="text-xs text-base-content/70">Pfizer</td>
+        <td class="text-right">510</td>
+        <td class="text-right font-semibold">310</td>
+        <td class="text-right text-error">-200</td>
+        <td class="text-right">18,710.10</td>
+        <td class="text-right font-semibold">10,356.70</td>
+        <td class="text-right font-semibold text-error">-8,353.40</td>
+        <td class="text-right text-error">
+          -44.6%
+        </td>
+        <td class="text-right">11.6%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">65</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Dobesilato Calcico 500mg Adiuvo, 1 de 100">Dobesilato Calcico 500mg Adiuvo, 1 de 100</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">1,094</td>
+        <td class="text-right font-semibold">1,168</td>
+        <td class="text-right text-success">+74</td>
+        <td class="text-right">10,231.68</td>
+        <td class="text-right font-semibold">10,311.52</td>
+        <td class="text-right font-semibold text-success">+79.84</td>
+        <td class="text-right text-success">
+          +0.8%
+        </td>
+        <td class="text-right">35.5%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">66</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Neurobion 25K Injectable Tri-Pack">Neurobion 25K Injectable Tri-Pack</td>
+        <td class="text-xs text-base-content/70">Procter&amp;Gamble (Merck)</td>
+        <td class="text-right">7</td>
+        <td class="text-right font-semibold">11</td>
+        <td class="text-right text-success">+4</td>
+        <td class="text-right">7,457.40</td>
+        <td class="text-right font-semibold">10,296.10</td>
+        <td class="text-right font-semibold text-success">+2,838.70</td>
+        <td class="text-right text-success">
+          +38.1%
+        </td>
+        <td class="text-right">5.5%</td>
+        <td class="text-right text-base-content/70">0.18%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">67</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Nutriben Arroz Hidrolizado, 400g">Nutriben Arroz Hidrolizado, 400g</td>
+        <td class="text-xs text-base-content/70">Leches Nutriben</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">11</td>
+        <td class="text-right text-success">+6</td>
+        <td class="text-right">4,506.90</td>
+        <td class="text-right font-semibold">10,269.58</td>
+        <td class="text-right font-semibold text-success">+5,762.68</td>
+        <td class="text-right text-success">
+          +127.9%
+        </td>
+        <td class="text-right">13.5%</td>
+        <td class="text-right text-base-content/70">0.17%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">68</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Tamsulon Duo, 30 comprimidos">Tamsulon Duo, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Asofarma Etico</td>
+        <td class="text-right">13</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-error">-6</td>
+        <td class="text-right">18,272.30</td>
+        <td class="text-right font-semibold">9,830.42</td>
+        <td class="text-right font-semibold text-error">-8,441.88</td>
+        <td class="text-right text-error">
+          -46.2%
+        </td>
+        <td class="text-right">9.6%</td>
+        <td class="text-right text-base-content/70">0.17%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">69</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Diamicron MR 60mg, 60 tabletas">Diamicron MR 60mg, 60 tabletas</td>
+        <td class="text-xs text-base-content/70">Servier</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+6</td>
+        <td class="text-right">3,369.49</td>
+        <td class="text-right font-semibold">9,744.54</td>
+        <td class="text-right font-semibold text-success">+6,375.05</td>
+        <td class="text-right text-success">
+          +189.2%
+        </td>
+        <td class="text-right">11.2%</td>
+        <td class="text-right text-base-content/70">0.17%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">70</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Carbimen 20mg, 28 comprimidos">Carbimen 20mg, 28 comprimidos</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">6</td>
+        <td class="text-right font-semibold">6</td>
+        <td class="text-right text-success">+0</td>
+        <td class="text-right">9,005.02</td>
+        <td class="text-right font-semibold">9,737.37</td>
+        <td class="text-right font-semibold text-success">+732.35</td>
+        <td class="text-right text-success">
+          +8.1%
+        </td>
+        <td class="text-right">9.8%</td>
+        <td class="text-right text-base-content/70">0.17%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">71</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Wegovy 0.25mg Inyectable, Pluma Recargada®">Wegovy 0.25mg Inyectable, Pluma Recargada®</td>
+        <td class="text-xs text-base-content/70">Novo Nordisk</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">3</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">3,684.81</td>
+        <td class="text-right font-semibold">9,646.28</td>
+        <td class="text-right font-semibold text-success">+5,961.47</td>
+        <td class="text-right text-success">
+          +161.8%
+        </td>
+        <td class="text-right">-8.8%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">72</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Galvus Met 50/1000mg, 56 tabletas">Galvus Met 50/1000mg, 56 tabletas</td>
+        <td class="text-xs text-base-content/70">Siegfried</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">6,453.90</td>
+        <td class="text-right font-semibold">9,604.81</td>
+        <td class="text-right font-semibold text-success">+3,150.91</td>
+        <td class="text-right text-success">
+          +48.8%
+        </td>
+        <td class="text-right">13.0%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">73</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Soliqua 30-60, 1 lapicero®">Soliqua 30-60, 1 lapicero®</td>
+        <td class="text-xs text-base-content/70">Sanofi-Aventis</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">5</td>
+        <td class="text-right text-success">+0</td>
+        <td class="text-right">9,521.35</td>
+        <td class="text-right font-semibold">9,521.35</td>
+        <td class="text-right font-semibold text-success">+0.00</td>
+        <td class="text-right text-success">
+          +0.0%
+        </td>
+        <td class="text-right">19.7%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">74</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Colageno 10g Adiuvo, 1 de 30 sobres">Colageno 10g Adiuvo, 1 de 30 sobres</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">122</td>
+        <td class="text-right font-semibold">444</td>
+        <td class="text-right text-success">+322</td>
+        <td class="text-right">2,750.94</td>
+        <td class="text-right font-semibold">9,456.84</td>
+        <td class="text-right font-semibold text-success">+6,705.90</td>
+        <td class="text-right text-success">
+          +243.8%
+        </td>
+        <td class="text-right">25.4%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">75</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Ketosteril, 1 de 100 tabletas">Ketosteril, 1 de 100 tabletas</td>
+        <td class="text-xs text-base-content/70">Americana (Fresenius Kabi)</td>
+        <td class="text-right">1,304</td>
+        <td class="text-right font-semibold">400</td>
+        <td class="text-right text-error">-904</td>
+        <td class="text-right">31,825.48</td>
+        <td class="text-right font-semibold">9,415.00</td>
+        <td class="text-right font-semibold text-error">-22,410.48</td>
+        <td class="text-right text-error">
+          -70.4%
+        </td>
+        <td class="text-right">-12.1%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">76</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Enantyum 25mg, 1 de 200 comprimidos">Enantyum 25mg, 1 de 200 comprimidos</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">111</td>
+        <td class="text-right font-semibold">193</td>
+        <td class="text-right text-success">+82</td>
+        <td class="text-right">5,624.88</td>
+        <td class="text-right font-semibold">9,358.14</td>
+        <td class="text-right font-semibold text-success">+3,733.26</td>
+        <td class="text-right text-success">
+          +66.4%
+        </td>
+        <td class="text-right">26.2%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">77</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Melex 1mg, 30comprimidos">Melex 1mg, 30comprimidos</td>
+        <td class="text-xs text-base-content/70">Bial</td>
+        <td class="text-right">27</td>
+        <td class="text-right font-semibold">22</td>
+        <td class="text-right text-error">-5</td>
+        <td class="text-right">10,822.40</td>
+        <td class="text-right font-semibold">9,209.67</td>
+        <td class="text-right font-semibold text-error">-1,612.73</td>
+        <td class="text-right text-error">
+          -14.9%
+        </td>
+        <td class="text-right">4.7%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">78</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Krytan Tek Ofteno, frasco 5ml">Krytan Tek Ofteno, frasco 5ml</td>
+        <td class="text-xs text-base-content/70">Sophia</td>
+        <td class="text-right">7</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">7,160.31</td>
+        <td class="text-right font-semibold">9,192.84</td>
+        <td class="text-right font-semibold text-success">+2,032.53</td>
+        <td class="text-right text-success">
+          +28.4%
+        </td>
+        <td class="text-right">-0.9%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">79</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Nan Comfort, lata 800g">Nan Comfort, lata 800g</td>
+        <td class="text-xs text-base-content/70">Leches Nestle</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+4</td>
+        <td class="text-right">4,834.80</td>
+        <td class="text-right font-semibold">9,143.49</td>
+        <td class="text-right font-semibold text-success">+4,308.69</td>
+        <td class="text-right text-success">
+          +89.1%
+        </td>
+        <td class="text-right">19.1%</td>
+        <td class="text-right text-base-content/70">0.16%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">80</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Dapagliflozina 10mg+Metformina 1000mg  XR Adiuvo, 30 tabletas">Dapagliflozina 10mg+Metformina 1000mg  XR Adiuvo, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+4</td>
+        <td class="text-right">5,322.75</td>
+        <td class="text-right font-semibold">9,074.85</td>
+        <td class="text-right font-semibold text-success">+3,752.10</td>
+        <td class="text-right text-success">
+          +70.5%
+        </td>
+        <td class="text-right">35.0%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">81</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Akothac, 1 de 100 tabletas">Akothac, 1 de 100 tabletas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">480</td>
+        <td class="text-right font-semibold">860</td>
+        <td class="text-right text-success">+380</td>
+        <td class="text-right">5,000.50</td>
+        <td class="text-right font-semibold">9,031.00</td>
+        <td class="text-right font-semibold text-success">+4,030.50</td>
+        <td class="text-right text-success">
+          +80.6%
+        </td>
+        <td class="text-right">35.1%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">82</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Rivaroxaban 20mg Adiuvo, 28 tabletas">Rivaroxaban 20mg Adiuvo, 28 tabletas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+8</td>
+        <td class="text-right">1,076.40</td>
+        <td class="text-right font-semibold">8,970.00</td>
+        <td class="text-right font-semibold text-success">+7,893.60</td>
+        <td class="text-right text-success">
+          +733.3%
+        </td>
+        <td class="text-right">33.2%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">83</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Enantyum Plus, 1 de 100 comprimidos">Enantyum Plus, 1 de 100 comprimidos</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">205</td>
+        <td class="text-right font-semibold">185</td>
+        <td class="text-right text-error">-20</td>
+        <td class="text-right">10,782.35</td>
+        <td class="text-right font-semibold">8,953.43</td>
+        <td class="text-right font-semibold text-error">-1,828.92</td>
+        <td class="text-right text-error">
+          -17.0%
+        </td>
+        <td class="text-right">12.1%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">84</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Traxil 0.5mg, 30 tabletas">Traxil 0.5mg, 30 tabletas</td>
+        <td class="text-xs text-base-content/70">Karnel</td>
+        <td class="text-right">20</td>
+        <td class="text-right font-semibold">20</td>
+        <td class="text-right text-success">+0</td>
+        <td class="text-right">8,267.12</td>
+        <td class="text-right font-semibold">8,935.95</td>
+        <td class="text-right font-semibold text-success">+668.83</td>
+        <td class="text-right text-success">
+          +8.1%
+        </td>
+        <td class="text-right">27.5%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">85</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Sertralina 50mg Adiuvo, 1 de 3 blisters">Sertralina 50mg Adiuvo, 1 de 3 blisters</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">74</td>
+        <td class="text-right font-semibold">72</td>
+        <td class="text-right text-error">-2</td>
+        <td class="text-right">8,508.22</td>
+        <td class="text-right font-semibold">8,916.66</td>
+        <td class="text-right font-semibold text-success">+408.44</td>
+        <td class="text-right text-success">
+          +4.8%
+        </td>
+        <td class="text-right">38.2%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">86</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Ertapenem 1g IV/IM, 1 Vial">Ertapenem 1g IV/IM, 1 Vial</td>
+        <td class="text-xs text-base-content/70">Sandoz</td>
+        <td class="text-right">11</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-error">-4</td>
+        <td class="text-right">13,071.63</td>
+        <td class="text-right font-semibold">8,900.57</td>
+        <td class="text-right font-semibold text-error">-4,171.06</td>
+        <td class="text-right text-error">
+          -31.9%
+        </td>
+        <td class="text-right">17.0%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">87</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Insulina Lantus SoloStar, cartucho 3ml®">Insulina Lantus SoloStar, cartucho 3ml®</td>
+        <td class="text-xs text-base-content/70">Sanofi-Aventis</td>
+        <td class="text-right">11</td>
+        <td class="text-right font-semibold">11</td>
+        <td class="text-right text-success">+0</td>
+        <td class="text-right">9,188.52</td>
+        <td class="text-right font-semibold">8,831.57</td>
+        <td class="text-right font-semibold text-error">-356.95</td>
+        <td class="text-right text-error">
+          -3.9%
+        </td>
+        <td class="text-right">-1.7%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">88</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Pregabalina 75mg Adiuvo, 1 de 30 capsulas">Pregabalina 75mg Adiuvo, 1 de 30 capsulas</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">571</td>
+        <td class="text-right font-semibold">385</td>
+        <td class="text-right text-error">-186</td>
+        <td class="text-right">12,995.15</td>
+        <td class="text-right font-semibold">8,802.05</td>
+        <td class="text-right font-semibold text-error">-4,193.10</td>
+        <td class="text-right text-error">
+          -32.3%
+        </td>
+        <td class="text-right">37.0%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">89</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Nebilet 5mg, 28 comprimidos">Nebilet 5mg, 28 comprimidos</td>
+        <td class="text-xs text-base-content/70">Menarini</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+1</td>
+        <td class="text-right">7,735.93</td>
+        <td class="text-right font-semibold">8,606.49</td>
+        <td class="text-right font-semibold text-success">+870.56</td>
+        <td class="text-right text-success">
+          +11.3%
+        </td>
+        <td class="text-right">8.1%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">90</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Similac Isomil IQ Plus Immunify 1, lata 850g">Similac Isomil IQ Plus Immunify 1, lata 850g</td>
+        <td class="text-xs text-base-content/70">Leches Abbott</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">7</td>
+        <td class="text-right text-success">+6</td>
+        <td class="text-right">1,226.26</td>
+        <td class="text-right font-semibold">8,583.82</td>
+        <td class="text-right font-semibold text-success">+7,357.56</td>
+        <td class="text-right text-success">
+          +600.0%
+        </td>
+        <td class="text-right">28.2%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">91</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Empiria DUO 12.5/850mg, 60 tabletas recubiertas">Empiria DUO 12.5/850mg, 60 tabletas recubiertas</td>
+        <td class="text-xs text-base-content/70">Lafage</td>
+        <td class="text-right">6</td>
+        <td class="text-right font-semibold">8</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">6,318.43</td>
+        <td class="text-right font-semibold">8,549.02</td>
+        <td class="text-right font-semibold text-success">+2,230.59</td>
+        <td class="text-right text-success">
+          +35.3%
+        </td>
+        <td class="text-right">26.8%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">92</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Atacand 32mg, 14 tabletas">Atacand 32mg, 14 tabletas</td>
+        <td class="text-xs text-base-content/70">Cheplafarm</td>
+        <td class="text-right">12</td>
+        <td class="text-right font-semibold">12</td>
+        <td class="text-right text-success">+0</td>
+        <td class="text-right">8,323.69</td>
+        <td class="text-right font-semibold">8,546.90</td>
+        <td class="text-right font-semibold text-success">+223.21</td>
+        <td class="text-right text-success">
+          +2.7%
+        </td>
+        <td class="text-right">-9.4%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">93</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Eritropoyetina 10,000UI Iclos, ampollas®">Eritropoyetina 10,000UI Iclos, ampollas®</td>
+        <td class="text-xs text-base-content/70">Iclos Biotecnologia</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">9</td>
+        <td class="text-right text-success">+6</td>
+        <td class="text-right">2,968.36</td>
+        <td class="text-right font-semibold">8,543.02</td>
+        <td class="text-right font-semibold text-success">+5,574.66</td>
+        <td class="text-right text-success">
+          +187.8%
+        </td>
+        <td class="text-right">18.8%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">94</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Colmibe 20/10mg, 30 comprimidos">Colmibe 20/10mg, 30 comprimidos</td>
+        <td class="text-xs text-base-content/70">Asofarma Etico</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">5</td>
+        <td class="text-right text-error">-3</td>
+        <td class="text-right">13,879.43</td>
+        <td class="text-right font-semibold">8,523.53</td>
+        <td class="text-right font-semibold text-error">-5,355.90</td>
+        <td class="text-right text-error">
+          -38.6%
+        </td>
+        <td class="text-right">14.6%</td>
+        <td class="text-right text-base-content/70">0.15%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">95</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Exforge HCT 5/160/12.5mg, 28 comprimidos">Exforge HCT 5/160/12.5mg, 28 comprimidos</td>
+        <td class="text-xs text-base-content/70">Siegfried</td>
+        <td class="text-right">4</td>
+        <td class="text-right font-semibold">8</td>
+        <td class="text-right text-success">+4</td>
+        <td class="text-right">3,922.00</td>
+        <td class="text-right font-semibold">8,504.36</td>
+        <td class="text-right font-semibold text-success">+4,582.36</td>
+        <td class="text-right text-success">
+          +116.8%
+        </td>
+        <td class="text-right">9.7%</td>
+        <td class="text-right text-base-content/70">0.14%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">96</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Pediasure Vainilla F26, lata 850g">Pediasure Vainilla F26, lata 850g</td>
+        <td class="text-xs text-base-content/70">Leches Abbott</td>
+        <td class="text-right">6</td>
+        <td class="text-right font-semibold">8</td>
+        <td class="text-right text-success">+2</td>
+        <td class="text-right">6,822.23</td>
+        <td class="text-right font-semibold">8,451.13</td>
+        <td class="text-right font-semibold text-success">+1,628.90</td>
+        <td class="text-right text-success">
+          +23.9%
+        </td>
+        <td class="text-right">20.0%</td>
+        <td class="text-right text-base-content/70">0.14%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">97</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Maximum D3 CB, 2 capsulas blandas">Maximum D3 CB, 2 capsulas blandas</td>
+        <td class="text-xs text-base-content/70">Lafage</td>
+        <td class="text-right">9</td>
+        <td class="text-right font-semibold">8</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">9,517.59</td>
+        <td class="text-right font-semibold">8,407.83</td>
+        <td class="text-right font-semibold text-error">-1,109.76</td>
+        <td class="text-right text-error">
+          -11.7%
+        </td>
+        <td class="text-right">3.8%</td>
+        <td class="text-right text-base-content/70">0.14%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">98</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Nutriben Hidrolizada 1, 400g">Nutriben Hidrolizada 1, 400g</td>
+        <td class="text-xs text-base-content/70">Leches Nutriben</td>
+        <td class="text-right">4</td>
+        <td class="text-right font-semibold">11</td>
+        <td class="text-right text-success">+7</td>
+        <td class="text-right">3,045.69</td>
+        <td class="text-right font-semibold">8,400.75</td>
+        <td class="text-right font-semibold text-success">+5,355.06</td>
+        <td class="text-right text-success">
+          +175.8%
+        </td>
+        <td class="text-right">-5.6%</td>
+        <td class="text-right text-base-content/70">0.14%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">99</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Pristiq 100mg, 28 tabletas">Pristiq 100mg, 28 tabletas</td>
+        <td class="text-xs text-base-content/70">Pfizer</td>
+        <td class="text-right">4</td>
+        <td class="text-right font-semibold">3</td>
+        <td class="text-right text-error">-1</td>
+        <td class="text-right">11,689.69</td>
+        <td class="text-right font-semibold">8,353.59</td>
+        <td class="text-right font-semibold text-error">-3,336.10</td>
+        <td class="text-right text-error">
+          -28.5%
+        </td>
+        <td class="text-right">17.5%</td>
+        <td class="text-right text-base-content/70">0.14%</td>
+      </tr>
+      
+      <tr>
+        <td class="text-base-content/50">100</td>
+        <td class="font-medium max-w-[18rem] truncate" title="Ambroxol+Dextrometorfano Adiuvo, frasco 120ml">Ambroxol+Dextrometorfano Adiuvo, frasco 120ml</td>
+        <td class="text-xs text-base-content/70">Adiuvo</td>
+        <td class="text-right">19</td>
+        <td class="text-right font-semibold">36</td>
+        <td class="text-right text-success">+17</td>
+        <td class="text-right">4,414.14</td>
+        <td class="text-right font-semibold">8,331.04</td>
+        <td class="text-right font-semibold text-success">+3,916.90</td>
+        <td class="text-right text-success">
+          +88.7%
+        </td>
+        <td class="text-right">51.1%</td>
+        <td class="text-right text-base-content/70">0.14%</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+  </main>
+
+  <footer class="app-foot">
+    <div class="app-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
+      <span><b>FA Procesos</b> · lectura · sin VPN, sin VM</span>
+      <span class="app-foot-mono">FA11 · /reunion/productos</span>
+    </div>
+  </footer>
+</body>
+</html>

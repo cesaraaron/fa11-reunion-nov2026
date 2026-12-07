@@ -1,0 +1,1901 @@
+<!doctype html>
+
+<html lang="es" data-theme="fapro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adiuvo · Reunión · FA Procesos</title>
+  <meta name="color-scheme" content="light dark" id="meta-color-scheme">
+  <script>
+    // Aplica la elección guardada antes del primer pintado (sin destello).
+    // Sin elección se sigue la preferencia del sistema.
+    (function () {
+      try {
+        var t = localStorage.getItem("fapro-theme");
+        var oscuro = t ? t === "fapro-dark"
+                       : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute(
+          "data-theme", oscuro ? "fapro-dark" : "fapro");
+        document.getElementById("meta-color-scheme").content =
+          oscuro ? "dark" : "light";
+      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./static/app.css?v=1796608958">
+  <script src="./static/htmx.min.js?v=1796608958" defer></script>
+  <script src="./static/alpine.min.js?v=1796608958" defer></script>
+  <script src="./static/nav.js?v=1796608958" defer></script>
+  
+  <script src="./static/buscar_select.js?v=1796608958" defer></script>
+  <script src="./static/ordenar.js?v=1796608958" defer></script>
+  <script src="./static/autocompletar.js?v=1796608958" defer></script>
+</head>
+<body>
+  <header class="appbar sticky top-0 z-30">
+    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+      <a href="/" class="brand no-underline">
+        <span class="brand-mark">FA</span>
+        <span>Procesos</span>
+        <span class="brand-sub">· lectura</span>
+      </a>
+
+      
+<nav class="flex flex-1 flex-wrap items-center gap-1 text-sm" aria-label="Principal">
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Principal
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Canjes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/canjes" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/cortes-caja" class="nav-fila nav-enlace">Cortes de caja
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/contabilidad" class="nav-fila nav-enlace">Contabilidad
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/transacciones" class="nav-fila nav-enlace">Transacciones contables
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/caja" class="nav-fila nav-enlace">Caja
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/bancos" class="nav-fila nav-enlace">Bancos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxc" class="nav-fila nav-enlace">CxC
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxp" class="nav-fila nav-enlace">CxP
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/anticipos" class="nav-fila nav-enlace">Anticipos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/balance-iva" class="nav-fila nav-enlace">Balance IVA
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cambios-cuenta" class="nav-fila nav-enlace">Cambios de cuenta
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/gastos" class="nav-fila nav-enlace">Registro de gastos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/consulta-dia" class="nav-fila nav-enlace">Consulta día
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cierres" class="nav-fila nav-enlace">Cierre contable
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Ventas
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/ventas" class="nav-fila nav-enlace">Consultar
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f3" class="nav-fila nav-enlace">Nueva venta
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f2" class="nav-fila nav-enlace">Pepeneo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/faltantes" class="nav-fila nav-enlace">Faltantes
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <a href="/inventario" class="nav-fila nav-enlace">Inventario
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=actual" class="nav-fila nav-enlace">Actual (por lote)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=consolidado" class="nav-fila nav-enlace">Consolidado (por producto)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/movimiento" class="nav-fila nav-enlace">Movimiento de producto
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/sucursales" class="nav-fila nav-enlace">Existencias en sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/traslado" class="nav-fila nav-enlace">Traslado entre sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/extraordinarias" class="nav-fila nav-enlace">Entradas y salidas extraordinarias
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Diccionarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Usuarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/usuarios" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Reportes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/cierre-ventas" class="nav-fila nav-enlace">Cierre de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/detalle-ventas" class="nav-fila nav-enlace">Detalle de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/exportar-ventas" class="nav-fila nav-enlace">Exportar ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Compras
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/cierre" class="nav-fila nav-enlace">Cierre de compras
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/detalle" class="nav-fila nav-enlace">Detalle de compras
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Nota
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/clientes" class="nav-fila nav-enlace">Clientes
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/geocercas" class="nav-fila nav-enlace">Geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/productos" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Programa de lealtad
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/lealtad" class="nav-fila nav-enlace">Ahorropuntos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/redencion" class="nav-fila nav-enlace">Puntos redimidos
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/planes-medicos" class="nav-fila nav-enlace">Planes médicos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/promerica" class="nav-fila nav-enlace">Corte pago tarjeta Promerica
+  </a></li>
+</ul></div>
+<div class="nav-item nav-fin" data-nivel="0">
+  <button type="button"
+          class="nav-grupo nav-activo"
+          aria-haspopup="true" aria-expanded="false" aria-current="true">Reunión
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="./ventas.html" class="nav-fila nav-enlace">Ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./clientes-sin-retorno.html" class="nav-fila nav-enlace">Clientes sin retorno
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./domicilio.html" class="nav-fila nav-enlace">Domicilio y geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./margen.html" class="nav-fila nav-enlace">Margen (DG vs CC)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./gastos.html" class="nav-fila nav-enlace">Gastos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./inventario.html" class="nav-fila nav-enlace">Inventario
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./adiuvo.html" class="nav-fila nav-enlace nav-activo" aria-current="page">Adiuvo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./productos.html" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Sustitución Nota
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./monitoreo.html" class="nav-fila nav-enlace">Monitoreo
+  </a></li>
+</ul></div>
+</nav>
+
+      
+      
+      <form action="/sucursal" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="sucursal-header">Sucursal:</label>
+        <select id="sucursal-header" name="suc" class="select select-sm appbar-select max-w-xs" data-buscable
+                onchange="this.form.submit()"
+                hx-get="/sucursal/opciones" hx-trigger="focus once" hx-swap="innerHTML">
+          <option value="FA11" selected>FA11</option>
+        </select>
+        <input type="hidden" name="volver" value="/reunion/adiuvo?mes=2026-11">
+        
+      </form>
+
+      <form action="/operador" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="operador-header">Usuario:</label>
+        <span id="operador-select"
+              hx-get="/operador/opciones" hx-trigger="load" hx-swap="innerHTML">
+          <select id="operador-header" name="operador" class="select select-sm appbar-select max-w-40" data-buscable
+                  onchange="this.form.submit()">
+            <option value="" selected>—</option>
+          </select>
+        </span>
+        <input type="hidden" name="volver" value="/reunion/adiuvo?mes=2026-11">
+        <span id="operador-aviso"></span>
+      </form>
+
+      <button type="button"
+              class="btn btn-ghost btn-sm btn-square appbar-icon"
+              title="Cambiar tema" aria-label="Cambiar tema"
+              x-data="{ oscuro: document.documentElement.dataset.theme === 'fapro-dark' }"
+              x-on:click="oscuro = !oscuro; const t = oscuro ? 'fapro-dark' : 'fapro'; document.documentElement.dataset.theme = t; document.getElementById('meta-color-scheme').content = oscuro ? 'dark' : 'light'; localStorage.setItem('fapro-theme', t)">
+        <svg x-show="!oscuro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+        <svg x-show="oscuro" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+    
+    
+  </header>
+
+  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+    
+<div class="page-head">
+  <div>
+    <h2>Laboratorio Adiuvo — Participación y Variación (FA11)</h2>
+  </div>
+</div>
+
+<form class="filtros-grid mb-4" method="get" action="/reunion/adiuvo">
+  <label>Mes
+    <input type="month" name="mes" value="2026-11">
+  </label>
+  <label>Tipo de usuario
+    <select name="tipo_usuario">
+      <option value="">Todos</option>
+      
+      <option value="sucursal" >Sucursal</option>
+      
+      <option value="geocerca" >Geocerca</option>
+      
+      <option value="call_center" >Call Center</option>
+      
+      <option value="app" >APP</option>
+      
+    </select>
+  </label>
+  <div class="flex items-end gap-2">
+    <button type="submit" class="btn-primary">Consultar</button>
+    <a class="btn btn-sm btn-outline" href="./adiuvo.html">Nov 2026</a>
+    <a class="btn btn-sm btn-outline" href="./adiuvo.html">Oct 2026</a>
+    <a class="btn btn-sm btn-outline" href="./adiuvo.html">Ago 2026</a>
+  </div>
+</form>
+
+
+
+
+
+<div class="grid grid-cols-2 gap-3 sm:grid-cols-4 mb-4">
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Venta Neta Adiuvo (2026-11)</div>
+    <div class="text-xl font-bold">727,422.13</div>
+    <div class="text-xs text-error">
+      -42,988.53 (-5.6%) vs 2026-10
+    </div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Share Adiuvo s/ Tienda</div>
+    <div class="text-xl font-bold text-info">12.38%</div>
+    <div class="text-xs text-error">
+      -0.10 pp (ant: 12.48%)
+    </div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Margen Adiuvo</div>
+    <div class="text-xl font-bold text-success">38.55%</div>
+    <div class="text-xs text-success">
+      +0.20 pp (ant: 38.34%)
+    </div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Productos vendidos</div>
+    <div class="text-xl font-bold">238</div>
+    <div class="text-xs text-base-content/60">78 usuarios con venta</div>
+  </div>
+</div>
+
+
+
+<div class="panel p-3 overflow-x-auto mb-4">
+  <h3 class="text-sm font-semibold mb-2">1. Participación por Usuario — Monto y % Share (2026-10 → 2026-11)</h3>
+  <table class="table table-xs whitespace-nowrap">
+    <thead>
+      <tr>
+        <th>Usuario</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th class="text-right">Adiuvo 2026-10</th>
+        <th class="text-right">Adiuvo 2026-11</th>
+        <th class="text-right">Δ Monto</th>
+        <th class="text-right">% Share 2026-10</th>
+        <th class="text-right">% Share 2026-11</th>
+        <th class="text-right">Δ Share</th>
+        <th class="text-right">Peso s/ Adiuvo</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="font-mono text-xs">VCASTILLO</td>
+        <td class="font-medium">Victor Agustin Castillo Isaula</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">108,496.16</td>
+        <td class="text-right font-semibold">104,019.87</td>
+        <td class="text-right font-semibold text-error">-4,476.29</td>
+        <td class="text-right">16.83%</td>
+        <td class="text-right font-semibold text-info">15.40%</td>
+        <td class="text-right font-semibold text-error">-1.43 pp</td>
+        <td class="text-right text-base-content/70">14.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">DMELENDEZ</td>
+        <td class="font-medium">Erik Daniel Melendez Lopez</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">46,708.22</td>
+        <td class="text-right font-semibold">100,634.77</td>
+        <td class="text-right font-semibold text-success">+53,926.55</td>
+        <td class="text-right">15.12%</td>
+        <td class="text-right font-semibold text-info">16.52%</td>
+        <td class="text-right font-semibold text-success">+1.40 pp</td>
+        <td class="text-right text-base-content/70">13.8%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">OCUELLAR</td>
+        <td class="font-medium">Ondina Cuellar Guillen</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">86,708.02</td>
+        <td class="text-right font-semibold">96,522.51</td>
+        <td class="text-right font-semibold text-success">+9,814.49</td>
+        <td class="text-right">13.85%</td>
+        <td class="text-right font-semibold text-info">15.01%</td>
+        <td class="text-right font-semibold text-success">+1.16 pp</td>
+        <td class="text-right text-base-content/70">13.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">LORTEGA</td>
+        <td class="font-medium">LAURA LORENA VELASQUEZ ORTEGA</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">116,552.64</td>
+        <td class="text-right font-semibold">92,292.34</td>
+        <td class="text-right font-semibold text-error">-24,260.30</td>
+        <td class="text-right">17.26%</td>
+        <td class="text-right font-semibold text-info">14.22%</td>
+        <td class="text-right font-semibold text-error">-3.04 pp</td>
+        <td class="text-right text-base-content/70">12.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">BESTRADA</td>
+        <td class="font-medium">Blanca Azucena Estrada</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">75,567.08</td>
+        <td class="text-right font-semibold">76,573.61</td>
+        <td class="text-right font-semibold text-success">+1,006.53</td>
+        <td class="text-right">13.73%</td>
+        <td class="text-right font-semibold text-info">12.70%</td>
+        <td class="text-right font-semibold text-error">-1.03 pp</td>
+        <td class="text-right text-base-content/70">10.5%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">ATORRES</td>
+        <td class="font-medium">Ada Celeste Ayala Torres</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">67,036.53</td>
+        <td class="text-right font-semibold">67,384.04</td>
+        <td class="text-right font-semibold text-success">+347.51</td>
+        <td class="text-right">14.73%</td>
+        <td class="text-right font-semibold text-info">15.36%</td>
+        <td class="text-right font-semibold text-success">+0.64 pp</td>
+        <td class="text-right text-base-content/70">9.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">GLORIA</td>
+        <td class="font-medium">Gloria Ucles</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">77,635.29</td>
+        <td class="text-right font-semibold">59,990.50</td>
+        <td class="text-right font-semibold text-error">-17,644.79</td>
+        <td class="text-right">14.27%</td>
+        <td class="text-right font-semibold text-info">12.68%</td>
+        <td class="text-right font-semibold text-error">-1.59 pp</td>
+        <td class="text-right text-base-content/70">8.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">ADMIN</td>
+        <td class="font-medium">Administrador</td>
+        <td class="text-xs text-base-content/70">APP</td>
+        <td class="text-right">20,947.19</td>
+        <td class="text-right font-semibold">19,033.01</td>
+        <td class="text-right font-semibold text-error">-1,914.18</td>
+        <td class="text-right">6.79%</td>
+        <td class="text-right font-semibold text-info">6.52%</td>
+        <td class="text-right font-semibold text-error">-0.27 pp</td>
+        <td class="text-right text-base-content/70">2.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">IFLORES</td>
+        <td class="font-medium">ISABEL RODRIGUEZ</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">7,945.08</td>
+        <td class="text-right font-semibold text-success">+7,945.08</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">20.87%</td>
+        <td class="text-right font-semibold text-success">+20.87 pp</td>
+        <td class="text-right text-base-content/70">1.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">FALVAREZ</td>
+        <td class="font-medium">Fredy Orlando Almendares Álvarez</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">9,610.24</td>
+        <td class="text-right font-semibold">7,843.62</td>
+        <td class="text-right font-semibold text-error">-1,766.62</td>
+        <td class="text-right">12.82%</td>
+        <td class="text-right font-semibold text-info">18.50%</td>
+        <td class="text-right font-semibold text-success">+5.68 pp</td>
+        <td class="text-right text-base-content/70">1.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">BDURON</td>
+        <td class="font-medium">Brenda Yalani Duron</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">17,555.68</td>
+        <td class="text-right font-semibold">7,004.39</td>
+        <td class="text-right font-semibold text-error">-10,551.29</td>
+        <td class="text-right">11.26%</td>
+        <td class="text-right font-semibold text-info">13.14%</td>
+        <td class="text-right font-semibold text-success">+1.88 pp</td>
+        <td class="text-right text-base-content/70">1.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90NANCY</td>
+        <td class="font-medium">CC90NANCY</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,584.30</td>
+        <td class="text-right font-semibold">5,119.16</td>
+        <td class="text-right font-semibold text-success">+2,534.86</td>
+        <td class="text-right">3.59%</td>
+        <td class="text-right font-semibold text-info">9.60%</td>
+        <td class="text-right font-semibold text-success">+6.01 pp</td>
+        <td class="text-right text-base-content/70">0.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CSOSA</td>
+        <td class="font-medium">Cesar Aaron Sosa Aquino</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">11,226.79</td>
+        <td class="text-right font-semibold">4,921.87</td>
+        <td class="text-right font-semibold text-error">-6,304.92</td>
+        <td class="text-right">25.70%</td>
+        <td class="text-right font-semibold text-info">15.60%</td>
+        <td class="text-right font-semibold text-error">-10.10 pp</td>
+        <td class="text-right text-base-content/70">0.7%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90KARLA</td>
+        <td class="font-medium">CC90KARLA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">908.76</td>
+        <td class="text-right font-semibold">4,655.85</td>
+        <td class="text-right font-semibold text-success">+3,747.09</td>
+        <td class="text-right">5.17%</td>
+        <td class="text-right font-semibold text-info">16.27%</td>
+        <td class="text-right font-semibold text-success">+11.10 pp</td>
+        <td class="text-right text-base-content/70">0.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90WENDY</td>
+        <td class="font-medium">CC90WENDY</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,140.95</td>
+        <td class="text-right font-semibold">4,530.74</td>
+        <td class="text-right font-semibold text-success">+2,389.79</td>
+        <td class="text-right">4.48%</td>
+        <td class="text-right font-semibold text-info">14.09%</td>
+        <td class="text-right font-semibold text-success">+9.61 pp</td>
+        <td class="text-right text-base-content/70">0.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90DILCIA</td>
+        <td class="font-medium">CC90DILCIA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">3,276.50</td>
+        <td class="text-right font-semibold">4,508.20</td>
+        <td class="text-right font-semibold text-success">+1,231.70</td>
+        <td class="text-right">14.26%</td>
+        <td class="text-right font-semibold text-info">14.12%</td>
+        <td class="text-right font-semibold text-error">-0.14 pp</td>
+        <td class="text-right text-base-content/70">0.6%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90GLORIA</td>
+        <td class="font-medium">CC90GLORIA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">1,408.10</td>
+        <td class="text-right font-semibold">3,789.51</td>
+        <td class="text-right font-semibold text-success">+2,381.41</td>
+        <td class="text-right">3.96%</td>
+        <td class="text-right font-semibold text-info">9.41%</td>
+        <td class="text-right font-semibold text-success">+5.45 pp</td>
+        <td class="text-right text-base-content/70">0.5%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90DALISE</td>
+        <td class="font-medium">CC90DALISE</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">3,805.54</td>
+        <td class="text-right font-semibold">3,162.59</td>
+        <td class="text-right font-semibold text-error">-642.95</td>
+        <td class="text-right">10.91%</td>
+        <td class="text-right font-semibold text-info">6.45%</td>
+        <td class="text-right font-semibold text-error">-4.46 pp</td>
+        <td class="text-right text-base-content/70">0.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">YVARELA</td>
+        <td class="font-medium">Katherine Yessenia Montoya Varela</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">7,386.40</td>
+        <td class="text-right font-semibold">3,002.63</td>
+        <td class="text-right font-semibold text-error">-4,383.77</td>
+        <td class="text-right">20.13%</td>
+        <td class="text-right font-semibold text-info">13.87%</td>
+        <td class="text-right font-semibold text-error">-6.26 pp</td>
+        <td class="text-right text-base-content/70">0.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90MERCIF</td>
+        <td class="font-medium">CC90MERCIF</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,818.90</td>
+        <td class="text-right font-semibold">2,897.55</td>
+        <td class="text-right font-semibold text-success">+78.65</td>
+        <td class="text-right">22.97%</td>
+        <td class="text-right font-semibold text-info">20.70%</td>
+        <td class="text-right font-semibold text-error">-2.27 pp</td>
+        <td class="text-right text-base-content/70">0.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90NS</td>
+        <td class="font-medium">CC90NS</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">2,652.41</td>
+        <td class="text-right font-semibold text-success">+2,652.41</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">14.15%</td>
+        <td class="text-right font-semibold text-success">+14.15 pp</td>
+        <td class="text-right text-base-content/70">0.4%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90DMB</td>
+        <td class="font-medium">CC90DMB</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">1,339.60</td>
+        <td class="text-right font-semibold">2,510.05</td>
+        <td class="text-right font-semibold text-success">+1,170.45</td>
+        <td class="text-right">5.22%</td>
+        <td class="text-right font-semibold text-info">8.22%</td>
+        <td class="text-right font-semibold text-success">+3.00 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90GP</td>
+        <td class="font-medium">CC90GP</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">1,023.90</td>
+        <td class="text-right font-semibold">2,422.70</td>
+        <td class="text-right font-semibold text-success">+1,398.80</td>
+        <td class="text-right">4.77%</td>
+        <td class="text-right font-semibold text-info">7.49%</td>
+        <td class="text-right font-semibold text-success">+2.72 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90EMI</td>
+        <td class="font-medium">CC90EMI</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">695.35</td>
+        <td class="text-right font-semibold">2,353.33</td>
+        <td class="text-right font-semibold text-success">+1,657.98</td>
+        <td class="text-right">1.99%</td>
+        <td class="text-right font-semibold text-info">5.75%</td>
+        <td class="text-right font-semibold text-success">+3.76 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90BONI</td>
+        <td class="font-medium">CC90BONI</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,106.25</td>
+        <td class="text-right font-semibold">2,277.20</td>
+        <td class="text-right font-semibold text-success">+170.95</td>
+        <td class="text-right">7.60%</td>
+        <td class="text-right font-semibold text-info">14.85%</td>
+        <td class="text-right font-semibold text-success">+7.26 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">IPAVON</td>
+        <td class="font-medium">IPAVON</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">2,214.09</td>
+        <td class="text-right font-semibold text-success">+2,214.09</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">23.15%</td>
+        <td class="text-right font-semibold text-success">+23.15 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90GUZMAN</td>
+        <td class="font-medium">CC90GUZMAN</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,644.58</td>
+        <td class="text-right font-semibold">2,177.00</td>
+        <td class="text-right font-semibold text-error">-467.58</td>
+        <td class="text-right">5.58%</td>
+        <td class="text-right font-semibold text-info">5.16%</td>
+        <td class="text-right font-semibold text-error">-0.42 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CCARCAMO</td>
+        <td class="font-medium">carlos alexander carcamo valladares</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">2,409.42</td>
+        <td class="text-right font-semibold">1,940.32</td>
+        <td class="text-right font-semibold text-error">-469.10</td>
+        <td class="text-right">5.72%</td>
+        <td class="text-right font-semibold text-info">5.85%</td>
+        <td class="text-right font-semibold text-success">+0.13 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90PAOLA</td>
+        <td class="font-medium">CC90PAOLA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">1,127.44</td>
+        <td class="text-right font-semibold">1,902.51</td>
+        <td class="text-right font-semibold text-success">+775.07</td>
+        <td class="text-right">4.00%</td>
+        <td class="text-right font-semibold text-info">9.57%</td>
+        <td class="text-right font-semibold text-success">+5.57 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">KMONCADA</td>
+        <td class="font-medium">KMONCADA</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">4,272.62</td>
+        <td class="text-right font-semibold">1,892.00</td>
+        <td class="text-right font-semibold text-error">-2,380.62</td>
+        <td class="text-right">34.98%</td>
+        <td class="text-right font-semibold text-info">28.04%</td>
+        <td class="text-right font-semibold text-error">-6.94 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90COREA</td>
+        <td class="font-medium">CC90COREA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">989.31</td>
+        <td class="text-right font-semibold">1,845.80</td>
+        <td class="text-right font-semibold text-success">+856.49</td>
+        <td class="text-right">3.69%</td>
+        <td class="text-right font-semibold text-info">9.63%</td>
+        <td class="text-right font-semibold text-success">+5.94 pp</td>
+        <td class="text-right text-base-content/70">0.3%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">JMONTOYA</td>
+        <td class="font-medium">JMONTOYA</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">2,211.00</td>
+        <td class="text-right font-semibold">1,798.60</td>
+        <td class="text-right font-semibold text-error">-412.40</td>
+        <td class="text-right">5.12%</td>
+        <td class="text-right font-semibold text-info">2.87%</td>
+        <td class="text-right font-semibold text-error">-2.25 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90SINDY</td>
+        <td class="font-medium">CC90SINDY</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,451.56</td>
+        <td class="text-right font-semibold">1,634.62</td>
+        <td class="text-right font-semibold text-error">-816.94</td>
+        <td class="text-right">17.35%</td>
+        <td class="text-right font-semibold text-info">9.13%</td>
+        <td class="text-right font-semibold text-error">-8.22 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">TMEDINA</td>
+        <td class="font-medium">tania geraldina najera medina</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">2,158.20</td>
+        <td class="text-right font-semibold">1,464.75</td>
+        <td class="text-right font-semibold text-error">-693.45</td>
+        <td class="text-right">57.12%</td>
+        <td class="text-right font-semibold text-info">27.65%</td>
+        <td class="text-right font-semibold text-error">-29.47 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90SM</td>
+        <td class="font-medium">CC90SM</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">429.55</td>
+        <td class="text-right font-semibold">1,436.79</td>
+        <td class="text-right font-semibold text-success">+1,007.24</td>
+        <td class="text-right">2.79%</td>
+        <td class="text-right font-semibold text-info">5.58%</td>
+        <td class="text-right font-semibold text-success">+2.79 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">ITRIMINIO</td>
+        <td class="font-medium">Irma Teresa Triminio</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">802.10</td>
+        <td class="text-right font-semibold">1,402.41</td>
+        <td class="text-right font-semibold text-success">+600.31</td>
+        <td class="text-right">4.85%</td>
+        <td class="text-right font-semibold text-info">11.94%</td>
+        <td class="text-right font-semibold text-success">+7.08 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90KIM</td>
+        <td class="font-medium">CC90KIM</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">294.00</td>
+        <td class="text-right font-semibold">1,372.38</td>
+        <td class="text-right font-semibold text-success">+1,078.38</td>
+        <td class="text-right">3.53%</td>
+        <td class="text-right font-semibold text-info">8.46%</td>
+        <td class="text-right font-semibold text-success">+4.93 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90SARAHI</td>
+        <td class="font-medium">CC90SARAHI</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,906.48</td>
+        <td class="text-right font-semibold">1,245.60</td>
+        <td class="text-right font-semibold text-error">-1,660.88</td>
+        <td class="text-right">8.35%</td>
+        <td class="text-right font-semibold text-info">3.37%</td>
+        <td class="text-right font-semibold text-error">-4.98 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90PALMA</td>
+        <td class="font-medium">CC90PALMA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">3,177.18</td>
+        <td class="text-right font-semibold">1,158.80</td>
+        <td class="text-right font-semibold text-error">-2,018.38</td>
+        <td class="text-right">10.44%</td>
+        <td class="text-right font-semibold text-info">3.68%</td>
+        <td class="text-right font-semibold text-error">-6.75 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90LAGOS</td>
+        <td class="font-medium">CC90LAGOS</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,518.72</td>
+        <td class="text-right font-semibold">1,137.00</td>
+        <td class="text-right font-semibold text-error">-1,381.72</td>
+        <td class="text-right">5.18%</td>
+        <td class="text-right font-semibold text-info">2.87%</td>
+        <td class="text-right font-semibold text-error">-2.31 pp</td>
+        <td class="text-right text-base-content/70">0.2%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">NVASQUEZ</td>
+        <td class="font-medium">NVASQUEZ</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">3,373.60</td>
+        <td class="text-right font-semibold">1,055.80</td>
+        <td class="text-right font-semibold text-error">-2,317.80</td>
+        <td class="text-right">6.57%</td>
+        <td class="text-right font-semibold text-info">4.44%</td>
+        <td class="text-right font-semibold text-error">-2.13 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90KARY</td>
+        <td class="font-medium">CC90KARY</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">1,037.60</td>
+        <td class="text-right font-semibold text-success">+1,037.60</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">4.89%</td>
+        <td class="text-right font-semibold text-success">+4.89 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90JAVIER</td>
+        <td class="font-medium">CC90JAVIER</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">951.00</td>
+        <td class="text-right font-semibold">1,025.02</td>
+        <td class="text-right font-semibold text-success">+74.02</td>
+        <td class="text-right">1.30%</td>
+        <td class="text-right font-semibold text-info">4.58%</td>
+        <td class="text-right font-semibold text-success">+3.28 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">MANDINO</td>
+        <td class="font-medium">Merlyn Andino</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">2,663.40</td>
+        <td class="text-right font-semibold">990.70</td>
+        <td class="text-right font-semibold text-error">-1,672.70</td>
+        <td class="text-right">4.84%</td>
+        <td class="text-right font-semibold text-info">2.92%</td>
+        <td class="text-right font-semibold text-error">-1.92 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90REYNAM</td>
+        <td class="font-medium">CC90REYNAM</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">169.72</td>
+        <td class="text-right font-semibold">971.20</td>
+        <td class="text-right font-semibold text-success">+801.48</td>
+        <td class="text-right">0.60%</td>
+        <td class="text-right font-semibold text-info">4.14%</td>
+        <td class="text-right font-semibold text-success">+3.54 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90DANILO</td>
+        <td class="font-medium">CC90DANILO</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">544.50</td>
+        <td class="text-right font-semibold">957.25</td>
+        <td class="text-right font-semibold text-success">+412.75</td>
+        <td class="text-right">1.22%</td>
+        <td class="text-right font-semibold text-info">2.31%</td>
+        <td class="text-right font-semibold text-success">+1.08 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90ANGIE</td>
+        <td class="font-medium">CC90ANGIE</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">591.16</td>
+        <td class="text-right font-semibold">933.20</td>
+        <td class="text-right font-semibold text-success">+342.04</td>
+        <td class="text-right">9.97%</td>
+        <td class="text-right font-semibold text-info">2.12%</td>
+        <td class="text-right font-semibold text-error">-7.84 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90RA</td>
+        <td class="font-medium">CC90RA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">4,305.58</td>
+        <td class="text-right font-semibold">814.19</td>
+        <td class="text-right font-semibold text-error">-3,491.39</td>
+        <td class="text-right">10.23%</td>
+        <td class="text-right font-semibold text-info">2.89%</td>
+        <td class="text-right font-semibold text-error">-7.34 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90JEAN</td>
+        <td class="font-medium">CC90JEAN</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">3,296.30</td>
+        <td class="text-right font-semibold">678.91</td>
+        <td class="text-right font-semibold text-error">-2,617.39</td>
+        <td class="text-right">6.54%</td>
+        <td class="text-right font-semibold text-info">1.82%</td>
+        <td class="text-right font-semibold text-error">-4.71 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">KHERNANDEZ</td>
+        <td class="font-medium">KHERNANDEZ</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">666.40</td>
+        <td class="text-right font-semibold text-success">+666.40</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">95.04%</td>
+        <td class="text-right font-semibold text-success">+95.04 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">ELOPEZ</td>
+        <td class="font-medium">ELOPEZ</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">664.80</td>
+        <td class="text-right font-semibold">664.80</td>
+        <td class="text-right font-semibold text-success">+0.00</td>
+        <td class="text-right">36.46%</td>
+        <td class="text-right font-semibold text-info">94.51%</td>
+        <td class="text-right font-semibold text-success">+58.04 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">DPONCE</td>
+        <td class="font-medium">DPONCE</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">664.80</td>
+        <td class="text-right font-semibold text-success">+664.80</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">44.36%</td>
+        <td class="text-right font-semibold text-success">+44.36 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90TOVEZ</td>
+        <td class="font-medium">CC90TOVEZ</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">1,484.00</td>
+        <td class="text-right font-semibold">577.70</td>
+        <td class="text-right font-semibold text-error">-906.30</td>
+        <td class="text-right">10.92%</td>
+        <td class="text-right font-semibold text-info">1.59%</td>
+        <td class="text-right font-semibold text-error">-9.33 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">NHERNANDEZ</td>
+        <td class="font-medium">NHERNANDEZ</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">546.00</td>
+        <td class="text-right font-semibold">566.00</td>
+        <td class="text-right font-semibold text-success">+20.00</td>
+        <td class="text-right">3.78%</td>
+        <td class="text-right font-semibold text-info">9.91%</td>
+        <td class="text-right font-semibold text-success">+6.14 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90CRUZ</td>
+        <td class="font-medium">CC90CRUZ</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">530.70</td>
+        <td class="text-right font-semibold text-success">+530.70</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">5.06%</td>
+        <td class="text-right font-semibold text-success">+5.06 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90DENIA</td>
+        <td class="font-medium">CC90DENIA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">2,387.30</td>
+        <td class="text-right font-semibold">510.40</td>
+        <td class="text-right font-semibold text-error">-1,876.90</td>
+        <td class="text-right">10.64%</td>
+        <td class="text-right font-semibold text-info">9.39%</td>
+        <td class="text-right font-semibold text-error">-1.24 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">MCOREA</td>
+        <td class="font-medium">MCOREA</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">463.23</td>
+        <td class="text-right font-semibold text-success">+463.23</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">9.71%</td>
+        <td class="text-right font-semibold text-success">+9.71 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">MRAMOS</td>
+        <td class="font-medium">MRAMOS</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">441.59</td>
+        <td class="text-right font-semibold text-success">+441.59</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">12.52%</td>
+        <td class="text-right font-semibold text-success">+12.52 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">GCRUZ</td>
+        <td class="font-medium">GCRUZ</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">377.30</td>
+        <td class="text-right font-semibold">388.50</td>
+        <td class="text-right font-semibold text-success">+11.20</td>
+        <td class="text-right">5.80%</td>
+        <td class="text-right font-semibold text-info">7.10%</td>
+        <td class="text-right font-semibold text-success">+1.30 pp</td>
+        <td class="text-right text-base-content/70">0.1%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90MONICA</td>
+        <td class="font-medium">CC90MONICA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">4,204.13</td>
+        <td class="text-right font-semibold">306.50</td>
+        <td class="text-right font-semibold text-error">-3,897.63</td>
+        <td class="text-right">13.71%</td>
+        <td class="text-right font-semibold text-info">1.14%</td>
+        <td class="text-right font-semibold text-error">-12.57 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90GABRIE</td>
+        <td class="font-medium">CC90GABRIE</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">175.70</td>
+        <td class="text-right font-semibold text-success">+175.70</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">27.19%</td>
+        <td class="text-right font-semibold text-success">+27.19 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">NLICONA</td>
+        <td class="font-medium">NLICONA</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">493.68</td>
+        <td class="text-right font-semibold">162.54</td>
+        <td class="text-right font-semibold text-error">-331.14</td>
+        <td class="text-right">68.78%</td>
+        <td class="text-right font-semibold text-info">8.86%</td>
+        <td class="text-right font-semibold text-error">-59.92 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90EMIR</td>
+        <td class="font-medium">CC90EMIR</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">0.00</td>
+        <td class="text-right font-semibold">123.00</td>
+        <td class="text-right font-semibold text-success">+123.00</td>
+        <td class="text-right">0.00%</td>
+        <td class="text-right font-semibold text-info">7.75%</td>
+        <td class="text-right font-semibold text-success">+7.75 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90DALILA</td>
+        <td class="font-medium">CC90DALILA</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">570.50</td>
+        <td class="text-right font-semibold">46.20</td>
+        <td class="text-right font-semibold text-error">-524.30</td>
+        <td class="text-right">3.00%</td>
+        <td class="text-right font-semibold text-info">0.25%</td>
+        <td class="text-right font-semibold text-error">-2.75 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">LYANINA</td>
+        <td class="font-medium">Lisbeth Yanina Valladares Valladares</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">39,957.42</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-39,957.42</td>
+        <td class="text-right">14.63%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-14.63 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">LUCLES</td>
+        <td class="font-medium">LUCLES</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">798.00</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-798.00</td>
+        <td class="text-right">13.90%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-13.90 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">YESPINOZA</td>
+        <td class="font-medium">YESPINOZA</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">875.00</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-875.00</td>
+        <td class="text-right">26.46%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-26.46 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">MSIERRA</td>
+        <td class="font-medium">MSIERRA</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">1,125.60</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-1,125.60</td>
+        <td class="text-right">4.50%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-4.50 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">JCRUZ</td>
+        <td class="font-medium">JCRUZ</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">184.80</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-184.80</td>
+        <td class="text-right">0.77%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-0.77 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">KMENDOZA</td>
+        <td class="font-medium">Karen Mendoza</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">80.50</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-80.50</td>
+        <td class="text-right">0.32%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-0.32 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">NFORTIN</td>
+        <td class="font-medium">Ninoska Melissa Fortin</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">63.40</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-63.40</td>
+        <td class="text-right">4.19%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-4.19 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">ACASTILLO</td>
+        <td class="font-medium">ACASTILLO</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">106.75</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-106.75</td>
+        <td class="text-right">8.04%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-8.04 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">CC90ESTHER</td>
+        <td class="font-medium">CC90ESTHER</td>
+        <td class="text-xs text-base-content/70">Call Center</td>
+        <td class="text-right">17.19</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-17.19</td>
+        <td class="text-right">0.07%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-0.07 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">KLMEDINA</td>
+        <td class="font-medium">KLMEDINA</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">245.00</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-245.00</td>
+        <td class="text-right">8.46%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-8.46 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">HMATUTE</td>
+        <td class="font-medium">HMATUTE</td>
+        <td class="text-xs text-base-content/70">Geocerca</td>
+        <td class="text-right">620.88</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-620.88</td>
+        <td class="text-right">12.38%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-12.38 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">ERODRIGUEZ</td>
+        <td class="font-medium">Emilse Carolina Almendares Rodriguez</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">970.00</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-970.00</td>
+        <td class="text-right">7.84%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-7.84 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">SERVELLON</td>
+        <td class="font-medium">SERVELLON</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">1,577.80</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-1,577.80</td>
+        <td class="text-right">28.33%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-28.33 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+      <tr>
+        <td class="font-mono text-xs">IVARELA</td>
+        <td class="font-medium">Ingrid Suyapa Varela Portillo</td>
+        <td class="text-xs text-base-content/70">Sucursal</td>
+        <td class="text-right">1,234.80</td>
+        <td class="text-right font-semibold">0.00</td>
+        <td class="text-right font-semibold text-error">-1,234.80</td>
+        <td class="text-right">18.47%</td>
+        <td class="text-right font-semibold text-info">0.00%</td>
+        <td class="text-right font-semibold text-error">-18.47 pp</td>
+        <td class="text-right text-base-content/70">0.0%</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+  <div class="panel p-3 overflow-x-auto">
+    <h3 class="text-sm font-semibold mb-2 text-success">2A. Moléculas que más mejoraron en Share (2026-10 → 2026-11)</h3>
+    <table class="table table-xs whitespace-nowrap">
+      <thead>
+        <tr>
+          <th>Molécula / Familia</th>
+          <th class="text-right">Share 2026-10</th>
+          <th class="text-right">Share 2026-11</th>
+          <th class="text-right">Δ Share</th>
+          <th class="text-right">Adiuvo 2026-11</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Losartan+Hidroclorotiazida 50/12.5mg Adiuvo, 30 comprimidos">Losartan Potasico</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">100.0%</td>
+          <td class="text-right text-success font-bold">+100.0 pp</td>
+          <td class="text-right">382</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Bisoprolol+Hidroclorotiazida 10/6.25mg Adiuvo, 30 tabletas">Bisoprolol</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">100.0%</td>
+          <td class="text-right text-success font-bold">+100.0 pp</td>
+          <td class="text-right">976</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Ceftriaxona LISBAC 1g IV ADIUVO, vial">Ceftriaxone</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">84.2%</td>
+          <td class="text-right text-success font-bold">+84.2 pp</td>
+          <td class="text-right">1,482</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Claritromicina 500mg Adiuvo, 1 de 10 tabletas">Claritromicina</td>
+          <td class="text-right">22.9%</td>
+          <td class="text-right font-semibold">100.0%</td>
+          <td class="text-right text-success font-bold">+77.1 pp</td>
+          <td class="text-right">6,571</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Citicolina 1g / 10ml Solución oral Adiuvo , 1 de 10 sobres">Citicolina</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">72.2%</td>
+          <td class="text-right text-success font-bold">+72.2 pp</td>
+          <td class="text-right">1,892</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Montelukast 5mg Adiuvo, 1 de 30 comprimidos masticables">Montelukast sodico</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">68.4%</td>
+          <td class="text-right text-success font-bold">+68.4 pp</td>
+          <td class="text-right">2,412</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Progesterona 200mg Adiuvo, 30 capsulas">Progesterona</td>
+          <td class="text-right">34.3%</td>
+          <td class="text-right font-semibold">100.0%</td>
+          <td class="text-right text-success font-bold">+65.7 pp</td>
+          <td class="text-right">2,283</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Itraconazol 100mg Adiuvo, 1 de 12 capsulas">Itraconazol</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">63.3%</td>
+          <td class="text-right text-success font-bold">+63.3 pp</td>
+          <td class="text-right">674</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Losartan Potasico 50mg Adiuvo, 30 comprimidos">Losartan Potasico</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">58.3%</td>
+          <td class="text-right text-success font-bold">+58.3 pp</td>
+          <td class="text-right">445</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Losartan Potasico 100mg Adiuvo, 30 tabletas">Losartan Potasico</td>
+          <td class="text-right">30.9%</td>
+          <td class="text-right font-semibold">85.3%</td>
+          <td class="text-right text-success font-bold">+54.4 pp</td>
+          <td class="text-right">3,337</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Apixaban 2.5mg Adiuvo, 1 de 20 tabletas">Apixaban</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right font-semibold">45.7%</td>
+          <td class="text-right text-success font-bold">+45.7 pp</td>
+          <td class="text-right">13,247</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Sitagliptina 100mg Adiuvo, 30 tabletas">Sitagliptina</td>
+          <td class="text-right">55.4%</td>
+          <td class="text-right font-semibold">100.0%</td>
+          <td class="text-right text-success font-bold">+44.6 pp</td>
+          <td class="text-right">882</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel p-3 overflow-x-auto">
+    <h3 class="text-sm font-semibold mb-2 text-error">2B. Moléculas que más bajaron en Share (2026-10 → 2026-11)</h3>
+    <table class="table table-xs whitespace-nowrap">
+      <thead>
+        <tr>
+          <th>Molécula / Familia</th>
+          <th class="text-right">Share 2026-10</th>
+          <th class="text-right">Share 2026-11</th>
+          <th class="text-right">Δ Share</th>
+          <th class="text-right">Adiuvo 2026-11</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Bupropion XL 150mg Adiuvo, 30 tabletas">Clorhidrato de Bupropion</td>
+          <td class="text-right">100.0%</td>
+          <td class="text-right font-semibold">0.0%</td>
+          <td class="text-right text-error font-bold">-100.0 pp</td>
+          <td class="text-right">0</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Tolterodina 2mg Adiuvo, 28 tabletas">L-tartrato de tolterodina</td>
+          <td class="text-right">100.0%</td>
+          <td class="text-right font-semibold">0.0%</td>
+          <td class="text-right text-error font-bold">-100.0 pp</td>
+          <td class="text-right">0</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Rivaroxaban 10mg Adiuvo, 28 tabletas">Rivaroxaban</td>
+          <td class="text-right">100.0%</td>
+          <td class="text-right font-semibold">0.0%</td>
+          <td class="text-right text-error font-bold">-100.0 pp</td>
+          <td class="text-right">0</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Ginkgo Biloba 80mg Adiuvo, 30 capsulas">Ginkgo Biloba</td>
+          <td class="text-right">100.0%</td>
+          <td class="text-right font-semibold">0.0%</td>
+          <td class="text-right text-error font-bold">-100.0 pp</td>
+          <td class="text-right">0</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Dexlansoprazol 30mg Adiuvo, 1 de 30 capsulas">Dexlansoprazol</td>
+          <td class="text-right">100.0%</td>
+          <td class="text-right font-semibold">7.7%</td>
+          <td class="text-right text-error font-bold">-92.3 pp</td>
+          <td class="text-right">210</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Atorvastatina 10mg Adiuvo, 30 tabletas">Atorvastatina</td>
+          <td class="text-right">100.0%</td>
+          <td class="text-right font-semibold">14.4%</td>
+          <td class="text-right text-error font-bold">-85.6 pp</td>
+          <td class="text-right">481</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Vildagliptina+Metformina 50/850mg Adiuvo, 30 tabletas">Vildagliptina</td>
+          <td class="text-right">54.8%</td>
+          <td class="text-right font-semibold">5.7%</td>
+          <td class="text-right text-error font-bold">-49.1 pp</td>
+          <td class="text-right">363</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Nerviovital, 1 de 100 tabletas">Tiamina-Vit.B1</td>
+          <td class="text-right">69.2%</td>
+          <td class="text-right font-semibold">22.1%</td>
+          <td class="text-right text-error font-bold">-47.1 pp</td>
+          <td class="text-right">880</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Diclofenaco Potasico 50mg Adiuvo, 1 de 100 Capsulas Blandas">Diclofenaco Potasico</td>
+          <td class="text-right">71.4%</td>
+          <td class="text-right font-semibold">24.7%</td>
+          <td class="text-right text-error font-bold">-46.7 pp</td>
+          <td class="text-right">665</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Dexlansoprazol 60mg Adiuvo, 1 de 30 capsulas">Dexlansoprazol</td>
+          <td class="text-right">46.0%</td>
+          <td class="text-right font-semibold">0.0%</td>
+          <td class="text-right text-error font-bold">-46.0 pp</td>
+          <td class="text-right">0</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Levofloxacina 750mg Adiuvo, 1 de 30 tabletas">Levofloxacin</td>
+          <td class="text-right">68.6%</td>
+          <td class="text-right font-semibold">23.3%</td>
+          <td class="text-right text-error font-bold">-45.3 pp</td>
+          <td class="text-right">1,277</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[14rem] truncate" title="Desvenlafaxina XR 50mg Adiuvo, 30 tabletas">Desvenlafaxina</td>
+          <td class="text-right">56.8%</td>
+          <td class="text-right font-semibold">12.7%</td>
+          <td class="text-right text-error font-bold">-44.1 pp</td>
+          <td class="text-right">1,074</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div class="panel p-3 overflow-x-auto">
+    <h3 class="text-sm font-semibold mb-2 text-success">3A. Productos que más mejoraron en Venta Neta</h3>
+    <table class="table table-xs whitespace-nowrap">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="text-right">2026-10</th>
+          <th class="text-right">2026-11</th>
+          <th class="text-right">Δ Venta</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Apixaban 2.5mg Adiuvo, 1 de 20 tabletas">Apixaban 2.5mg Adiuvo, 1 de 20 tabletas</td>
+          <td class="text-right">0.00</td>
+          <td class="text-right font-semibold">13,246.80</td>
+          <td class="text-right text-success font-bold">+13,246.80</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Rivaroxaban 20mg Adiuvo, 28 tabletas">Rivaroxaban 20mg Adiuvo, 28 tabletas</td>
+          <td class="text-right">1,076.40</td>
+          <td class="text-right font-semibold">8,970.00</td>
+          <td class="text-right text-success font-bold">+7,893.60</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Colageno 10g Adiuvo, 1 de 30 sobres">Colageno 10g Adiuvo, 1 de 30 sobres</td>
+          <td class="text-right">2,750.94</td>
+          <td class="text-right font-semibold">9,456.84</td>
+          <td class="text-right text-success font-bold">+6,705.90</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Claritromicina 500mg Adiuvo, 1 de 10 tabletas">Claritromicina 500mg Adiuvo, 1 de 10 tabletas</td>
+          <td class="text-right">685.02</td>
+          <td class="text-right font-semibold">6,570.60</td>
+          <td class="text-right text-success font-bold">+5,885.58</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Akothac, 1 de 100 tabletas">Akothac, 1 de 100 tabletas</td>
+          <td class="text-right">5,000.50</td>
+          <td class="text-right font-semibold">9,031.00</td>
+          <td class="text-right text-success font-bold">+4,030.50</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Ambroxol+Dextrometorfano Adiuvo, frasco 120ml">Ambroxol+Dextrometorfano Adiuvo, frasco 120ml</td>
+          <td class="text-right">4,414.14</td>
+          <td class="text-right font-semibold">8,331.04</td>
+          <td class="text-right text-success font-bold">+3,916.90</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Dapagliflozina 10mg+Metformina 1000mg  XR Adiuvo, 30 tabletas">Dapagliflozina 10mg+Metformina 1000mg  XR Adiuvo, 30 tabletas</td>
+          <td class="text-right">5,322.75</td>
+          <td class="text-right font-semibold">9,074.85</td>
+          <td class="text-right text-success font-bold">+3,752.10</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Dapagliflozina 10mg IR Adiuvo, 30 tabletas">Dapagliflozina 10mg IR Adiuvo, 30 tabletas</td>
+          <td class="text-right">26,201.45</td>
+          <td class="text-right font-semibold">29,734.49</td>
+          <td class="text-right text-success font-bold">+3,533.04</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Pantoprazol 40mg Adiuvo, 1 de 100 comprimidos">Pantoprazol 40mg Adiuvo, 1 de 100 comprimidos</td>
+          <td class="text-right">1,219.29</td>
+          <td class="text-right font-semibold">4,749.20</td>
+          <td class="text-right text-success font-bold">+3,529.91</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Rupatadina 10mg Adiuvo, 1 de 100 tabletas">Rupatadina 10mg Adiuvo, 1 de 100 tabletas</td>
+          <td class="text-right">998.03</td>
+          <td class="text-right font-semibold">4,204.97</td>
+          <td class="text-right text-success font-bold">+3,206.94</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Quetiapina XR 300mg Adiuvo, 30 tabletas">Quetiapina XR 300mg Adiuvo, 30 tabletas</td>
+          <td class="text-right">5,632.00</td>
+          <td class="text-right font-semibold">8,321.28</td>
+          <td class="text-right text-success font-bold">+2,689.28</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Glucosamina+Condroitina Adiuvo, 1 de 30">Glucosamina+Condroitina Adiuvo, 1 de 30</td>
+          <td class="text-right">2,243.10</td>
+          <td class="text-right font-semibold">4,917.60</td>
+          <td class="text-right text-success font-bold">+2,674.50</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel p-3 overflow-x-auto">
+    <h3 class="text-sm font-semibold mb-2 text-error">3B. Productos que más cayeron (o menos mejoraron)</h3>
+    <table class="table table-xs whitespace-nowrap">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="text-right">2026-10</th>
+          <th class="text-right">2026-11</th>
+          <th class="text-right">Δ Venta</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Enqiovit Q10, 30 capsulas">Enqiovit Q10, 30 capsulas</td>
+          <td class="text-right">35,446.26</td>
+          <td class="text-right font-semibold">25,093.35</td>
+          <td class="text-right text-error font-bold">-10,352.91</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Levofloxacina 750mg Adiuvo, 1 de 30 tabletas">Levofloxacina 750mg Adiuvo, 1 de 30 tabletas</td>
+          <td class="text-right">8,715.63</td>
+          <td class="text-right font-semibold">1,277.43</td>
+          <td class="text-right text-error font-bold">-7,438.20</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Dexketoprofeno 25mg Adiuvo, 1 de 10">Dexketoprofeno 25mg Adiuvo, 1 de 10</td>
+          <td class="text-right">17,409.63</td>
+          <td class="text-right font-semibold">10,909.97</td>
+          <td class="text-right text-error font-bold">-6,499.66</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Diclofenaco Potasico 100mg Adiuvo , 1 de 100 capsulas">Diclofenaco Potasico 100mg Adiuvo , 1 de 100 capsulas</td>
+          <td class="text-right">13,697.90</td>
+          <td class="text-right font-semibold">8,156.05</td>
+          <td class="text-right text-error font-bold">-5,541.85</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Atorvastatina 20mg Adiuvo, 30 tabletas">Atorvastatina 20mg Adiuvo, 30 tabletas</td>
+          <td class="text-right">7,408.80</td>
+          <td class="text-right font-semibold">2,469.60</td>
+          <td class="text-right text-error font-bold">-4,939.20</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Bisoprolol 10mg Adiuvo, 30 tabletas">Bisoprolol 10mg Adiuvo, 30 tabletas</td>
+          <td class="text-right">8,348.90</td>
+          <td class="text-right font-semibold">3,597.20</td>
+          <td class="text-right text-error font-bold">-4,751.70</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Pregabalina 75mg Adiuvo, 1 de 30 capsulas">Pregabalina 75mg Adiuvo, 1 de 30 capsulas</td>
+          <td class="text-right">12,995.15</td>
+          <td class="text-right font-semibold">8,802.05</td>
+          <td class="text-right text-error font-bold">-4,193.10</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Tamsulosina PROTAM 0.4mg Adiuvo, 30 capsulas">Tamsulosina PROTAM 0.4mg Adiuvo, 30 capsulas</td>
+          <td class="text-right">7,852.60</td>
+          <td class="text-right font-semibold">3,976.40</td>
+          <td class="text-right text-error font-bold">-3,876.20</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Olmesartan 40mg Adiuvo, 28 tabletas">Olmesartan 40mg Adiuvo, 28 tabletas</td>
+          <td class="text-right">5,026.32</td>
+          <td class="text-right font-semibold">1,217.20</td>
+          <td class="text-right text-error font-bold">-3,809.12</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Irbesartan 300mg Adiuvo, 28 comprimidos">Irbesartan 300mg Adiuvo, 28 comprimidos</td>
+          <td class="text-right">14,340.44</td>
+          <td class="text-right font-semibold">10,695.95</td>
+          <td class="text-right text-error font-bold">-3,644.49</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Rosuvastatina 20mg Adiuvo, 30 comprimidos">Rosuvastatina 20mg Adiuvo, 30 comprimidos</td>
+          <td class="text-right">6,674.40</td>
+          <td class="text-right font-semibold">3,066.36</td>
+          <td class="text-right text-error font-bold">-3,608.04</td>
+        </tr>
+        
+        <tr>
+          <td class="max-w-[16rem] truncate" title="Dexlansoprazol 60mg Adiuvo, 1 de 30 capsulas">Dexlansoprazol 60mg Adiuvo, 1 de 30 capsulas</td>
+          <td class="text-right">3,549.60</td>
+          <td class="text-right font-semibold">0.00</td>
+          <td class="text-right text-error font-bold">-3,549.60</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="app-foot">
+    <div class="app-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
+      <span><b>FA Procesos</b> · lectura · sin VPN, sin VM</span>
+      <span class="app-foot-mono">FA11 · /reunion/adiuvo</span>
+    </div>
+  </footer>
+</body>
+</html>

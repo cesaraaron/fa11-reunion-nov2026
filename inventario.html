@@ -1,0 +1,737 @@
+<!doctype html>
+
+<html lang="es" data-theme="fapro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario · Reunión · FA Procesos</title>
+  <meta name="color-scheme" content="light dark" id="meta-color-scheme">
+  <script>
+    // Aplica la elección guardada antes del primer pintado (sin destello).
+    // Sin elección se sigue la preferencia del sistema.
+    (function () {
+      try {
+        var t = localStorage.getItem("fapro-theme");
+        var oscuro = t ? t === "fapro-dark"
+                       : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute(
+          "data-theme", oscuro ? "fapro-dark" : "fapro");
+        document.getElementById("meta-color-scheme").content =
+          oscuro ? "dark" : "light";
+      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./static/app.css?v=1796608958">
+  <script src="./static/htmx.min.js?v=1796608958" defer></script>
+  <script src="./static/alpine.min.js?v=1796608958" defer></script>
+  <script src="./static/nav.js?v=1796608958" defer></script>
+  
+  <script src="./static/buscar_select.js?v=1796608958" defer></script>
+  <script src="./static/ordenar.js?v=1796608958" defer></script>
+  <script src="./static/autocompletar.js?v=1796608958" defer></script>
+</head>
+<body>
+  <header class="appbar sticky top-0 z-30">
+    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+      <a href="/" class="brand no-underline">
+        <span class="brand-mark">FA</span>
+        <span>Procesos</span>
+        <span class="brand-sub">· lectura</span>
+      </a>
+
+      
+<nav class="flex flex-1 flex-wrap items-center gap-1 text-sm" aria-label="Principal">
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Principal
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Canjes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/canjes" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/cortes-caja" class="nav-fila nav-enlace">Cortes de caja
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/contabilidad" class="nav-fila nav-enlace">Contabilidad
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/transacciones" class="nav-fila nav-enlace">Transacciones contables
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/caja" class="nav-fila nav-enlace">Caja
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/bancos" class="nav-fila nav-enlace">Bancos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxc" class="nav-fila nav-enlace">CxC
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxp" class="nav-fila nav-enlace">CxP
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/anticipos" class="nav-fila nav-enlace">Anticipos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/balance-iva" class="nav-fila nav-enlace">Balance IVA
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cambios-cuenta" class="nav-fila nav-enlace">Cambios de cuenta
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/gastos" class="nav-fila nav-enlace">Registro de gastos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/consulta-dia" class="nav-fila nav-enlace">Consulta día
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cierres" class="nav-fila nav-enlace">Cierre contable
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Ventas
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/ventas" class="nav-fila nav-enlace">Consultar
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f3" class="nav-fila nav-enlace">Nueva venta
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f2" class="nav-fila nav-enlace">Pepeneo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/faltantes" class="nav-fila nav-enlace">Faltantes
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <a href="/inventario" class="nav-fila nav-enlace">Inventario
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=actual" class="nav-fila nav-enlace">Actual (por lote)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=consolidado" class="nav-fila nav-enlace">Consolidado (por producto)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/movimiento" class="nav-fila nav-enlace">Movimiento de producto
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/sucursales" class="nav-fila nav-enlace">Existencias en sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/traslado" class="nav-fila nav-enlace">Traslado entre sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/extraordinarias" class="nav-fila nav-enlace">Entradas y salidas extraordinarias
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Diccionarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Usuarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/usuarios" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Reportes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/cierre-ventas" class="nav-fila nav-enlace">Cierre de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/detalle-ventas" class="nav-fila nav-enlace">Detalle de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/exportar-ventas" class="nav-fila nav-enlace">Exportar ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Compras
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/cierre" class="nav-fila nav-enlace">Cierre de compras
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/detalle" class="nav-fila nav-enlace">Detalle de compras
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Nota
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/clientes" class="nav-fila nav-enlace">Clientes
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/geocercas" class="nav-fila nav-enlace">Geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/productos" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Programa de lealtad
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/lealtad" class="nav-fila nav-enlace">Ahorropuntos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/redencion" class="nav-fila nav-enlace">Puntos redimidos
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/planes-medicos" class="nav-fila nav-enlace">Planes médicos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/promerica" class="nav-fila nav-enlace">Corte pago tarjeta Promerica
+  </a></li>
+</ul></div>
+<div class="nav-item nav-fin" data-nivel="0">
+  <button type="button"
+          class="nav-grupo nav-activo"
+          aria-haspopup="true" aria-expanded="false" aria-current="true">Reunión
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="./ventas.html" class="nav-fila nav-enlace">Ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./clientes-sin-retorno.html" class="nav-fila nav-enlace">Clientes sin retorno
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./domicilio.html" class="nav-fila nav-enlace">Domicilio y geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./margen.html" class="nav-fila nav-enlace">Margen (DG vs CC)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./gastos.html" class="nav-fila nav-enlace">Gastos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./inventario.html" class="nav-fila nav-enlace nav-activo" aria-current="page">Inventario
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./adiuvo.html" class="nav-fila nav-enlace">Adiuvo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./productos.html" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Sustitución Nota
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./monitoreo.html" class="nav-fila nav-enlace">Monitoreo
+  </a></li>
+</ul></div>
+</nav>
+
+      
+      
+      <form action="/sucursal" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="sucursal-header">Sucursal:</label>
+        <select id="sucursal-header" name="suc" class="select select-sm appbar-select max-w-xs" data-buscable
+                onchange="this.form.submit()"
+                hx-get="/sucursal/opciones" hx-trigger="focus once" hx-swap="innerHTML">
+          <option value="FA11" selected>FA11</option>
+        </select>
+        <input type="hidden" name="volver" value="/reunion/inventario?mes=2026-11">
+        
+      </form>
+
+      <form action="/operador" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="operador-header">Usuario:</label>
+        <span id="operador-select"
+              hx-get="/operador/opciones" hx-trigger="load" hx-swap="innerHTML">
+          <select id="operador-header" name="operador" class="select select-sm appbar-select max-w-40" data-buscable
+                  onchange="this.form.submit()">
+            <option value="" selected>—</option>
+          </select>
+        </span>
+        <input type="hidden" name="volver" value="/reunion/inventario?mes=2026-11">
+        <span id="operador-aviso"></span>
+      </form>
+
+      <button type="button"
+              class="btn btn-ghost btn-sm btn-square appbar-icon"
+              title="Cambiar tema" aria-label="Cambiar tema"
+              x-data="{ oscuro: document.documentElement.dataset.theme === 'fapro-dark' }"
+              x-on:click="oscuro = !oscuro; const t = oscuro ? 'fapro-dark' : 'fapro'; document.documentElement.dataset.theme = t; document.getElementById('meta-color-scheme').content = oscuro ? 'dark' : 'light'; localStorage.setItem('fapro-theme', t)">
+        <svg x-show="!oscuro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+        <svg x-show="oscuro" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+    
+    
+  </header>
+
+  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+    
+<div class="page-head">
+  <div>
+    <h2>Inventario — Productos Perdidos e Irrecuperables (FA11)</h2>
+  </div>
+</div>
+
+<form class="filtros-grid mb-4" method="get" action="/reunion/inventario">
+  <label>Mes
+    <input type="month" name="mes" value="2026-11">
+  </label>
+  <div class="flex items-end gap-2">
+    <button type="submit" class="btn-primary">Consultar</button>
+    <a class="btn btn-sm btn-outline" href="./inventario.html">Nov 2026</a>
+    <a class="btn btn-sm btn-outline" href="./inventario.html">Oct 2026</a>
+    <a class="btn btn-sm btn-outline" href="./inventario.html">Ago 2026</a>
+  </div>
+</form>
+
+
+
+
+
+
+<div class="max-w-2xl mx-auto panel p-4 overflow-x-auto mb-4">
+  <h3 class="text-sm font-semibold mb-2">1. Productos Perdidos (Facturas cliente &#39;Productos Perdidos&#39;)</h3>
+  <table class="table table-xs whitespace-nowrap">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th class="text-right">Cantidad</th>
+        <th class="text-right">Venta Neta</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="font-medium">Enantyum 25mg, 1 de 200 comprimidos</td>
+        <td class="text-right">20</td>
+        <td class="text-right font-semibold">1,041.60</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Amoxicilina+Acido Clavulanico 875/125mg Adiuvo (Koact), 1 de 15</td>
+        <td class="text-right">16</td>
+        <td class="text-right font-semibold">604.00</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Pyridium 100mg, 1 de 100</td>
+        <td class="text-right">15</td>
+        <td class="text-right font-semibold">423.45</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Enterogermina 2 Billones, 1 de 10 viales bebibles</td>
+        <td class="text-right">8</td>
+        <td class="text-right font-semibold">357.12</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Rupatadina 10mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">10</td>
+        <td class="text-right font-semibold">331.10</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Ceftriaxona LISBAC 1g IM ADIUVO, vial</td>
+        <td class="text-right">2</td>
+        <td class="text-right font-semibold">308.00</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Enantyum 25mg Solucion Oral, 1 de 100</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">192.39</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Gasa Esteril 4x4 Diagnos, 1 de 100</td>
+        <td class="text-right">69</td>
+        <td class="text-right font-semibold">188.37</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Mometasona MC, tubo 15g</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">168.55</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Sertal Compuesto Injectable, 1 de 3 ampollas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">151.03</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Tums EX Tropical Sabores, 48 tabletas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">143.93</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">GastroAlivio 40mg, 1 de 30 capsulas</td>
+        <td class="text-right">2</td>
+        <td class="text-right font-semibold">109.30</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Unicil 6-3-3 Injectable, ampolla de 3ml</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">106.50</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Acetaminofen 500mg MK, 1 de 100</td>
+        <td class="text-right">40</td>
+        <td class="text-right font-semibold">96.40</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Cebion Mandarina, 12 tabletas masticables</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">85.79</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Cikalma, 1 de 100</td>
+        <td class="text-right">9</td>
+        <td class="text-right font-semibold">84.06</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Pedialyte 60 Manzana Diarrea Grave, frasco 500ml</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">73.91</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Ciprofloxacina 500mg MK, 1 de 30</td>
+        <td class="text-right">2</td>
+        <td class="text-right font-semibold">72.38</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Aliviol Flash Solucion Oral, 1 de 12 sobres</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">71.10</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Etoricoxib 120mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">2</td>
+        <td class="text-right font-semibold">68.48</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Amoxicilina 500mg MK, 1 de 30</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">60.15</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Loratadina 10mg Adiuvo, 1 de 100 tabletas</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">57.00</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Pronol 550mg, 1 de 200</td>
+        <td class="text-right">4</td>
+        <td class="text-right font-semibold">49.20</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Panadol Mujer, 1 de 24 sobres</td>
+        <td class="text-right">4</td>
+        <td class="text-right font-semibold">45.80</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Acromona Ovulos, 1 de 100</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">42.23</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Diclofenaco Injectable Elio, 1 de 100 ampollas</td>
+        <td class="text-right">2</td>
+        <td class="text-right font-semibold">32.64</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Ketorolaco 20mg Adiuvo, 1 de 30 tabletas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">28.65</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Esomeprazol 40mg Adiuvo, 1 de 30</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">28.49</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Pre&amp;Probioticos Adiuvo, 1 de 30 sobres </td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">26.11</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Musculare 10mg, 1 de 15 comprimidos</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">24.47</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Panadol Azul ExtraFuerte SOBRES, 1 de 52</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">21.96</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Mentolina Pastillas, 1 de 48 tabletas</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">20.16</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Dolo-Nerviovital N, 1 de 100 tabletas</td>
+        <td class="text-right">2</td>
+        <td class="text-right font-semibold">18.64</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Mentolina Sueño, 1 de 12 sobres</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">15.13</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Zorritone Jengibre Barra, 1 de 12</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">13.97</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Carvedilol 12.5mg Adiuvo, 1 de 30 tabletas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">9.80</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Fenceta, 1 de 100</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">8.13</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Vitamina E 400UI Adiuvo, 1 de 30 softgel</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">3.90</td>
+      </tr>
+      
+    </tbody>
+    
+    <tfoot>
+      <tr class="font-bold bg-base-200/60">
+        <td>Total (38 productos)</td>
+        <td class="text-right">243</td>
+        <td class="text-right">5,183.89</td>
+      </tr>
+    </tfoot>
+    
+  </table>
+</div>
+
+
+<div class="max-w-2xl mx-auto panel p-4 overflow-x-auto mb-4">
+  <h3 class="text-sm font-semibold mb-2">2. Irrecuperables (Salidas extraordinarias &#39;Irrecuperable&#39;)</h3>
+  <table class="table table-xs whitespace-nowrap">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th class="text-right">Cantidad</th>
+        <th class="text-right">Costo</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="font-medium">Ezolium 40mg, 90 capsulas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">1,892.02</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Actinium 600mg, 20 tabletas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">720.63</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Etoricox 120mg, 1 de 49</td>
+        <td class="text-right">5</td>
+        <td class="text-right font-semibold">300.45</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Famogan 40mg, 1 de 30 tabletas</td>
+        <td class="text-right">21</td>
+        <td class="text-right font-semibold">238.29</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Multivitaminas Infantil sin Azucar Wellpro, 90 Gomitas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">235.88</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Omega 3 Infantil Wellpro, 90 Gomitas</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">234.80</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Toallitas Humedas Nateen para Niños, 80 unidades</td>
+        <td class="text-right">2</td>
+        <td class="text-right font-semibold">150.98</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">DicloCien 100mg, 1 de 25 sobres</td>
+        <td class="text-right">13</td>
+        <td class="text-right font-semibold">93.60</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Nestum probioticos Avena, 200g</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">45.66</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Muvett S 200/120mg, 1 de 60 tabletas</td>
+        <td class="text-right">3</td>
+        <td class="text-right font-semibold">43.62</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Meticorten 20mg, 1 de 30</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">31.45</td>
+      </tr>
+      
+      <tr>
+        <td class="font-medium">Flatum 125mg, 1 de 30 tabletas masticables</td>
+        <td class="text-right">1</td>
+        <td class="text-right font-semibold">7.97</td>
+      </tr>
+      
+    </tbody>
+    
+    <tfoot>
+      <tr class="font-bold bg-base-200/60">
+        <td>Total (12 productos)</td>
+        <td class="text-right">51</td>
+        <td class="text-right">3,995.35</td>
+      </tr>
+    </tfoot>
+    
+  </table>
+</div>
+
+
+  </main>
+
+  <footer class="app-foot">
+    <div class="app-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
+      <span><b>FA Procesos</b> · lectura · sin VPN, sin VM</span>
+      <span class="app-foot-mono">FA11 · /reunion/inventario</span>
+    </div>
+  </footer>
+</body>
+</html>

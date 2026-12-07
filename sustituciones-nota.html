@@ -1,0 +1,1045 @@
+<!doctype html>
+
+<html lang="es" data-theme="fapro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sustituciones · Nota · FA Procesos</title>
+  <meta name="color-scheme" content="light dark" id="meta-color-scheme">
+  <script>
+    // Aplica la elección guardada antes del primer pintado (sin destello).
+    // Sin elección se sigue la preferencia del sistema.
+    (function () {
+      try {
+        var t = localStorage.getItem("fapro-theme");
+        var oscuro = t ? t === "fapro-dark"
+                       : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute(
+          "data-theme", oscuro ? "fapro-dark" : "fapro");
+        document.getElementById("meta-color-scheme").content =
+          oscuro ? "dark" : "light";
+      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./static/app.css?v=1796608958">
+  <script src="./static/htmx.min.js?v=1796608958" defer></script>
+  <script src="./static/alpine.min.js?v=1796608958" defer></script>
+  <script src="./static/nav.js?v=1796608958" defer></script>
+  
+  <script src="./static/buscar_select.js?v=1796608958" defer></script>
+  <script src="./static/ordenar.js?v=1796608958" defer></script>
+  <script src="./static/autocompletar.js?v=1796608958" defer></script>
+</head>
+<body>
+  <header class="appbar sticky top-0 z-30">
+    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+      <a href="/" class="brand no-underline">
+        <span class="brand-mark">FA</span>
+        <span>Procesos</span>
+        <span class="brand-sub">· lectura</span>
+      </a>
+
+      
+<nav class="flex flex-1 flex-wrap items-center gap-1 text-sm" aria-label="Principal">
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Principal
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Canjes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/canjes" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/cortes-caja" class="nav-fila nav-enlace">Cortes de caja
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/contabilidad" class="nav-fila nav-enlace">Contabilidad
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/transacciones" class="nav-fila nav-enlace">Transacciones contables
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/caja" class="nav-fila nav-enlace">Caja
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/bancos" class="nav-fila nav-enlace">Bancos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxc" class="nav-fila nav-enlace">CxC
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxp" class="nav-fila nav-enlace">CxP
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/anticipos" class="nav-fila nav-enlace">Anticipos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/balance-iva" class="nav-fila nav-enlace">Balance IVA
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cambios-cuenta" class="nav-fila nav-enlace">Cambios de cuenta
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/gastos" class="nav-fila nav-enlace">Registro de gastos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/consulta-dia" class="nav-fila nav-enlace">Consulta día
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cierres" class="nav-fila nav-enlace">Cierre contable
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Ventas
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/ventas" class="nav-fila nav-enlace">Consultar
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f3" class="nav-fila nav-enlace">Nueva venta
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f2" class="nav-fila nav-enlace">Pepeneo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/faltantes" class="nav-fila nav-enlace">Faltantes
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <a href="/inventario" class="nav-fila nav-enlace">Inventario
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=actual" class="nav-fila nav-enlace">Actual (por lote)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=consolidado" class="nav-fila nav-enlace">Consolidado (por producto)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/movimiento" class="nav-fila nav-enlace">Movimiento de producto
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/sucursales" class="nav-fila nav-enlace">Existencias en sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/traslado" class="nav-fila nav-enlace">Traslado entre sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/extraordinarias" class="nav-fila nav-enlace">Entradas y salidas extraordinarias
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Diccionarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Usuarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/usuarios" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo nav-activo"
+          aria-haspopup="true" aria-expanded="false" aria-current="true">Reportes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/cierre-ventas" class="nav-fila nav-enlace">Cierre de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/detalle-ventas" class="nav-fila nav-enlace">Detalle de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/exportar-ventas" class="nav-fila nav-enlace">Exportar ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Compras
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/cierre" class="nav-fila nav-enlace">Cierre de compras
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/detalle" class="nav-fila nav-enlace">Detalle de compras
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace nav-activo" aria-current="page">Nota
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/clientes" class="nav-fila nav-enlace">Clientes
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/geocercas" class="nav-fila nav-enlace">Geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/productos" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Programa de lealtad
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/lealtad" class="nav-fila nav-enlace">Ahorropuntos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/redencion" class="nav-fila nav-enlace">Puntos redimidos
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/planes-medicos" class="nav-fila nav-enlace">Planes médicos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/promerica" class="nav-fila nav-enlace">Corte pago tarjeta Promerica
+  </a></li>
+</ul></div>
+<div class="nav-item nav-fin" data-nivel="0">
+  <button type="button"
+          class="nav-grupo nav-activo"
+          aria-haspopup="true" aria-expanded="false" aria-current="true">Reunión
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="./ventas.html" class="nav-fila nav-enlace">Ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./clientes-sin-retorno.html" class="nav-fila nav-enlace">Clientes sin retorno
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./domicilio.html" class="nav-fila nav-enlace">Domicilio y geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./margen.html" class="nav-fila nav-enlace">Margen (DG vs CC)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./gastos.html" class="nav-fila nav-enlace">Gastos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./inventario.html" class="nav-fila nav-enlace">Inventario
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./adiuvo.html" class="nav-fila nav-enlace">Adiuvo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./productos.html" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace nav-activo" aria-current="page">Sustituciones
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace nav-activo" aria-current="page">Sustitución Nota
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./monitoreo.html" class="nav-fila nav-enlace">Monitoreo
+  </a></li>
+</ul></div>
+</nav>
+
+      
+      
+      <form action="/sucursal" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="sucursal-header">Sucursal:</label>
+        <select id="sucursal-header" name="suc" class="select select-sm appbar-select max-w-xs" data-buscable
+                onchange="this.form.submit()"
+                hx-get="/sucursal/opciones" hx-trigger="focus once" hx-swap="innerHTML">
+          <option value="FA11" selected>FA11</option>
+        </select>
+        <input type="hidden" name="volver" value="/sustituciones/nota?mes=2026-11">
+        
+      </form>
+
+      <form action="/operador" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="operador-header">Usuario:</label>
+        <span id="operador-select"
+              hx-get="/operador/opciones" hx-trigger="load" hx-swap="innerHTML">
+          <select id="operador-header" name="operador" class="select select-sm appbar-select max-w-40" data-buscable
+                  onchange="this.form.submit()">
+            <option value="" selected>—</option>
+          </select>
+        </span>
+        <input type="hidden" name="volver" value="/sustituciones/nota?mes=2026-11">
+        <span id="operador-aviso"></span>
+      </form>
+
+      <button type="button"
+              class="btn btn-ghost btn-sm btn-square appbar-icon"
+              title="Cambiar tema" aria-label="Cambiar tema"
+              x-data="{ oscuro: document.documentElement.dataset.theme === 'fapro-dark' }"
+              x-on:click="oscuro = !oscuro; const t = oscuro ? 'fapro-dark' : 'fapro'; document.documentElement.dataset.theme = t; document.getElementById('meta-color-scheme').content = oscuro ? 'dark' : 'light'; localStorage.setItem('fapro-theme', t)">
+        <svg x-show="!oscuro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+        <svg x-show="oscuro" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+    
+    
+  </header>
+
+  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+    
+<div class="page-head">
+  <div>
+    <h2>Sustituciones · Nota</h2>
+    <p class="hint">
+      La nota mensual del gerente por sustituciones: doce laboratorios, cada uno
+      con su objetivo, su valoración y la banda del 91 %. El <b>Real</b> es el
+      share en tabletas de esta sucursal; el máximo del mes es
+      0,15.
+    </p>
+  </div>
+</div>
+
+
+
+
+
+
+
+<form id="nota-filtros" data-filtros method="get" action="/sustituciones/nota">
+  
+  <input type="hidden" name="suc" value="FA11">
+
+  <div class="filtros">
+    <label>Mes
+      <input type="month" name="mes" value="2026-11"
+             onchange="event.stopPropagation(); this.form.submit()">
+    </label>
+    <label class="min-w-40">Tipo de usuario
+      <select name="tipo_usuario"
+              onchange="event.stopPropagation(); this.form.submit()">
+        <option value="">— todos —</option>
+        
+        <option value="sucursal">Sucursal</option>
+        
+        <option value="geocerca">Geocerca</option>
+        
+        <option value="call_center">Call Center</option>
+        
+        <option value="app">APP</option>
+        
+      </select>
+    </label>
+
+    <label class="check">
+      <input type="hidden" name="excel" value="0">
+      <input type="checkbox" name="excel" value="1"
+             onchange="event.stopPropagation(); this.form.submit()">
+      Comparar con el Excel (aproximado)
+    </label>
+    <button type="submit" class="btn-primary">Consultar</button>
+    <button type="button" class="btn btn-sm btn-outline" id="nota-actualizar">Actualizar</button>
+  </div>
+</form>
+
+
+<div data-tabla
+     data-vista="nota_sustituciones"
+     data-fuente="/api/tabla/nota_sustituciones"
+     data-alto="calc(100vh - 23rem)"
+     data-fila-alto="44"
+     data-total="12"
+     data-total-exacto="1"
+     data-vacio="No hay plan de sustituciones para ese mes.">
+
+  <div class="tabla-barra">
+    <p class="conteo" data-estado aria-live="polite">1–12 de 12</p>
+    <div data-columnas></div>
+  </div>
+
+  <div class="tabla-marco" data-marco role="region" tabindex="0"
+       aria-label="Nota de sustituciones" style="height: calc(100vh - 23rem)">
+    
+<table role="grid" aria-rowcount="13" aria-busy="false">
+  <caption class="solo-lectores">Nota_sustituciones</caption>
+  <colgroup>
+    
+    <col style="width: 260px">
+    
+    <col style="width: 110px">
+    
+    <col style="width: 110px">
+    
+    <col style="width: 120px">
+    
+    <col style="width: 110px">
+    
+    <col style="width: 110px">
+    
+    <col style="width: 110px">
+    
+  </colgroup>
+  <thead>
+    <tr>
+      
+      <th scope="col"
+          data-clave="laboratorio"
+          data-etiqueta="Laboratorio"
+          data-tipo="badge"
+          data-ancho="260"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="1"
+          data-total="0" aria-sort="ascending"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Laboratorio</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="objetivo"
+          data-etiqueta="Objetivo"
+          data-tipo="texto"
+          data-ancho="110"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Objetivo</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="real"
+          data-etiqueta="Real"
+          data-tipo="texto"
+          data-ancho="110"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Real</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="cumplimiento"
+          data-etiqueta="Cumplimiento"
+          data-tipo="texto"
+          data-ancho="120"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Cumplimiento</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="valoracion"
+          data-etiqueta="Valoración"
+          data-tipo="texto"
+          data-ancho="110"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Valoración</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="resultado"
+          data-etiqueta="Resultado"
+          data-tipo="texto"
+          data-ancho="110"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Resultado</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="nota"
+          data-etiqueta="Nota"
+          data-tipo="texto"
+          data-ancho="110"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Nota</button>
+      </th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      
+      <td class="">Adiuvo</td>
+      
+      <td class="num">59,7 %</td>
+      
+      <td class="num">50,3 %</td>
+      
+      <td class="num">84,2 %</td>
+      
+      <td class="num">7,50 %</td>
+      
+      <td class="num">6,32 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Altian Pharma</td>
+      
+      <td class="num">37,0 %</td>
+      
+      <td class="num">12,5 %</td>
+      
+      <td class="num">33,8 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+      <td class="num">0,15 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Americana (Mintlab)</td>
+      
+      <td class="num">55,3 %</td>
+      
+      <td class="num">25,0 %</td>
+      
+      <td class="num">45,2 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+      <td class="num">0,20 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Gutis</td>
+      
+      <td class="num">53,4 %</td>
+      
+      <td class="num">50,9 %</td>
+      
+      <td class="num">95,4 %</td>
+      
+      <td class="num">0,60 %</td>
+      
+      <td class="num">0,57 %</td>
+      
+      <td class="num">0,57 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Infarma</td>
+      
+      <td class="num">51,0 %</td>
+      
+      <td class="num">46,9 %</td>
+      
+      <td class="num">91,9 %</td>
+      
+      <td class="num">0,60 %</td>
+      
+      <td class="num">0,55 %</td>
+      
+      <td class="num">0,55 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Laboratorio Saval <span class="badge badge-xs">solo sustituido</span></td>
+      
+      <td class="num">29,0 %</td>
+      
+      <td class="num">0,0 %</td>
+      
+      <td class="num">0,0 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Med Pharma</td>
+      
+      <td class="num">37,3 %</td>
+      
+      <td class="num">5,5 %</td>
+      
+      <td class="num">14,8 %</td>
+      
+      <td class="num">0,60 %</td>
+      
+      <td class="num">0,09 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Megalabs</td>
+      
+      <td class="num">56,0 %</td>
+      
+      <td class="num">33,3 %</td>
+      
+      <td class="num">59,5 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+      <td class="num">0,27 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Pharmedic Laboratorios</td>
+      
+      <td class="num">62,0 %</td>
+      
+      <td class="num">31,7 %</td>
+      
+      <td class="num">51,1 %</td>
+      
+      <td class="num">1,50 %</td>
+      
+      <td class="num">0,77 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Selectpharma</td>
+      
+      <td class="num">73,4 %</td>
+      
+      <td class="num">36,6 %</td>
+      
+      <td class="num">49,8 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+      <td class="num">0,22 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Teramed</td>
+      
+      <td class="num">73,2 %</td>
+      
+      <td class="num">100,0 %</td>
+      
+      <td class="num">136,6 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+      <td class="num">0,45 %</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Viatris</td>
+      
+      <td class="num">56,6 %</td>
+      
+      <td class="num">47,6 %</td>
+      
+      <td class="num">84,1 %</td>
+      
+      <td class="num">1,50 %</td>
+      
+      <td class="num">1,26 %</td>
+      
+      <td class="num">0,00 %</td>
+      
+    </tr>
+    
+  </tbody>
+  
+  <tfoot>
+    <tr>
+      
+      <td class=""></td>
+      
+      <td class="num">53,7 %</td>
+      
+      <td class="num">36,7 %</td>
+      
+      <td class="num">68,4 %</td>
+      
+      <td class="num">15,00 %</td>
+      
+      <td class="num">10,86 %</td>
+      
+      <td class="num">1,57 %</td>
+      
+    </tr>
+  </tfoot>
+  
+</table>
+  </div>
+</div>
+
+<h3 class="mt-6">Productos Extras</h3>
+
+<div data-tabla
+     data-vista="nota_extras"
+     data-fuente="/api/tabla/nota_extras"
+     data-alto="380px"
+     data-fila-alto="44"
+     data-total="7"
+     data-total-exacto="1"
+     data-vacio="Sin productos Extras para esta sucursal.">
+
+  <div class="tabla-barra">
+    <p class="conteo" data-estado aria-live="polite">1–7 de 7</p>
+    <div data-columnas></div>
+  </div>
+
+  <div class="tabla-marco" data-marco role="region" tabindex="0"
+       aria-label="Productos Extras" style="height: 380px">
+    
+<table role="grid" aria-rowcount="8" aria-busy="false">
+  <caption class="solo-lectores">Productos Extras</caption>
+  <colgroup>
+    
+    <col style="width: 340px">
+    
+    <col style="width: 110px">
+    
+    <col style="width: 110px">
+    
+    <col style="width: 120px">
+    
+    <col style="width: 110px">
+    
+  </colgroup>
+  <thead>
+    <tr>
+      
+      <th scope="col"
+          data-clave="producto"
+          data-etiqueta="Producto"
+          data-tipo="texto"
+          data-ancho="340"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1" aria-sort="ascending"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Producto</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="objetivo"
+          data-etiqueta="Objetivo"
+          data-tipo="texto"
+          data-ancho="110"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Objetivo</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="real"
+          data-etiqueta="Real"
+          data-tipo="texto"
+          data-ancho="110"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Real</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="cumplimiento"
+          data-etiqueta="Cumplimiento"
+          data-tipo="texto"
+          data-ancho="120"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Cumplimiento</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="estado"
+          data-etiqueta="Estado"
+          data-tipo="badge"
+          data-ancho="110"
+          data-alinear="center"
+          data-ordenable="1"
+          data-html="1"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Estado</button>
+      </th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      
+      <td class="">Cilostazol 100 mg Adiuvo, 28 comprimidos</td>
+      
+      <td class="num">71,5 %</td>
+      
+      <td class="num">69,1 %</td>
+      
+      <td class="num">96,8 %</td>
+      
+      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Esomeprazol 40mg Adiuvo, 1 de 30</td>
+      
+      <td class="num">68,9 %</td>
+      
+      <td class="num">66,6 %</td>
+      
+      <td class="num">96,6 %</td>
+      
+      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Levofloxacina 500mg Adiuvo, 1 de 30</td>
+      
+      <td class="num">71,2 %</td>
+      
+      <td class="num">66,7 %</td>
+      
+      <td class="num">93,7 %</td>
+      
+      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Linagliptina 5mg Adiuvo, 20 tabletas</td>
+      
+      <td class="num">23,3 %</td>
+      
+      <td class="num">5,1 %</td>
+      
+      <td class="num">21,7 %</td>
+      
+      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Nerviovital 25K Injectable, Jeringa prellenada 2ml</td>
+      
+      <td class="num">65,7 %</td>
+      
+      <td class="num">63,2 %</td>
+      
+      <td class="num">96,2 %</td>
+      
+      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Neupentin 300mg, 1 de 20</td>
+      
+      <td class="num">35,0 %</td>
+      
+      <td class="num">43,9 %</td>
+      
+      <td class="num">125,3 %</td>
+      
+      <td class=""><span class="badge badge-xs badge-success">Logrado</span></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="">Quetiapina 100mg Adiuvo, 30 tabletas</td>
+      
+      <td class="num">55,7 %</td>
+      
+      <td class="num">42,9 %</td>
+      
+      <td class="num">76,9 %</td>
+      
+      <td class=""><span class="badge badge-xs badge-ghost">No logrado</span></td>
+      
+    </tr>
+    
+  </tbody>
+  
+  <tfoot>
+    <tr>
+      
+      <td class="">Extras · 1 de 7 logrados → 0,00</td>
+      
+      <td class="num"></td>
+      
+      <td class="num"></td>
+      
+      <td class="num"></td>
+      
+      <td class=""></td>
+      
+    </tr>
+  </tfoot>
+  
+</table>
+  </div>
+</div>
+
+<p class="nota">
+  La nota de la tienda es <b>0,0157</b> de 0,15
+  (10,5 %).
+  
+</p>
+
+
+
+<script>
+  // «Actualizar» vacía el informe recordado en el servidor (cinco minutos) y
+  // recarga la página entera: la tabla la pide el motor, pero el titular —la
+  // nota, los avisos— lo pinta el servidor y se quedaría viejo.
+  (function () {
+    var boton = document.getElementById("nota-actualizar");
+    if (!boton) return;
+    boton.addEventListener("click", function () {
+      var recargar = function () { window.location.reload(); };
+      boton.disabled = true;
+      fetch("/sustituciones/nota/refrescar", { cache: "no-store" }).then(
+        recargar,
+        recargar
+      );
+    });
+  })();
+</script>
+
+  </main>
+
+  <footer class="app-foot">
+    <div class="app-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
+      <span><b>FA Procesos</b> · lectura · sin VPN, sin VM</span>
+      <span class="app-foot-mono">FA11 · /sustituciones/nota</span>
+    </div>
+  </footer>
+</body>
+</html>

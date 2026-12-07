@@ -1,0 +1,7609 @@
+<!doctype html>
+
+<html lang="es" data-theme="fapro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clientes sin retorno · Reunión · FA Procesos</title>
+  <meta name="color-scheme" content="light dark" id="meta-color-scheme">
+  <script>
+    // Aplica la elección guardada antes del primer pintado (sin destello).
+    // Sin elección se sigue la preferencia del sistema.
+    (function () {
+      try {
+        var t = localStorage.getItem("fapro-theme");
+        var oscuro = t ? t === "fapro-dark"
+                       : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute(
+          "data-theme", oscuro ? "fapro-dark" : "fapro");
+        document.getElementById("meta-color-scheme").content =
+          oscuro ? "dark" : "light";
+      } catch (e) { /* sin localStorage se queda el tema por defecto */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./static/app.css?v=1796608958">
+  <script src="./static/htmx.min.js?v=1796608958" defer></script>
+  <script src="./static/alpine.min.js?v=1796608958" defer></script>
+  <script src="./static/nav.js?v=1796608958" defer></script>
+  
+  <script src="./static/buscar_select.js?v=1796608958" defer></script>
+  <script src="./static/ordenar.js?v=1796608958" defer></script>
+  <script src="./static/autocompletar.js?v=1796608958" defer></script>
+</head>
+<body>
+  <header class="appbar sticky top-0 z-30">
+    <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
+      <a href="/" class="brand no-underline">
+        <span class="brand-mark">FA</span>
+        <span>Procesos</span>
+        <span class="brand-sub">· lectura</span>
+      </a>
+
+      
+<nav class="flex flex-1 flex-wrap items-center gap-1 text-sm" aria-label="Principal">
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Principal
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Canjes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/canjes" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/cortes-caja" class="nav-fila nav-enlace">Cortes de caja
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/contabilidad" class="nav-fila nav-enlace">Contabilidad
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/transacciones" class="nav-fila nav-enlace">Transacciones contables
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/caja" class="nav-fila nav-enlace">Caja
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/bancos" class="nav-fila nav-enlace">Bancos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxc" class="nav-fila nav-enlace">CxC
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cxp" class="nav-fila nav-enlace">CxP
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/anticipos" class="nav-fila nav-enlace">Anticipos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/balance-iva" class="nav-fila nav-enlace">Balance IVA
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cambios-cuenta" class="nav-fila nav-enlace">Cambios de cuenta
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/gastos" class="nav-fila nav-enlace">Registro de gastos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/consulta-dia" class="nav-fila nav-enlace">Consulta día
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/contabilidad/cierres" class="nav-fila nav-enlace">Cierre contable
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Ventas
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/ventas" class="nav-fila nav-enlace">Consultar
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f3" class="nav-fila nav-enlace">Nueva venta
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/f2" class="nav-fila nav-enlace">Pepeneo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/faltantes" class="nav-fila nav-enlace">Faltantes
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <a href="/inventario" class="nav-fila nav-enlace">Inventario
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=actual" class="nav-fila nav-enlace">Actual (por lote)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario?modo=consolidado" class="nav-fila nav-enlace">Consolidado (por producto)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/movimiento" class="nav-fila nav-enlace">Movimiento de producto
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/sucursales" class="nav-fila nav-enlace">Existencias en sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/traslado" class="nav-fila nav-enlace">Traslado entre sucursales
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/inventario/extraordinarias" class="nav-fila nav-enlace">Entradas y salidas extraordinarias
+  </a></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Diccionarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Usuarios
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/usuarios" class="nav-fila nav-enlace">Consultar
+  </a></li>
+</ul></li>
+</ul></div>
+<div class="nav-item" data-nivel="0">
+  <button type="button"
+          class="nav-grupo"
+          aria-haspopup="true" aria-expanded="false">Reportes
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="/cierre-ventas" class="nav-fila nav-enlace">Cierre de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/detalle-ventas" class="nav-fila nav-enlace">Detalle de ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/exportar-ventas" class="nav-fila nav-enlace">Exportar ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Compras
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/cierre" class="nav-fila nav-enlace">Cierre de compras
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/compras/detalle" class="nav-fila nav-enlace">Detalle de compras
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </a>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Nota
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/clientes" class="nav-fila nav-enlace">Clientes
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/geocercas" class="nav-fila nav-enlace">Geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/productos" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <button type="button"
+          class="nav-fila nav-disparador"
+          aria-haspopup="true" aria-expanded="false">Programa de lealtad
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha -rotate-90" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="2">
+  <a href="/lealtad" class="nav-fila nav-enlace">Ahorropuntos
+  </a></li>
+<li class="nav-item" data-nivel="2">
+  <a href="/redencion" class="nav-fila nav-enlace">Puntos redimidos
+  </a></li>
+</ul></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/planes-medicos" class="nav-fila nav-enlace">Planes médicos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="/promerica" class="nav-fila nav-enlace">Corte pago tarjeta Promerica
+  </a></li>
+</ul></div>
+<div class="nav-item nav-fin" data-nivel="0">
+  <button type="button"
+          class="nav-grupo nav-activo"
+          aria-haspopup="true" aria-expanded="false" aria-current="true">Reunión
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-flecha" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"/>
+    </svg>
+  </button>
+<ul class="nav-panel" role="group">
+<li class="nav-item" data-nivel="1">
+  <a href="./ventas.html" class="nav-fila nav-enlace">Ventas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./clientes-sin-retorno.html" class="nav-fila nav-enlace nav-activo" aria-current="page">Clientes sin retorno
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./domicilio.html" class="nav-fila nav-enlace">Domicilio y geocercas
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./margen.html" class="nav-fila nav-enlace">Margen (DG vs CC)
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./gastos.html" class="nav-fila nav-enlace">Gastos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./inventario.html" class="nav-fila nav-enlace">Inventario
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./adiuvo.html" class="nav-fila nav-enlace">Adiuvo
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./productos.html" class="nav-fila nav-enlace">Productos
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones.html" class="nav-fila nav-enlace">Sustituciones
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./sustituciones-nota.html" class="nav-fila nav-enlace">Sustitución Nota
+  </a></li>
+<li class="nav-item" data-nivel="1">
+  <a href="./monitoreo.html" class="nav-fila nav-enlace">Monitoreo
+  </a></li>
+</ul></div>
+</nav>
+
+      
+      
+      <form action="/sucursal" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="sucursal-header">Sucursal:</label>
+        <select id="sucursal-header" name="suc" class="select select-sm appbar-select max-w-xs" data-buscable
+                onchange="this.form.submit()"
+                hx-get="/sucursal/opciones" hx-trigger="focus once" hx-swap="innerHTML">
+          <option value="FA11" selected>FA11</option>
+        </select>
+        <input type="hidden" name="volver" value="/reunion/clientes-sin-retorno?limit=200">
+        
+      </form>
+
+      <form action="/operador" method="get" class="flex items-center gap-2">
+        <label class="appbar-label" for="operador-header">Usuario:</label>
+        <span id="operador-select"
+              hx-get="/operador/opciones" hx-trigger="load" hx-swap="innerHTML">
+          <select id="operador-header" name="operador" class="select select-sm appbar-select max-w-40" data-buscable
+                  onchange="this.form.submit()">
+            <option value="" selected>—</option>
+          </select>
+        </span>
+        <input type="hidden" name="volver" value="/reunion/clientes-sin-retorno?limit=200">
+        <span id="operador-aviso"></span>
+      </form>
+
+      <button type="button"
+              class="btn btn-ghost btn-sm btn-square appbar-icon"
+              title="Cambiar tema" aria-label="Cambiar tema"
+              x-data="{ oscuro: document.documentElement.dataset.theme === 'fapro-dark' }"
+              x-on:click="oscuro = !oscuro; const t = oscuro ? 'fapro-dark' : 'fapro'; document.documentElement.dataset.theme = t; document.getElementById('meta-color-scheme').content = oscuro ? 'dark' : 'light'; localStorage.setItem('fapro-theme', t)">
+        <svg x-show="!oscuro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+        <svg x-show="oscuro" x-cloak xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>
+        </svg>
+      </button>
+    </div>
+    
+    
+  </header>
+
+  <main class="app-width px-4 py-6 lg:px-6 lg:py-8">
+    
+<div class="page-head">
+  <div>
+    <h2>Clientes sin retorno — Seguimiento FA11</h2>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 mb-4">
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Total en lista</div>
+    <div class="text-xl font-bold">1,772</div>
+    <div class="text-xs text-base-content/60">Pendientes: 1,388</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Retornaron FA11</div>
+    <div class="text-xl font-bold text-success">233</div>
+    <div class="text-xs text-base-content/60">L 225,790</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Otra sucursal</div>
+    <div class="text-xl font-bold text-info">106</div>
+    <div class="text-xs text-base-content/60">Solo compraron fuera</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Llamados</div>
+    <div class="text-xl font-bold">95</div>
+    <div class="text-xs text-base-content/60">Contestaron: 60 · No: 35</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Llamado → Regresó</div>
+    <div class="text-xl font-bold text-success">38</div>
+    <div class="text-xs text-base-content/60">L 40,566</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Regresó sin llamada</div>
+    <div class="text-xl font-bold text-primary">195</div>
+    <div class="text-xs text-base-content/60">L 185,224</div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 gap-3 sm:grid-cols-3 mb-4">
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Por entrega · Venta local</div>
+    <div class="text-lg font-bold">L 175,518 <span class="text-xs font-normal text-base-content/60">(195 cli.)</span></div>
+    <div class="text-xs text-success">De llamadas: L 29,941 (33 cli.)</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Por entrega · Domicilio</div>
+    <div class="text-lg font-bold">L 47,216 <span class="text-xs font-normal text-base-content/60">(38 cli.)</span></div>
+    <div class="text-xs text-success">De llamadas: L 10,625 (5 cli.)</div>
+  </div>
+  <div class="panel p-3">
+    <div class="text-xs uppercase text-base-content/60">Por entrega · Para recoger</div>
+    <div class="text-lg font-bold">L 3,056 <span class="text-xs font-normal text-base-content/60">(4 cli.)</span></div>
+    <div class="text-xs text-success">De llamadas: L 0 (0 cli.)</div>
+  </div>
+</div>
+
+
+
+<form class="filtros-grid" method="get" action="/reunion/clientes-sin-retorno">
+  <label class="col-span-2">Buscar (código, nombre, teléfono, producto)
+    <input type="search" name="q" value="" placeholder="Ej. Hilda, 97495403, Wegovy…">
+  </label>
+  <label>Categoría
+    <select name="categoria">
+      <option value="">Todas</option>
+      
+      <option value="Oro">Oro</option>
+      
+      <option value="Plata">Plata</option>
+      
+      <option value="VIP">VIP</option>
+      
+    </select>
+  </label>
+  <label>Retorno real (≥ 11 Nov)
+    <select name="retorno">
+      <option value="">Todos</option>
+      
+      <option value="Retorno FA11">Retorno FA11</option>
+      
+      <option value="Otra sucursal">Otra sucursal</option>
+      
+      <option value="Sin retorno">Sin retorno</option>
+      
+    </select>
+  </label>
+  <label>Gestión / Llamada
+    <select name="gestion">
+      <option value="">Todas</option>
+      
+      <option value="Pendiente">Pendiente</option>
+      
+      <option value="Llamado - Regresó">Llamado - Regresó</option>
+      
+      <option value="Regresó sin llamada">Regresó sin llamada</option>
+      
+      <option value="Llamado - No contestó">Llamado - No contestó</option>
+      
+      <option value="Llamado - En otra sucursal">Llamado - En otra sucursal</option>
+      
+      <option value="En otra sucursal">En otra sucursal</option>
+      
+      <option value="Llamado - Otro">Llamado - Otro</option>
+      
+    </select>
+  </label>
+  <label>Por dónde compró
+    <select name="canal">
+      <option value="">Todos</option>
+      
+      <option value="Venta local">Venta local</option>
+      
+      <option value="Domicilio">Domicilio</option>
+      
+      <option value="Para recoger">Para recoger</option>
+      
+    </select>
+  </label>
+  <div class="col-span-full flex flex-wrap items-center gap-2">
+    <button type="submit" class="btn-primary">Filtrar</button>
+    <a class="btn btn-sm btn-outline" href="./clientes-sin-retorno.html">Limpiar</a>
+  </div>
+</form>
+
+<form method="post" action="/reunion/clientes-sin-retorno/lote"
+      class="panel p-3 mt-3 flex flex-wrap items-end gap-3"
+      onsubmit="
+        const filas = document.querySelectorAll('#tabla-reunion tr[data-seleccionada=&quot;1&quot;]');
+        const claves = Array.from(filas).map(tr => tr.getAttribute('data-clave')).filter(Boolean);
+        this.querySelector('input[name=claves]').value = claves.join(',');
+        if (!claves.length) { alert('Marcá al menos un cliente en la tabla.'); return false; }
+      ">
+  <input type="hidden" name="claves" value="">
+  <input type="hidden" name="q" value="">
+  <input type="hidden" name="categoria" value="">
+  <input type="hidden" name="retorno" value="">
+  <input type="hidden" name="filtro_gestion" value="">
+  <input type="hidden" name="canal" value="">
+
+  <label class="text-sm">Categorizar seleccionados como
+    <select name="gestion" class="select select-sm select-bordered mt-1 block">
+      
+      <option value="Pendiente">Pendiente</option>
+      
+      <option value="Llamado - Regresó">Llamado - Regresó</option>
+      
+      <option value="Regresó sin llamada">Regresó sin llamada</option>
+      
+      <option value="Llamado - No contestó">Llamado - No contestó</option>
+      
+      <option value="Llamado - En otra sucursal">Llamado - En otra sucursal</option>
+      
+      <option value="En otra sucursal">En otra sucursal</option>
+      
+      <option value="Llamado - Otro">Llamado - Otro</option>
+      
+    </select>
+  </label>
+  <label class="text-sm flex-1 min-w-48">Nota (opcional)
+    <input type="text" name="nota_gestion" class="input input-sm input-bordered w-full mt-1"
+           placeholder="Ej. Llamado 15/nov, no contestó…">
+  </label>
+  <button type="submit" class="btn btn-sm btn-primary">Aplicar a seleccionados</button>
+</form>
+
+<div id="tabla-reunion" class="tabla-marco mt-4" data-marco role="region" tabindex="0"
+     aria-label="Clientes sin retorno" style="height: calc(100vh - 28rem)">
+  
+<table role="grid" aria-rowcount="1773" aria-busy="false">
+  <caption class="solo-lectores">Reunion_clientes_sin_retorno</caption>
+  <colgroup>
+    
+    <col style="width: 85px">
+    
+    <col style="width: 230px">
+    
+    <col style="width: 70px">
+    
+    <col style="width: 100px">
+    
+    <col style="width: 115px">
+    
+    <col style="width: 130px">
+    
+    <col style="width: 65px">
+    
+    <col style="width: 100px">
+    
+    <col style="width: 120px">
+    
+    <col style="width: 150px">
+    
+    <col style="width: 280px">
+    
+    <col style="width: 200px">
+    
+    <col style="width: 165px">
+    
+    <col style="width: 180px">
+    
+    <col style="width: 220px">
+    
+  </colgroup>
+  <thead>
+    <tr>
+      
+      <th scope="col"
+          data-clave="codigo"
+          data-etiqueta="Código"
+          data-tipo="num"
+          data-ancho="85"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Código</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="cliente"
+          data-etiqueta="Cliente"
+          data-tipo="texto"
+          data-ancho="230"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Cliente</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="categoria"
+          data-etiqueta="Cat."
+          data-tipo="texto"
+          data-ancho="70"
+          data-alinear="center"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Cat.</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="celular"
+          data-etiqueta="Celular"
+          data-tipo="texto"
+          data-ancho="100"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Celular</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="venta_12m_fa11"
+          data-etiqueta="Venta 12m"
+          data-tipo="moneda"
+          data-ancho="115"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1" aria-sort="descending"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Venta 12m</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="retorno_real"
+          data-etiqueta="Retorno ≥ 11 Nov"
+          data-tipo="badge"
+          data-ancho="130"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="1"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Retorno ≥ 11 Nov</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="fa11_facturas"
+          data-etiqueta="Facs"
+          data-tipo="num"
+          data-ancho="65"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Facs</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="fa11_ultima_compra"
+          data-etiqueta="Últ. FA11"
+          data-tipo="texto"
+          data-ancho="100"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Últ. FA11</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="fa11_total"
+          data-etiqueta="Comprado FA11"
+          data-tipo="moneda"
+          data-ancho="120"
+          data-alinear="right"
+          data-ordenable="1"
+          data-html="0"
+          data-total="1"
+          class="num">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Comprado FA11</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="canal_fa11"
+          data-etiqueta="Por dónde compró"
+          data-tipo="texto"
+          data-ancho="150"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Por dónde compró</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="fa11_productos"
+          data-etiqueta="Qué compró en FA11"
+          data-tipo="texto"
+          data-ancho="280"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Qué compró en FA11</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="otras_resumen"
+          data-etiqueta="Otras sucursales ≥ 11 Nov"
+          data-tipo="texto"
+          data-ancho="200"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Otras sucursales ≥ 11 Nov</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="gestion"
+          data-etiqueta="Gestión llamada"
+          data-tipo="badge"
+          data-ancho="165"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="1"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Gestión llamada</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="nota_gestion"
+          data-etiqueta="Nota gestión"
+          data-tipo="texto"
+          data-ancho="180"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Nota gestión</button>
+      </th>
+      
+      <th scope="col"
+          data-clave="observaciones"
+          data-etiqueta="Obs. Excel"
+          data-tipo="texto"
+          data-ancho="220"
+          data-alinear="left"
+          data-ordenable="1"
+          data-html="0"
+          data-total="0"
+          class="">
+        <button type="button" class="tabla-orden" aria-description="Ordenable">Obs. Excel</button>
+      </th>
+      
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      
+      <td class="num">547670</td>
+      
+      <td class="">Hilda González Escoto</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97495403</td>
+      
+      <td class="num">141,221.09</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Compra a nombre de la hija 0801198312680</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1110528</td>
+      
+      <td class="">Maria Del Rosario Mejia Flores</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95344734</td>
+      
+      <td class="num">124,766.64</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Mama del doctor Henry</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">6859</td>
+      
+      <td class="">Ofelia Sanchez Cespedes</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">108,642.83</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Cliente del mercado, manda a comprar con mandaditos, pendiente de investigar a quien le coloca los puntos</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">276020</td>
+      
+      <td class="">Jairo Alexander Miranda Ardon</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88454545</td>
+      
+      <td class="num">88,649.52</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1682</td>
+      
+      <td class="">Angela Wainwright Suazo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99853385</td>
+      
+      <td class="num">71,546.35</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA63 (2f / L 1,679)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1940273020</td>
+      
+      <td class="">Juana Cartagena Cartagena</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33591570</td>
+      
+      <td class="num">63,774.62</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99523249</td>
+      
+      <td class="">Odette Michelle Simon Fiallos</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88901915</td>
+      
+      <td class="num">62,052.02</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">90535</td>
+      
+      <td class="">Oscar Manuel Mencia Juarez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99032333</td>
+      
+      <td class="num">57,986.56</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99659517</td>
+      
+      <td class="">Maura Rodriguez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33064383</td>
+      
+      <td class="num">53,196.30</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">4</td>
+      
+      <td class="">2026-12-02</td>
+      
+      <td class="num">2,335.69</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Carbimen 20mg, 28 comprimidos (1u / L 1,202); Dapagliflozina 10mg IR Adiuvo, 30 tabletas (1u / L 719); Traxil 0.5mg, 30 tabletas (1u / L 272); Alka-Seltzer(ALKA-AD), 1 de 72 tabletas (12u / L 84); Farsental Compuesto, 1 de 100 (9u / L 59)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">493325</td>
+      
+      <td class="">Cielo Del Pilar Perdomo Avila</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99047259</td>
+      
+      <td class="num">53,128.02</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-26</td>
+      
+      <td class="num">310.39</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Broncomed tos, frasco 120ml (1u / L 113); Ibuprofeno 600mg MK, 1 de 50 (8u / L 100); Decalan Chupables Sobres, 1 de 40 (3u / L 57); Domicilio (1u / L 40)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">399766</td>
+      
+      <td class="">Santos Agueda Agueda Espinoza</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96806870</td>
+      
+      <td class="num">49,353.08</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Siempre vienen, colocan ahorropuntos a nombre del hijo, pendiente inventigar ID</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">56182</td>
+      
+      <td class="">Silvia Edith Flores Valladares</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96990830</td>
+      
+      <td class="num">47,507.62</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">65642</td>
+      
+      <td class="">Gabina De Jesus Valdez Gutierrez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33916015</td>
+      
+      <td class="num">47,436.57</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99836357</td>
+      
+      <td class="">Josafa Oscar Flores Zuniga</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99209379</td>
+      
+      <td class="num">45,145.64</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2096210509</td>
+      
+      <td class="">La Policlinica S.A</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32609660</td>
+      
+      <td class="num">42,574.95</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">2</td>
+      
+      <td class="">2026-12-03</td>
+      
+      <td class="num">3,270.05</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Vancomicina Vitalis (Vanbiotic) 500mg, vial 10ml (4u / L 2,103); Vancomicina Americana, vial 10ml (3u / L 1,087); Domicilio (2u / L 80)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">175113</td>
+      
+      <td class="">Merary Fernanda Gonzales Espinal</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94057379</td>
+      
+      <td class="num">40,379.04</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">116342842</td>
+      
+      <td class="">Olivia Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98510445</td>
+      
+      <td class="num">40,031.36</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99753226</td>
+      
+      <td class="">Nery Daniel Godoy Pagoada</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">39,628.47</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99468343</td>
+      
+      <td class="">Isabel Matute Avila</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98416053</td>
+      
+      <td class="num">36,211.02</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">3</td>
+      
+      <td class="">2026-11-19</td>
+      
+      <td class="num">2,572.77</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Neurobion 25K Injectable Tri-Pack (2u / L 1,642); Tegaderm + Pad 9cm x 25cm, unidad (6u / L 511); Domicilio (2u / L 80); Esparadrapo Plastico (Transpore) 2x10, 1 de 6 (1u / L 74); Aposito 6x5 (gasa con algodon), unidad (5u / L 62)</td>
+      
+      <td class="">FA18 (1f / L 1,446)</td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2775953</td>
+      
+      <td class="">Erika Paola Amaya Silva</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">127274105</td>
+      
+      <td class="num">35,120.20</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99432508</td>
+      
+      <td class="">Felix Amadeo Fonseca Barahona</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33079243</td>
+      
+      <td class="num">35,031.85</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-24</td>
+      
+      <td class="num">823.08</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Gotabiotic Plus Oftalmico, frasco de 5ml (1u / L 476); Bronax Solucion Oftalmica, frasco 5ml (1u / L 347)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class="">Cliente doctor Henry</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">48157</td>
+      
+      <td class="">Jessy Carolina Sierra Sorto</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">31780551</td>
+      
+      <td class="num">34,481.20</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-23</td>
+      
+      <td class="num">97.56</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Tioflex, 1 de 20 sachets bebibles (2u / L 98)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99698572</td>
+      
+      <td class="">Jose Manuel Bueso Escoto</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">33,800.55</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2088236872</td>
+      
+      <td class="">Mirian Morales Valeriano</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96519848</td>
+      
+      <td class="num">33,261.27</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99752854</td>
+      
+      <td class="">Norman Reinieri Medina Larios</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99286354</td>
+      
+      <td class="num">33,215.50</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">2</td>
+      
+      <td class="">2026-11-24</td>
+      
+      <td class="num">524.62</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Budesonida 0.5 mg/ml Adiuvo, 1 de 4 sobres (1u / L 250); Enterogermina 2 Billones, 1 de 10 viales bebibles (3u / L 154); Cetirizina 10mg Adiuvo, 1 de 100 tabletas (10u / L 88); Sertal Compuesto, 1 de 200 (2u / L 23); Acetaminofen 500mg MK, 1 de 100 (4u / L 10)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99816676</td>
+      
+      <td class="">Pompilio Arrazola Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97601844</td>
+      
+      <td class="num">32,704.64</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99515084</td>
+      
+      <td class="">Otilia Acosta Medina</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99512233</td>
+      
+      <td class="num">32,492.80</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99429143</td>
+      
+      <td class="">Iris Yessenia Borjas Sanchez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96850044</td>
+      
+      <td class="num">31,944.85</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">3</td>
+      
+      <td class="">2026-12-04</td>
+      
+      <td class="num">3,443.23</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Amino B Complex Jarabe, frasco de 120ml (1u / L 763); Pediasure Supersonic Chocolate, lata 400g (1u / L 665); Enqiovit Q10, 30 capsulas (2u / L 624); Biotos Inmune Pediatrico Jarabe, frasco 120ml (1u / L 420); Sertal Compuesto, 1 de 200 (30u / L 341)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2113718</td>
+      
+      <td class="">Kenet Alejandro Rivera Mejia</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89415761</td>
+      
+      <td class="num">31,833.06</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA99 (1f / L 230)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1111413</td>
+      
+      <td class="">Maria Castorina Turcios Lopez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99695109</td>
+      
+      <td class="num">30,411.77</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-14</td>
+      
+      <td class="num">805.03</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Bisobloc 5mg, 30 tabletas (1u / L 805)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969405062</td>
+      
+      <td class="">Edali Funes Euceda</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32851207</td>
+      
+      <td class="num">29,615.11</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1963075972</td>
+      
+      <td class="">Jorge Alberto Zepeda Aguilar</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">29,593.00</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99467099</td>
+      
+      <td class="">Isabel Reinaldo Flores Oliva</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97201257</td>
+      
+      <td class="num">29,451.63</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA18 (1f / L 2,145)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">434434</td>
+      
+      <td class="">Lirio Evangelina Munguia Barahona</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99761242</td>
+      
+      <td class="num">28,870.82</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">511596</td>
+      
+      <td class="">Nadia Gisela Rivera Ortiz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33024310</td>
+      
+      <td class="num">27,253.43</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953346463</td>
+      
+      <td class="">Hector Rene Rivera</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33875450</td>
+      
+      <td class="num">26,896.02</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA91 (1f / L 776)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">340476</td>
+      
+      <td class="">Fernando Yarely Gomez Cruz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97683679</td>
+      
+      <td class="num">26,823.94</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA57 (2f / L 1,885), FA06 (2f / L 426)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99678773</td>
+      
+      <td class="">Candy Maria Varela Morales</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98704935</td>
+      
+      <td class="num">26,519.08</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953401143</td>
+      
+      <td class="">Maria Del Carmen Sanchez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98960682</td>
+      
+      <td class="num">26,359.86</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1717843</td>
+      
+      <td class="">Libio Maclin Lacico</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98133025</td>
+      
+      <td class="num">25,202.72</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">90278</td>
+      
+      <td class="">Dina Maribel Garcia Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99517407</td>
+      
+      <td class="num">25,196.40</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA91 (2f / L 224)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99703260</td>
+      
+      <td class="">Jose Ermilo Manzanares Mendoza</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95521099</td>
+      
+      <td class="num">24,824.10</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99817595</td>
+      
+      <td class="">Elva Yadira Diaz Valle</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">24,531.44</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969449318</td>
+      
+      <td class="">Angela Rosa Ramirez Suazo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96027121</td>
+      
+      <td class="num">24,381.77</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2111033</td>
+      
+      <td class="">Lucila Ortiz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">24,246.64</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">240194</td>
+      
+      <td class="">Ligia Vanessa Escoto Mencia</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96730704</td>
+      
+      <td class="num">24,086.14</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">116529406</td>
+      
+      <td class="">Lisbeth Johana Arrazola Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">22,302.22</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1051590</td>
+      
+      <td class="">Veronica Michelle Rodriguez Silva</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95591995</td>
+      
+      <td class="num">22,228.94</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">32766</td>
+      
+      <td class="">Nolvia Maribel Guzman Escobar</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97969287</td>
+      
+      <td class="num">21,631.06</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1119720</td>
+      
+      <td class="">Hospital San Jorge</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">87651490</td>
+      
+      <td class="num">21,522.89</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953355847</td>
+      
+      <td class="">Maria Gisela Giron Romero</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99563559</td>
+      
+      <td class="num">21,349.64</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA29 (1f / L 742)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1944004889</td>
+      
+      <td class="">Cintia Geraldina Garcia</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99857103</td>
+      
+      <td class="num">21,181.95</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-11</td>
+      
+      <td class="num">2,813.04</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Dormilam 10mg, 30 comprimidos (1u / L 963); Nido Deslactosada Crecimiento 1+, bolsa 2 Kg (1u / L 737); Haloperidol 5mg Imedikal, 30 tabletas (2u / L 636); Rebasin 2mg, 1 de 30 tabletas (30u / L 477)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2088253494</td>
+      
+      <td class="">Ivania Grissell Morales Peña</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88771138</td>
+      
+      <td class="num">20,560.41</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1119453</td>
+      
+      <td class="">Luis Alonzo Rudalez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98839412</td>
+      
+      <td class="num">20,285.74</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99673516</td>
+      
+      <td class="">Telma Obdulia Pavon Ramos</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">93618887</td>
+      
+      <td class="num">20,279.29</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">466215</td>
+      
+      <td class="">Emir Leonidas Alvarado Matute</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89930076</td>
+      
+      <td class="num">20,065.11</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-24</td>
+      
+      <td class="num">173.55</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Mencetamol 1g Solucion Oral, 1 de 100 sobres (5u / L 174)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2088168933</td>
+      
+      <td class="">Gloria De Jesus Meza Lagos</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96457827</td>
+      
+      <td class="num">19,466.58</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">515099</td>
+      
+      <td class="">Gina Davila</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92916106</td>
+      
+      <td class="num">19,444.34</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1118964</td>
+      
+      <td class="">Irika Yaquelin Vasquez Ortiz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33611771</td>
+      
+      <td class="num">19,348.53</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1754871</td>
+      
+      <td class="">Leticia Bogran</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99040178</td>
+      
+      <td class="num">19,274.05</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-warning">Llamado - No contestó</span></td>
+      
+      <td class="">No contestó / buzón</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99803434</td>
+      
+      <td class="">Olga Marina Espinoza Cerrato</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95976916</td>
+      
+      <td class="num">18,929.06</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1940259190</td>
+      
+      <td class="">Carol Dalila Meza Lainez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88006009</td>
+      
+      <td class="num">18,761.85</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99670017</td>
+      
+      <td class="">Marco Antonio Valeriano Figueroa</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33985079</td>
+      
+      <td class="num">18,688.54</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">132678</td>
+      
+      <td class="">Alba Luz Vega Alvarado</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33141091</td>
+      
+      <td class="num">18,684.34</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">493269</td>
+      
+      <td class="">Vera Lucia Diaz Bonilla</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94453011</td>
+      
+      <td class="num">18,675.21</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">2</td>
+      
+      <td class="">2026-11-23</td>
+      
+      <td class="num">3,541.79</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Claribac 250mg suspension, frasco 50ml (1u / L 777); Mucosolvan jarabe, frasco de 120ml (1u / L 497); Zyrtec Solucion 1%, frasco 60ml (1u / L 420); Betam Jarabe, frasco 120ml (1u / L 392); Perenterol 250mg, 1 de 50 sobres (5u / L 312)</td>
+      
+      <td class="">FA01 (1f / L 497)</td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953425126</td>
+      
+      <td class="">Mario Rene Palma Ortiz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99956883</td>
+      
+      <td class="num">18,665.90</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953311428</td>
+      
+      <td class="">Mirian Del Carmen Bueno Barrios</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99677489</td>
+      
+      <td class="num">18,352.43</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">5</td>
+      
+      <td class="">2026-12-05</td>
+      
+      <td class="num">2,325.58</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Bioyetin 2,000UI, Frasco® (12u / L 2,060); Ibuprofeno 600mg MK Liqui-Gels, 1 de 50 (10u / L 192); Herbal Essences Shampoo Aceite de Ricino y Granada (Prolongalos), 1 Litro (2u / L 73)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">13285</td>
+      
+      <td class="">Felicita Arias Arias</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99357422</td>
+      
+      <td class="num">18,352.10</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99706314</td>
+      
+      <td class="">Yenny Judith Lopez Maldonado</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97101389</td>
+      
+      <td class="num">18,294.72</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-17</td>
+      
+      <td class="num">38.84</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Shampoo Herbal Essences Manzanilla, frasco 865ml (1u / L 39)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2087998334</td>
+      
+      <td class="">Wilfredo Aguilar Maldonado</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33892530</td>
+      
+      <td class="num">18,160.80</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99734206</td>
+      
+      <td class="">Karen Lily Ordoñez Funez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95006989</td>
+      
+      <td class="num">18,087.62</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2113091</td>
+      
+      <td class="">Ronald Danilo Leiva Irias</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92752656</td>
+      
+      <td class="num">18,067.27</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA63 (1f / L 4,523)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">116350448</td>
+      
+      <td class="">Lilian Yohana Andino</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94928173</td>
+      
+      <td class="num">17,937.59</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953436086</td>
+      
+      <td class="">Maria Francisca Avila Jimenez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32196606</td>
+      
+      <td class="num">17,923.09</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-secondary">Llamado - Otro</span></td>
+      
+      <td class="">Atendió; indicó que comprará próximamente</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">67545</td>
+      
+      <td class="">Jose Angel Oyuela Alvarez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97004280</td>
+      
+      <td class="num">17,865.05</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-19</td>
+      
+      <td class="num">443.27</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Irbesartan 150mg Calox, 28 tabletas (1u / L 443)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969320389</td>
+      
+      <td class="">Norma Sulema Moya</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95646850</td>
+      
+      <td class="num">17,698.24</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99803718</td>
+      
+      <td class="">Jorge Arecio Flores Monjarrez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96777307</td>
+      
+      <td class="num">17,632.99</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-12-03</td>
+      
+      <td class="num">260.45</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Amoxicilina+Acido Clavulanico 875/125mg Adiuvo (Koact), 1 de 15 (5u / L 189); Ibuprofeno 600mg Adiuvo, 1 de 100 tabletas recubiertas (10u / L 72)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2089667355</td>
+      
+      <td class="">Saida Leticia Gomez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95086639</td>
+      
+      <td class="num">17,609.92</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">10846</td>
+      
+      <td class="">Maria Concepcion Rojas Escalante</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">31782015</td>
+      
+      <td class="num">17,522.60</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA10 (2f / L 509)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">77126</td>
+      
+      <td class="">Maria Del Rosario Montoya Avila</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">17,514.92</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2113886</td>
+      
+      <td class="">Delmi Amparo Henriquez Servellon</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">197516248</td>
+      
+      <td class="num">17,374.78</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">553019</td>
+      
+      <td class="">Litza Maribel Bustillo Discua</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32017571</td>
+      
+      <td class="num">17,290.31</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969462297</td>
+      
+      <td class="">Ruben Galvez Rubios</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96506599</td>
+      
+      <td class="num">17,240.39</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1296756</td>
+      
+      <td class="">Jose Fermin Alvarez Sanchez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98067355</td>
+      
+      <td class="num">17,058.44</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">2</td>
+      
+      <td class="">2026-11-27</td>
+      
+      <td class="num">1,737.35</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Vaxtifen 20/160mg, 30 tabletas (1u / L 1,257); Ciprofibrato 100mg Adiuvo, 30 tabletas (2u / L 480)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1689472</td>
+      
+      <td class="">Pedro Tiburcio Corrales</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97190490</td>
+      
+      <td class="num">17,000.42</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">506722</td>
+      
+      <td class="">Vilma Zuniga Castro</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89988558</td>
+      
+      <td class="num">16,816.46</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">479167</td>
+      
+      <td class="">Margoth Alejandra Argueta Escobar</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94303811</td>
+      
+      <td class="num">16,788.83</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA10 (3f / L 921)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">133949</td>
+      
+      <td class="">Reina Elizabeth Orellana Ponce</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33646345</td>
+      
+      <td class="num">16,732.67</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA70 (1f / L 82)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953405463</td>
+      
+      <td class="">Daisy Marlene Gomez Lainez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95749855</td>
+      
+      <td class="num">16,720.32</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2114776</td>
+      
+      <td class="">Efrain Zambrano</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97305363</td>
+      
+      <td class="num">16,587.74</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2096143508</td>
+      
+      <td class="">Suyapa Veronica Acosta Mendez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94910989</td>
+      
+      <td class="num">16,558.41</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-11</td>
+      
+      <td class="num">1,273.94</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Exforge HCT 10/320/25mg, 28 comprimidos (1u / L 1,234); Domicilio M (1u / L 40)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">538478</td>
+      
+      <td class="">Jose Aristides Rosa Barahona</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99750560</td>
+      
+      <td class="num">16,454.84</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969348583</td>
+      
+      <td class="">Delmi Carina Ordonez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95120236</td>
+      
+      <td class="num">16,305.99</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">2</td>
+      
+      <td class="">2026-12-03</td>
+      
+      <td class="num">877.06</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Etoricoxib 120mg Adiuvo, 1 de 100 tabletas (10u / L 342); Dermacover Baby Crema, tubo 60g (1u / L 276); Diclo-Carminativa Roll-on, frasco 60ml (2u / L 259)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99591334</td>
+      
+      <td class="">Maria Maricela Alvarez Alvarez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97878699</td>
+      
+      <td class="num">15,993.44</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA102 (1f / L 1,056)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Llamado - En otra sucursal</span></td>
+      
+      <td class="">Indicó que compró en otra sucursal</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99555447</td>
+      
+      <td class="">German Arturo Fonseca Valladares</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97808220</td>
+      
+      <td class="num">15,757.48</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">19050</td>
+      
+      <td class="">Lidia Hortensia Herrera Perez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97529484</td>
+      
+      <td class="num">15,744.69</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-12</td>
+      
+      <td class="num">2,241.36</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">N-Clozapina 100mg, 30 tabletas (4u / L 2,201); Domicilio (1u / L 40)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1116347</td>
+      
+      <td class="">Katerine Dariela Ordoñez Silva</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98143786</td>
+      
+      <td class="num">15,694.41</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">3</td>
+      
+      <td class="">2026-12-03</td>
+      
+      <td class="num">4,017.64</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Isomil IQ Plus Immunify 2, lata 850g (2u / L 2,451); Glisulin 1000 XR, 30 tabletas (1u / L 788); Emma, 28 tabletas (1u / L 659); Domicilio (3u / L 120)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2113128</td>
+      
+      <td class="">Angel David Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98440008</td>
+      
+      <td class="num">15,668.15</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-19</td>
+      
+      <td class="num">3,003.63</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Tamsulosina 0.4mg+Dutasterida 0.5mg Adiuvo, 30 capsulas (3u / L 1,652); Exforge HCT 5/160/25mg, 28 comprimidos (1u / L 1,351)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2088081498</td>
+      
+      <td class="">Maria De Jesus Aguilar Garcia</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97380694</td>
+      
+      <td class="num">15,570.43</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">322806</td>
+      
+      <td class="">Estefani Yulisa Rodriguez Medina</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">31913148</td>
+      
+      <td class="num">15,541.74</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-22</td>
+      
+      <td class="num">747.09</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Eucerin Protector Solar Hydro Fluid FPS 50+ Tono Claro, frasco 50ml (1u / L 707); Domicilio (1u / L 40)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">39807</td>
+      
+      <td class="">Carlos Raul Alvarado Enamorado</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97835695</td>
+      
+      <td class="num">15,510.86</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99527452</td>
+      
+      <td class="">Donatila Alvarez Alvarez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95363299</td>
+      
+      <td class="num">15,458.34</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99492228</td>
+      
+      <td class="">Noemi Suyapa Zeron Martinez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33806396</td>
+      
+      <td class="num">15,388.72</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-12-04</td>
+      
+      <td class="num">56.93</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Suero Oral Vitaminado Ancalmo Fresa, 1 de 54 sobres (5u / L 30); Suero Oral Vitaminado Ancalmo Naranja, 1 de 54 sobres (5u / L 27)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2088059335</td>
+      
+      <td class="">Carlos Gilberto Marquez Calix</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">31810741</td>
+      
+      <td class="num">15,336.53</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2115000</td>
+      
+      <td class="">Mavin Javier Flores</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98755391</td>
+      
+      <td class="num">15,304.96</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953438824</td>
+      
+      <td class="">Pedro Nolasco Almendares Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97177697</td>
+      
+      <td class="num">14,994.46</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1112240</td>
+      
+      <td class="">Jose Augusto Arteaga Anariba</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92040092</td>
+      
+      <td class="num">14,858.48</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99552819</td>
+      
+      <td class="">Santos Gorge Rivas Alvarez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94400787</td>
+      
+      <td class="num">14,750.27</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-23</td>
+      
+      <td class="num">2,323.02</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Avamys Spray Nasal, 120 dosis (1u / L 1,077); Escitalopram 10mg Adiuvo, 30 comprimidos (1u / L 632); Deretual 30mg, 1 de 10 comprimidos (5u / L 614)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99788058</td>
+      
+      <td class="">Nora Elizabeth Spilsbury Irias</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99967588</td>
+      
+      <td class="num">14,670.62</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">90793</td>
+      
+      <td class="">Sandra Janeth Sauceda Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32040068</td>
+      
+      <td class="num">14,557.15</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1045314</td>
+      
+      <td class="">Ana Maria Vasquez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99108309</td>
+      
+      <td class="num">14,539.47</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2119516</td>
+      
+      <td class="">Bernardo Galo Suazo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97422216</td>
+      
+      <td class="num">14,484.42</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2090332981</td>
+      
+      <td class="">Leonel Alberto Rodriguez Flores</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">93649843</td>
+      
+      <td class="num">14,198.02</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1114087</td>
+      
+      <td class="">Jose Francisco Flores Peña</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98261649</td>
+      
+      <td class="num">14,188.56</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99689835</td>
+      
+      <td class="">Cecilio Varela Andino</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94911617</td>
+      
+      <td class="num">14,157.99</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-12</td>
+      
+      <td class="num">1,294.88</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Jardianz Duo 12.5/1000 mg, 60 tabletas (1u / L 1,295)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">453261</td>
+      
+      <td class="">Belkis borjas</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98212584</td>
+      
+      <td class="num">13,926.99</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-25</td>
+      
+      <td class="num">1,794.00</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Rivaroxaban 20mg Adiuvo, 28 tabletas (2u / L 1,794)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">155393</td>
+      
+      <td class="">Marlene Sule Andino Andino</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89217087</td>
+      
+      <td class="num">13,920.23</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA50 (1f / L 592)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99454988</td>
+      
+      <td class="">Luis Amilcar Ponce Alvarenga</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">87397631</td>
+      
+      <td class="num">13,872.01</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953409131</td>
+      
+      <td class="">Xiomara Orbelinda Martinez Banegas</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99362452</td>
+      
+      <td class="num">13,867.08</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1851557072</td>
+      
+      <td class="">Jose Lorenzo Gomez Vaquedano</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99864878</td>
+      
+      <td class="num">13,651.09</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">23672</td>
+      
+      <td class="">Mauro Lagos Portillo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99586758</td>
+      
+      <td class="num">13,632.39</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">339893</td>
+      
+      <td class="">Andrea Michelle Valladares Flores</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32782916</td>
+      
+      <td class="num">13,616.06</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">64908</td>
+      
+      <td class="">Aylin Onelia Orellana Guzman</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98813576</td>
+      
+      <td class="num">13,614.58</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-12-05</td>
+      
+      <td class="num">1,417.88</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Jardianz Duo 12.5/1000 mg, 60 tabletas (1u / L 1,418)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2099631431</td>
+      
+      <td class="">Dayana Michell Cubas</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98249861</td>
+      
+      <td class="num">13,594.40</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2098658659</td>
+      
+      <td class="">Wuilmer Rolando Avilez Andino</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97138872</td>
+      
+      <td class="num">13,573.13</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-30</td>
+      
+      <td class="num">679.84</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Dormilam 10mg, 30 comprimidos (1u / L 680)</td>
+      
+      <td class="">FA10 (1f / L 4,235)</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2087865676</td>
+      
+      <td class="">Adriana Isabel Molina Gomez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">93397973</td>
+      
+      <td class="num">13,506.12</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969405334</td>
+      
+      <td class="">Denis Javier Gomez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32385536</td>
+      
+      <td class="num">13,428.15</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99572518</td>
+      
+      <td class="">Mercedes Cruz Sanchez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96844179</td>
+      
+      <td class="num">13,352.83</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953441542</td>
+      
+      <td class="">Roger Humberto Ayala Orellana</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95450988</td>
+      
+      <td class="num">13,197.98</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2088402721</td>
+      
+      <td class="">Allan David Carranza Banegas</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95516945</td>
+      
+      <td class="num">13,050.00</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2111587</td>
+      
+      <td class="">Yenni Aracely Vargas Montoya</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95312119</td>
+      
+      <td class="num">12,972.34</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99757247</td>
+      
+      <td class="">Hilda Escoto Moreno</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97495403</td>
+      
+      <td class="num">12,899.92</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">399050</td>
+      
+      <td class="">Zoila Consuelo Bertrand Calix</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88394447</td>
+      
+      <td class="num">12,809.09</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1939998535</td>
+      
+      <td class="">Mary Ivette Asfura Zablah</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99852749</td>
+      
+      <td class="num">12,782.88</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA50 (1f / L 1,103)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">475867</td>
+      
+      <td class="">Yessica Lorena Murillo Jacome</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98463072</td>
+      
+      <td class="num">12,755.41</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2088063704</td>
+      
+      <td class="">Alex David Martinez Pineda</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97831024</td>
+      
+      <td class="num">12,750.69</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969380181</td>
+      
+      <td class="">Erick Alexander Medina Nolasco</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98775401</td>
+      
+      <td class="num">12,692.49</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">77360</td>
+      
+      <td class="">Alvan Francisco Malta Fernanadez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99448431</td>
+      
+      <td class="num">12,668.06</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">473338</td>
+      
+      <td class="">Keyla Tamar Abrego Valenzuela</td>
+      
+      <td class="">Oro</td>
+      
+      <td class="">31464186</td>
+      
+      <td class="num">12,573.95</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1940337130</td>
+      
+      <td class="">Evelin Leticia Funez Vasquez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95017076</td>
+      
+      <td class="num">12,510.61</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-12-01</td>
+      
+      <td class="num">679.80</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Artrait 10mg, 4 Tabletas (2u / L 680)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2110768</td>
+      
+      <td class="">Maria Esther Ordoñez Ordoñez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">12,467.66</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">557000</td>
+      
+      <td class="">Percy Graciela Rubio</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96371760</td>
+      
+      <td class="num">12,396.81</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99823867</td>
+      
+      <td class="">Alvaro Daniel Garcia Guevara</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97426866</td>
+      
+      <td class="num">12,396.34</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">2</td>
+      
+      <td class="">2026-11-15</td>
+      
+      <td class="num">428.38</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Amoxicilina+Acido Clavulanico 400/57mg Adiuvo, frasco 70ml (1u / L 374); Termo Kids Stitch Verde Menta 14onz, CTBJ-DDLS3 (1u / L 55)</td>
+      
+      <td class="">FA02 (1f / L 660)</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">365557</td>
+      
+      <td class="">Rolando Jose Argeñal Flores</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99877600</td>
+      
+      <td class="num">12,320.53</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">2</td>
+      
+      <td class="">2026-11-26</td>
+      
+      <td class="num">336.72</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Enantyum Plus, 1 de 100 comprimidos (6u / L 256); Colipax, 1 de 30 grageas (6u / L 81)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2114178</td>
+      
+      <td class="">Eduaro Baquedano</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98995511</td>
+      
+      <td class="num">12,259.58</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953459069</td>
+      
+      <td class="">Daniel De Jesus Euceda Pineda</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92063790</td>
+      
+      <td class="num">12,255.97</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-12</td>
+      
+      <td class="num">996.06</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Siprotec 80mg, 30 comprimidos (1u / L 996)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953291773</td>
+      
+      <td class="">Sonia Sussmann Castellon</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97490558</td>
+      
+      <td class="num">12,115.86</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2113978</td>
+      
+      <td class="">Corina Andrade Hernandez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89270456</td>
+      
+      <td class="num">12,110.64</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">419655</td>
+      
+      <td class="">Yolanda Elizabeth Funes Escalante</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97019484</td>
+      
+      <td class="num">12,099.51</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99726067</td>
+      
+      <td class="">Olga Mery Ramirez Carcamo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">94910893</td>
+      
+      <td class="num">12,075.22</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA99 (2f / L 1,949)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953435930</td>
+      
+      <td class="">Gladys Marlene Nuñez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95500966</td>
+      
+      <td class="num">12,047.39</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99815199</td>
+      
+      <td class="">Guada Lupe Zuniga Juarez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96097911</td>
+      
+      <td class="num">12,023.73</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1068645</td>
+      
+      <td class="">Jabier Aguilar</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89279178</td>
+      
+      <td class="num">11,994.89</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA06 (1f / L 634)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2115841</td>
+      
+      <td class="">Kenia Flores Turcios</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88277684</td>
+      
+      <td class="num">11,935.93</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1953369063</td>
+      
+      <td class="">Cristian Abel Maldonado Matheu</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32548085</td>
+      
+      <td class="num">11,924.86</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99566733</td>
+      
+      <td class="">Eber Josue Arrazola Izaguirre</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89867963</td>
+      
+      <td class="num">11,852.50</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99648396</td>
+      
+      <td class="">Oscar Orellana Avila Orellana</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99576393</td>
+      
+      <td class="num">11,774.96</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99758001</td>
+      
+      <td class="">Fernando Escaño Cruz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">87714755</td>
+      
+      <td class="num">11,722.35</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99404805</td>
+      
+      <td class="">Byron Joel Barahona Carcamo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96279604</td>
+      
+      <td class="num">11,634.44</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">520149</td>
+      
+      <td class="">Meylin Alexadra Reconco Colindres</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99953512</td>
+      
+      <td class="num">11,590.63</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-14</td>
+      
+      <td class="num">46.75</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Fungifar Solucion, frasco 28ml (1u / L 47)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">7004</td>
+      
+      <td class="">Cristino Salinas Rodriguez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96374664</td>
+      
+      <td class="num">11,551.55</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-12-02</td>
+      
+      <td class="num">1,531.94</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Insulina Tresiba Flextouch, jeringa 3ml® (2u / L 1,532)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2117419</td>
+      
+      <td class="">Idalia Amparo Arriaga Jimenez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92195789</td>
+      
+      <td class="num">11,547.71</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1111139</td>
+      
+      <td class="">Maria Antonia Martinez Romero</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99815041</td>
+      
+      <td class="num">11,471.18</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">395516</td>
+      
+      <td class="">Magda Ivon Lagos Raudales</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98959257</td>
+      
+      <td class="num">11,433.69</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2116316</td>
+      
+      <td class="">Gerson Daniel Hernandez Martinez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88456108</td>
+      
+      <td class="num">11,384.62</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99417451</td>
+      
+      <td class="">Jairo Adalid Aleman Solis</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99734959</td>
+      
+      <td class="num">11,321.91</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA73 (1f / L 2,635)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">167409</td>
+      
+      <td class="">Oristela Lopez Escober</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99917994</td>
+      
+      <td class="num">11,228.12</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1851468604</td>
+      
+      <td class="">Gloria Esperanza Villalta</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92819442</td>
+      
+      <td class="num">11,201.26</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-24</td>
+      
+      <td class="num">1,604.34</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Neurobion 25K Injectable, jeringa de 2ml (2u / L 781); Diclosona Injectable, jeringa 5ml (2u / L 452); Reversal Cort, 1 de 20 tabletas (10u / L 371)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99529399</td>
+      
+      <td class="">Santos Luisa Ramirez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96485692</td>
+      
+      <td class="num">11,096.29</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969449539</td>
+      
+      <td class="">Aristides Moreno Connor</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99700209</td>
+      
+      <td class="num">11,093.68</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99582132</td>
+      
+      <td class="">Erlin Rudery Reyes Diaz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97087386</td>
+      
+      <td class="num">11,023.16</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-13</td>
+      
+      <td class="num">893.56</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Olmesartan+Amlodipina 40/5mg Adiuvo, 30 tabletas (1u / L 487); Bisopress 5mg, 30 tabletas (1u / L 407)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2087836566</td>
+      
+      <td class="">Santiago Ochoa Funez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92013500</td>
+      
+      <td class="num">11,011.84</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99723948</td>
+      
+      <td class="">Osman Fabrizio Sanchez Cardona</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33947304</td>
+      
+      <td class="num">11,004.11</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1962889788</td>
+      
+      <td class="">Tania Lizeth Matamoros Alfaro</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98525719</td>
+      
+      <td class="num">10,944.96</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA01 (1f / L 2,024)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2117782</td>
+      
+      <td class="">Maria Flora Paz</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99370128</td>
+      
+      <td class="num">10,898.33</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">5</td>
+      
+      <td class="">2026-12-02</td>
+      
+      <td class="num">5,103.51</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Krytan Tek Ofteno, frasco 5ml (2u / L 1,793); Insulina Tresiba Flextouch, jeringa 3ml® (2u / L 1,531); Lactulax Jarabe, frasco de 240ml (1u / L 628); Diflah 1000mg Adiuvo, 30 tabletas (1u / L 410); Solex &amp;#34;D&amp;#34; Solucion Oftalmica, frasco 15ml (1u / L 390)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-primary">Regresó sin llamada</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2089699267</td>
+      
+      <td class="">Claudia Yamileth Castillo Amador</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">89193759</td>
+      
+      <td class="num">10,806.13</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99578850</td>
+      
+      <td class="">Santos Padilla Gutierrez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33372288</td>
+      
+      <td class="num">10,757.07</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1966276595</td>
+      
+      <td class="">Jansy Gerardo Avila Castillo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class=""></td>
+      
+      <td class="num">10,743.72</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1068542</td>
+      
+      <td class="">Santos Nicanor Calix Luque</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99704031</td>
+      
+      <td class="num">10,735.20</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">116227509</td>
+      
+      <td class="">Yimmy Moises Funes Torres</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99093342</td>
+      
+      <td class="num">10,733.89</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99695931</td>
+      
+      <td class="">Silvia Dorina Mencias</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98931657</td>
+      
+      <td class="num">10,714.66</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1119444</td>
+      
+      <td class="">Yoni Elsides Montes Banegas</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88404295</td>
+      
+      <td class="num">10,687.62</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99573101</td>
+      
+      <td class="">Gloria Maribel Reyes Galvez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96561078</td>
+      
+      <td class="num">10,674.68</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1940313142</td>
+      
+      <td class="">Doris Marcela Ochoa Ochoa</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96509825</td>
+      
+      <td class="num">10,669.99</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99731302</td>
+      
+      <td class="">Jose Alfredo Acosta Rodriguez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">98989415</td>
+      
+      <td class="num">10,661.09</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1943217</td>
+      
+      <td class="">Lorena Yamileth Bustillo Ordoñez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96149117</td>
+      
+      <td class="num">10,655.73</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1114394</td>
+      
+      <td class="">Betulio Reyes</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99901595</td>
+      
+      <td class="num">10,651.41</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2111955</td>
+      
+      <td class="">Saby Gabriela Flores Reyes</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96188444</td>
+      
+      <td class="num">10,633.94</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">427613</td>
+      
+      <td class="">Victor Lopez Varela</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33422650</td>
+      
+      <td class="num">10,629.08</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA94 (2f / L 758)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">116229791</td>
+      
+      <td class="">Ivan Roberto Mejia Pineda</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97996969</td>
+      
+      <td class="num">10,616.91</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2087767740</td>
+      
+      <td class="">Carlos Adalid Hernandez Galo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">97850644</td>
+      
+      <td class="num">10,608.45</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1940329581</td>
+      
+      <td class="">Alejandro Casco</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">33965782</td>
+      
+      <td class="num">10,606.93</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">99660741</td>
+      
+      <td class="">Miguel Antonio Castro Fonseca</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">96852356</td>
+      
+      <td class="num">10,597.79</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-20</td>
+      
+      <td class="num">612.29</td>
+      
+      <td class="">Domicilio</td>
+      
+      <td class="">Ventolin Inhalador, 200 dosis (1u / L 572); Domicilio (1u / L 40)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969317813</td>
+      
+      <td class="">Iris Noemi Garcia Lopez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">32856145</td>
+      
+      <td class="num">10,575.87</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2087883988</td>
+      
+      <td class="">Juana Francisca Acosta</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95109231</td>
+      
+      <td class="num">10,553.90</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA61 (2f / L 1,768)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969415259</td>
+      
+      <td class="">Jose Antonio Alvarado Andino</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">99258106</td>
+      
+      <td class="num">10,526.01</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">1</td>
+      
+      <td class="">2026-11-23</td>
+      
+      <td class="num">872.97</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Citragel, 30 tabletas (1u / L 544); Gestavit DHA, 30 Capsulas blandas (1u / L 329)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class="">Activo</td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">510633</td>
+      
+      <td class="">Natalia Mendez</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95025341</td>
+      
+      <td class="num">10,513.18</td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Retorno FA11</span></td>
+      
+      <td class="num">3</td>
+      
+      <td class="">2026-12-05</td>
+      
+      <td class="num">1,279.89</td>
+      
+      <td class="">Venta local</td>
+      
+      <td class="">Dobesilato Calcico 500mg Adiuvo, 1 de 100 (60u / L 578); Minart 8mg, 14 comprimidos (1u / L 499); Tropiu-vent Solucion para respirador, frasco 20ml (1u / L 175); Suero Cloruro de Sodio 0.9% Pisa, frasco 100ml (1u / L 26); Jeringa de 3ml, 23Gx1.0mm (1u / L 2)</td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-success">Llamado - Regresó</span></td>
+      
+      <td class="">Contacto telefónico; regresó a FA11</td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2107873</td>
+      
+      <td class="">Francisca Elisa Hernandez Murillo</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">88554127</td>
+      
+      <td class="num">10,363.83</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">2087917524</td>
+      
+      <td class="">Alba Marina Sevilla Alvarado</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">92028501</td>
+      
+      <td class="num">10,316.88</td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Sin retorno</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""><span class="badge badge-sm badge-ghost">Pendiente</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+    <tr>
+      
+      <td class="num">1969319763</td>
+      
+      <td class="">Sadia Janeth Martinez Silva</td>
+      
+      <td class="">VIP</td>
+      
+      <td class="">95256480</td>
+      
+      <td class="num">10,245.40</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">Otra sucursal</span></td>
+      
+      <td class="num">0</td>
+      
+      <td class=""></td>
+      
+      <td class="num">0.00</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="">FA94 (1f / L 814)</td>
+      
+      <td class=""><span class="badge badge-sm badge-info">En otra sucursal</span></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+    
+  </tbody>
+  
+  <tfoot>
+    <tr>
+      
+      <td class="num"></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class="num">9,370,687.29</td>
+      
+      <td class=""></td>
+      
+      <td class="num">340</td>
+      
+      <td class=""></td>
+      
+      <td class="num">225,790.02</td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+      <td class=""></td>
+      
+    </tr>
+  </tfoot>
+  
+</table>
+</div>
+
+  </main>
+
+  <footer class="app-foot">
+    <div class="app-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
+      <span><b>FA Procesos</b> · lectura · sin VPN, sin VM</span>
+      <span class="app-foot-mono">FA11 · /reunion/clientes-sin-retorno</span>
+    </div>
+  </footer>
+</body>
+</html>
