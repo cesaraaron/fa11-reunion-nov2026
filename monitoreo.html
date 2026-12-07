@@ -33,11 +33,7 @@
 <body>
   <header class="appbar sticky top-0 z-30">
     <div class="app-width flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 lg:px-6">
-      <a href="/" class="brand no-underline">
-        <span class="brand-mark">FA</span>
-        <span>Procesos</span>
-        <span class="brand-sub">· lectura</span>
-      </a>
+      
 
       
 <nav class="flex flex-1 flex-wrap items-center gap-1 text-sm" aria-label="Principal">
@@ -306,29 +302,9 @@
 
       
       
-      <form action="/sucursal" method="get" class="flex items-center gap-2">
-        <label class="appbar-label" for="sucursal-header">Sucursal:</label>
-        <select id="sucursal-header" name="suc" class="select select-sm appbar-select max-w-xs" data-buscable
-                onchange="this.form.submit()"
-                hx-get="/sucursal/opciones" hx-trigger="focus once" hx-swap="innerHTML">
-          <option value="FA11" selected>FA11</option>
-        </select>
-        <input type="hidden" name="volver" value="/reunion/monitoreo?mes=2026-11">
-        
-      </form>
+      
 
-      <form action="/operador" method="get" class="flex items-center gap-2">
-        <label class="appbar-label" for="operador-header">Usuario:</label>
-        <span id="operador-select"
-              hx-get="/operador/opciones" hx-trigger="load" hx-swap="innerHTML">
-          <select id="operador-header" name="operador" class="select select-sm appbar-select max-w-40" data-buscable
-                  onchange="this.form.submit()">
-            <option value="" selected>—</option>
-          </select>
-        </span>
-        <input type="hidden" name="volver" value="/reunion/monitoreo?mes=2026-11">
-        <span id="operador-aviso"></span>
-      </form>
+      
 
       <button type="button"
               class="btn btn-ghost btn-sm btn-square appbar-icon"
@@ -8925,11 +8901,6 @@ function toggleTabla(tid, btn) {
 
   </main>
 
-  <footer class="app-foot">
-    <div class="app-width flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
-      <span><b>FA Procesos</b> · lectura · sin VPN, sin VM</span>
-      <span class="app-foot-mono">FA11 · /reunion/monitoreo</span>
-    </div>
-  </footer>
+  
 </body>
 </html>
